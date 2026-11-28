@@ -68,6 +68,13 @@ func hook(body map[string]any) (map[string]any, []fieldError) {
 		fields["when"] = when
 	}
 
+	if brief, present := body["brief"].(string); present {
+		if on != "run.starting" {
+			errs = append(errs, fieldError{"brief", "adds to the briefing of a run that is starting. It goes only with on: run.starting"})
+		}
+		fields["brief"] = brief
+	}
+
 	if failure, present := body["failure"].(string); present {
 		if failure != "continue" && failure != "block" {
 			errs = append(errs, fieldError{"failure", "is continue or block"})

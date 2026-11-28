@@ -275,6 +275,53 @@ resource "spotlight_hook" "grafana_reads" {
 	}
 }
 
+func TestHookBriefIsKeptAndChecked(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	briefed := func(on, brief string) string {
+		return acctest.Workspace + fmt.Sprintf(`
+resource "spotlight_hook" "ci_context" {
+  team_id = spotlight_team.core.id
+  key     = "ci-context"
+  on      = %q
+  steps = [
+    { name = "extract", call = "clef.extract", with = { text = "$${{ task.title }}" } },
+  ]
+  brief = %q
+}
+`, on, brief)
+	}
+
+	sound := `The failing test is $${{ step.extract.output.test }}`
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		Steps: []resource.TestStep{
+			{
+				Config:      briefed("run.starting", ""),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`(?s)brief.*string length must be at least 1`),
+			},
+			{
+				Config:      briefed("run.starting", `Task $${{ task.titel }}`),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`(?s)Invalid expression in brief.*No such key: titel.*Did you mean task\.title\?`),
+			},
+			{
+				Config:      briefed("run.ended", sound),
+				ExpectError: regexp.MustCompile(`(?s)brief.*It goes only with on:\s+run\.starting`),
+			},
+			{
+				Config: briefed("run.starting", sound),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("spotlight_hook.ci_context", tfjsonpath.New("brief"), knownvalue.StringExact(`The failing test is ${{ step.extract.output.test }}`)),
+				},
+			},
+			{Config: briefed("run.starting", sound), PlanOnly: true},
+		},
+	})
+}
+
 func TestHookRenamedToolFailsPlanAtTheReference(t *testing.T) {
 	fake := fakeapi.New(t)
 
