@@ -23,6 +23,7 @@ var Positions = []string{
 	"hook.steps[*].request.url",
 	"hook.steps[*].request.headers[*]",
 	"hook.steps[*].request.body",
+	"hook.brief",
 }
 
 var declared = map[string][]string{

@@ -61,3 +61,31 @@ resource "spotlight_hook" "migrations" {
   failure         = "block"
   timeout_seconds = 20
 }
+
+# Before a run at the ci-fix station starts, have a fast model pull the failing
+# test out of the check log, and add it to the run's briefing.
+resource "spotlight_hook" "ci_context" {
+  team_id = spotlight_team.core.id
+  key     = "ci-context"
+  on      = "run.starting"
+  match = {
+    stations = ["ci-fix"]
+  }
+  steps = [
+    {
+      name = "log"
+      call = spotlight_integration.ci.tools["check-log"]
+      with = { task = "$${{ task.url }}" }
+    },
+    {
+      name = "extract"
+      call = spotlight_integration.workersai.tools["extract"]
+      with = {
+        text   = "$${{ step.log.output }}"
+        fields = { test = "The name of the failing test" }
+      }
+    },
+  ]
+  # The plan type-checks each expression in brief.
+  brief = "The failing test is $${{ step.extract.output.test }}."
+}
