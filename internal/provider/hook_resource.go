@@ -54,6 +54,7 @@ const (
 	hookSteps    = "steps"
 	hookWhen     = "when"
 	hookSigning  = "signing"
+	hookBrief    = "brief"
 	hookOIDC     = "oidc"
 	hookSentFrom = "spotlight"
 )
@@ -75,6 +76,7 @@ type HookResourceModel struct {
 	When           types.String  `tfsdk:"when"`
 	Vars           types.Map     `tfsdk:"vars"`
 	Steps          types.Dynamic `tfsdk:"steps"`
+	Brief          types.String  `tfsdk:"brief"`
 	Signing        types.Object  `tfsdk:"signing"`
 	Failure        types.String  `tfsdk:"failure"`
 	TimeoutSeconds types.Int64   `tfsdk:"timeout_seconds"`
@@ -169,6 +171,13 @@ func hookSchema() schema.Schema {
 					"is the event, task and run, and `from`: `spotlight`, the default, to send it from Spotlight, to a host the control plane's `SPOTLIGHT_OUTBOUND_ALLOWED_HOSTS` allows, " +
 					"or `network`, to have a host of the workspace send it from inside its network. A hook that sends a request signs it, so it needs `signing`. " +
 					"Strings in `with`, and a request's `url`, `headers` and `body`, may contain `$${{ ... }}` expressions, which read what `when` does and `step`.",
+			},
+			hookBrief: schema.StringAttribute{
+				Optional:   true,
+				Validators: []validator.String{stringvalidator.LengthAtLeast(1)},
+				MarkdownDescription: "Text Spotlight adds to the briefing of the run before the agent starts, under the heading `From hook <key>`; only on `run.starting`. " +
+					"It may contain `$${{ ... }}` expressions, which read what `when` does and `step`, as in `The failing test is $${{ step.extract.output.test }}`. " +
+					"If a step fails, the briefing gets why instead; if the text comes out empty, the briefing gets nothing.",
 			},
 			hookSigning: schema.SingleNestedAttribute{
 				Optional:            true,
@@ -418,6 +427,7 @@ func hookSubject(config HookResourceModel) expressions.Subject {
 	}
 
 	subject.Written = append(subject.Written, expressions.TemplatesIn(config.Steps, fieldpath.Path{fieldpath.Key(hookSteps)})...)
+	subject.Written = append(subject.Written, expressions.TemplatesIn(config.Brief, fieldpath.Path{fieldpath.Key(hookBrief)})...)
 
 	return subject
 }
@@ -500,6 +510,11 @@ func hookDefinition(model HookResourceModel) (client.HookInput, bool) {
 		in.When = &when
 	}
 
+	if !model.Brief.IsNull() {
+		brief := known.text(model.Brief)
+		in.Brief = &brief
+	}
+
 	vars, _ := known.json(model.Vars).(map[string]any)
 	for name, value := range vars {
 		if text, ok := value.(string); ok {
@@ -577,6 +592,7 @@ func hookModel(hook client.Hook, prior *HookResourceModel) HookResourceModel {
 		When:           types.StringPointerValue(hook.When),
 		Vars:           stringMap(hook.Vars),
 		Steps:          dynamic.FromJSON(stepsAsWritten(hook.Steps)),
+		Brief:          types.StringPointerValue(hook.Brief),
 		Signing:        hookSigningValue(hook.Signing),
 		Failure:        types.StringValue(hook.Failure),
 		TimeoutSeconds: types.Int64Value(hook.TimeoutSeconds),
@@ -589,6 +605,7 @@ func hookModel(hook client.Hook, prior *HookResourceModel) HookResourceModel {
 		model.When = prior.When
 		model.Vars = prior.Vars
 		model.Steps = dynamic.Resolve(prior.Steps, hook.Steps)
+		model.Brief = prior.Brief
 		model.Signing = prior.Signing
 		model.Failure = prior.Failure
 		model.TimeoutSeconds = prior.TimeoutSeconds

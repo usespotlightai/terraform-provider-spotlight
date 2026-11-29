@@ -125,6 +125,7 @@ type HookInput struct {
 	When           *string           `json:"when,omitempty"`
 	Vars           map[string]string `json:"vars,omitempty"`
 	Steps          []any             `json:"steps"`
+	Brief          *string           `json:"brief,omitempty"`
 	Signing        *HookSigning      `json:"signing"`
 	Failure        string            `json:"failure,omitempty"`
 	TimeoutSeconds int64             `json:"timeoutSeconds,omitempty"`
