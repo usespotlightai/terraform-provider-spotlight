@@ -53,8 +53,6 @@ resource "spotlight_line" "core_delivery" {
         "Every new function has a test.",
       ]
       pass_threshold = 0.5
-      sample         = 0.2
-      min_agreement  = 0.6
     }
 
     alert {
@@ -114,6 +112,12 @@ resource "spotlight_line" "core_delivery" {
     to        = "implementation"
   }
 
+  maintenance {
+    station  = "implementation"
+    max_open = 2
+    file     = "ask"
+  }
+
   replay_check {
     max_regressions = 0
     ceiling         = 10
@@ -150,6 +154,7 @@ resource "spotlight_line" "core_delivery" {
 ### Optional
 
 - `default_assignee` (String) The email of the team member who gets a task that opens on this line without a person, such as a task an integration opens. Spotlight assigns the person the event names first. With no such member, the task opens with no assignee.
+- `maintenance` (Block, Optional) How Spotlight turns repeated corrections on the line's runs into maintenance tasks. A pattern of corrections surfaces for people to file as a task, or is filed on its own when `file` is `automatic`. When left out on a line with one work station, maintenance is on with the defaults, and tasks go to that station. When left out on a line with more than one work station, maintenance is off until this block names a `station`. (see [below for nested schema](#nestedblock--maintenance))
 - `reaction` (Block Set) Moves a task when something happens, as when a pull request's checks fail. (see [below for nested schema](#nestedblock--reaction))
 - `replay_check` (Block, Optional) When a planned change to the line passes `spotlight replay check`, which replays the changed station's replay set under the change and compares it with the live config. `spotlight replay check` checks no change to a line without one. (see [below for nested schema](#nestedblock--replay_check))
 - `repository` (Block Set) A repository the line works on. Spotlight stores them sorted by name, so they are a set. The repositories of a line name at most one `image`. (see [below for nested schema](#nestedblock--repository))
@@ -166,6 +171,17 @@ resource "spotlight_line" "core_delivery" {
 - `address` (String) Names the resource within its workspace, as in `core/delivery`.
 - `id` (String) Issued by Spotlight when the line is created, and never changed.
 - `version` (Number) Rises with every change to the line; each write sends it back so a change made since is not overwritten.
+
+<a id="nestedblock--maintenance"></a>
+### Nested Schema for `maintenance`
+
+Optional:
+
+- `enabled` (Boolean) Whether patterns of corrections surface on the line. `true` when left out.
+- `file` (String) How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.
+- `max_open` (Number) How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. 2 when left out.
+- `station` (String) The work station that takes maintenance tasks, by key. A line with more than one work station must name it, because the first one is often a planner or triage. The line's one work station when left out on a line with one.
+
 
 <a id="nestedblock--reaction"></a>
 ### Nested Schema for `reaction`
@@ -268,7 +284,7 @@ Optional:
 - `effort` (String) How hard the agent thinks: `low`, `medium`, `high`, `xhigh`, `max`.
 - `ends` (Boolean) Whether a task that arrives at the station is finished.
 - `harness` (String) The agent harness that works tasks here, as in `claude-code`.
-- `judge` (Block, Optional) Judges the station's runs against checkable claims, for Insights and replays. A judge sets `claims`, `sample` and `min_agreement`. No run is judged when left out. (see [below for nested schema](#nestedblock--station--judge))
+- `judge` (Block, Optional) Extra criteria for the judge. Every replay is already judged on whether it does what the accepted change did. A judge sets `claims`. (see [below for nested schema](#nestedblock--station--judge))
 - `kind` (String) `backlog`, `work` or `completed`.
 - `memories` (Boolean) Whether the station drafts proposed team memories from each run it completes, for people to approve.
 - `model` (String) The model the harness uses.
@@ -301,10 +317,8 @@ Optional:
 
 Optional:
 
-- `claims` (List of String) Checkable claims the judge answers yes or no about each run, from 1 to 20, each at most 500 characters. A run passes when the share of claims met is at least `pass_threshold`.
-- `min_agreement` (Number) How often the judge must agree with people, from 0 to 1, before its verdicts show on runs.
-- `pass_threshold` (Number) Share of claims a run must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out.
-- `sample` (Number) The share of runs judged, from 0 to 1.
+- `claims` (List of String) Checkable claims the judge answers yes or no about each replay, from 1 to 20, each at most 500 characters. A replay passes the claims when the share of claims met is at least `pass_threshold`.
+- `pass_threshold` (Number) Share of claims a replay must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out.
 
 
 <a id="nestedblock--station--search"></a>

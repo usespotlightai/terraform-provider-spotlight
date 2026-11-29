@@ -289,6 +289,7 @@ func line(body map[string]any) (map[string]any, []fieldError) {
 	}
 
 	lineSearched(definition, &errs)
+	maintained(definition, worked, &errs)
 
 	if source, ok := definition["source"].(map[string]any); ok {
 		source = maps.Clone(source)
@@ -458,6 +459,35 @@ func judged(station map[string]any, at int, errs *[]fieldError) {
 	}
 
 	station["judge"] = judge
+}
+
+func maintained(definition map[string]any, worked map[string]bool, errs *[]fieldError) {
+	maintenance, ok := definition["maintenance"].(map[string]any)
+	if !ok {
+		return
+	}
+
+	maintenance = maps.Clone(maintenance)
+	orDefault(maintenance, "enabled", true)
+	orDefault(maintenance, "maxOpen", float64(2))
+	orDefault(maintenance, "file", "ask")
+
+	if open, ok := maintenance["maxOpen"].(float64); !ok || open < 1 || open > 20 || open != math.Trunc(open) {
+		*errs = append(*errs, fieldError{"maintenance.maxOpen", "must be a whole number from 1 to 20"})
+	}
+	if file := textOf(maintenance["file"]); file != "ask" && file != "automatic" {
+		*errs = append(*errs, fieldError{"maintenance.file", "must be one of ask, automatic"})
+	}
+
+	station, named := maintenance["station"].(string)
+	switch {
+	case named && !worked[station]:
+		*errs = append(*errs, fieldError{"maintenance.station", fmt.Sprintf("names %s, which is not a work station of the line", station)})
+	case !named && maintenance["enabled"] == true && len(worked) > 1:
+		*errs = append(*errs, fieldError{"maintenance.station", "must name the station for maintenance tasks on a line with more than one work station"})
+	}
+
+	definition["maintenance"] = maintenance
 }
 
 func repositories(definition map[string]any, errs *[]fieldError) {

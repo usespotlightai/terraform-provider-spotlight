@@ -150,8 +150,6 @@ resource "spotlight_line" "core_delivery" {
         "The change touches only the files the task names.",
         "Every new function has a test.",
       ]
-      sample        = 0.2
-      min_agreement = 0.6
     }
 
     alert {
@@ -198,6 +196,12 @@ resource "spotlight_line" "core_delivery" {
     happening = "github.checks.failed"
     from      = "implementation"
     to        = "implementation"
+  }
+
+  maintenance {
+    station  = "implementation"
+    max_open = 2
+    file     = "ask"
   }
 
   replay_check {

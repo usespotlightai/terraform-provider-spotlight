@@ -29,6 +29,7 @@ type LineResourceModel struct {
 	ReplayCheck     *lineReplayCheck `tfsdk:"replay_check"`
 	Search          *lineSearch      `tfsdk:"search"`
 	Source          *lineSource      `tfsdk:"source"`
+	Maintenance     *lineMaintenance `tfsdk:"maintenance"`
 }
 
 type lineRepository struct {
@@ -65,8 +66,6 @@ type lineStation struct {
 type lineJudge struct {
 	Claims        types.List    `tfsdk:"claims"`
 	PassThreshold types.Float64 `tfsdk:"pass_threshold"`
-	Sample        types.Float64 `tfsdk:"sample"`
-	MinAgreement  types.Float64 `tfsdk:"min_agreement"`
 }
 
 type lineAlert struct {
@@ -137,6 +136,13 @@ type lineSearchAgent struct {
 type lineSource struct {
 	Repository types.String `tfsdk:"repository"`
 	Path       types.String `tfsdk:"path"`
+}
+
+type lineMaintenance struct {
+	Enabled types.Bool   `tfsdk:"enabled"`
+	Station types.String `tfsdk:"station"`
+	MaxOpen types.Int64  `tfsdk:"max_open"`
+	File    types.String `tfsdk:"file"`
 }
 
 type lineWritten map[string]any
@@ -236,8 +242,6 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 			judge := lineWritten{}
 			judge.texts("claims", each.Judge.Claims, &diags)
 			judge.number("passThreshold", each.Judge.PassThreshold)
-			judge.number("sample", each.Judge.Sample)
-			judge.number("minAgreement", each.Judge.MinAgreement)
 			station["judge"] = map[string]any(judge)
 		}
 
@@ -335,6 +339,15 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 		source.text("repository", plan.Source.Repository)
 		source.text("path", plan.Source.Path)
 		line["source"] = map[string]any(source)
+	}
+
+	if plan.Maintenance != nil {
+		maintenance := lineWritten{}
+		maintenance.flag("enabled", plan.Maintenance.Enabled)
+		maintenance.text("station", plan.Maintenance.Station)
+		maintenance.count("maxOpen", plan.Maintenance.MaxOpen)
+		maintenance.text("file", plan.Maintenance.File)
+		line["maintenance"] = map[string]any(maintenance)
 	}
 
 	return client.Definition(line), diags
@@ -509,6 +522,15 @@ func lineAnswered(answer client.Line) LineResourceModel {
 		model.Source = &lineSource{Repository: found.text("repository"), Path: found.text("path")}
 	}
 
+	if found, ok := line.object("maintenance"); ok {
+		model.Maintenance = &lineMaintenance{
+			Enabled: found.flag("enabled"),
+			Station: found.text("station"),
+			MaxOpen: found.count("maxOpen"),
+			File:    found.text("file"),
+		}
+	}
+
 	return model
 }
 
@@ -537,12 +559,7 @@ func lineStationOf(read lineRead) lineStation {
 	}
 
 	if judge, ok := read.object("judge"); ok {
-		station.Judge = &lineJudge{
-			Claims:        judge.claims(),
-			PassThreshold: judge.number("passThreshold"),
-			Sample:        judge.number("sample"),
-			MinAgreement:  judge.number("minAgreement"),
-		}
+		station.Judge = &lineJudge{Claims: judge.claims(), PassThreshold: judge.number("passThreshold")}
 	}
 
 	if search, ok := read.object("search"); ok {

@@ -229,8 +229,6 @@ resource "spotlight_line" "core_delivery" {
         "Every new function has a test.",
       ]
       pass_threshold = 1
-      sample         = 0.2
-      min_agreement  = 0.6
     }
 
     alert {
