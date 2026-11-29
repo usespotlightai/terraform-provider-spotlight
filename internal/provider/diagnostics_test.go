@@ -74,7 +74,7 @@ func TestAStationAlertProblemLandsOnItsBlock(t *testing.T) {
 		Status: 422, Type: client.ProblemInvalid, Title: "The line is not valid",
 		Errors: []client.FieldError{
 			{Path: "stations[1].alerts[0].risesBy", Message: "must be above 0", Severity: "error"},
-			{Path: "stations[1].judge.sample", Message: "is a share from 0 to 1", Severity: "error"},
+			{Path: "stations[1].judge.passThreshold", Message: "must be above 0, up to 1", Severity: "error"},
 		},
 	}, lineFields, client.ScopeConfigure)
 
@@ -87,7 +87,7 @@ func TestAStationAlertProblemLandsOnItsBlock(t *testing.T) {
 		t.Errorf("alert at %s", pathOf(errs[0]))
 	}
 
-	if !pathOf(errs[1]).Equal(path.Root("station").AtListIndex(1).AtName("judge").AtName("sample")) {
+	if !pathOf(errs[1]).Equal(path.Root("station").AtListIndex(1).AtName("judge").AtName("pass_threshold")) {
 		t.Errorf("judge at %s", pathOf(errs[1]))
 	}
 }

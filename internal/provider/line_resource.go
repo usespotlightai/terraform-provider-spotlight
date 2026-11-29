@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -28,10 +29,11 @@ import (
 )
 
 var (
-	_ resource.Resource                = &LineResource{}
-	_ resource.ResourceWithConfigure   = &LineResource{}
-	_ resource.ResourceWithImportState = &LineResource{}
-	_ resource.ResourceWithIdentity    = &LineResource{}
+	_ resource.Resource                   = &LineResource{}
+	_ resource.ResourceWithConfigure      = &LineResource{}
+	_ resource.ResourceWithImportState    = &LineResource{}
+	_ resource.ResourceWithIdentity       = &LineResource{}
+	_ resource.ResourceWithValidateConfig = &LineResource{}
 )
 
 // NewLineResource returns the spotlight_line resource.
@@ -58,6 +60,15 @@ var lineMeasures = []string{"sent_back_rate", "accepted_rate", "checks_failed_ra
 const lineMostCeiling = 1000
 
 const lineMostWarmSandboxes = 5
+
+const lineAllClaims = 1
+
+const (
+	lineMaintenanceOpen     = 2
+	lineMostMaintenanceOpen = 20
+)
+
+var lineMaintenanceFilings = []string{"ask", "automatic"}
 
 const (
 	lineSearchPeriod   = "7d"
@@ -128,14 +139,6 @@ func lineFlag(description string, fallback bool) schema.BoolAttribute {
 
 func lineDerived(description string) schema.BoolAttribute {
 	return schema.BoolAttribute{Optional: true, Computed: true, MarkdownDescription: description}
-}
-
-func lineShare(description string) schema.Float64Attribute {
-	return schema.Float64Attribute{
-		Optional:            true,
-		Validators:          []validator.Float64{float64validator.Between(0, 1)},
-		MarkdownDescription: description,
-	}
 }
 
 func lineThreshold(description string, also ...validator.Float64) schema.Float64Attribute {
@@ -260,6 +263,29 @@ func lineWrittenOr(value attr.Value, fallback string) string {
 	return written.ValueString()
 }
 
+type lineAboveZero struct {
+	most float64
+}
+
+func (v lineAboveZero) Description(_ context.Context) string {
+	return fmt.Sprintf("must be greater than 0 and at most %g", v.most)
+}
+
+func (v lineAboveZero) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (v lineAboveZero) ValidateFloat64(ctx context.Context, req validator.Float64Request, resp *validator.Float64Response) {
+	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+
+	if value := req.ConfigValue.ValueFloat64(); value <= 0 || value > v.most {
+		resp.Diagnostics.AddAttributeError(req.Path, "Invalid Attribute Value",
+			fmt.Sprintf("%s %s, got: %g", req.Path, v.Description(ctx), value))
+	}
+}
+
 func lineSchema() schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: "A line: the stations a team's tasks move along, in order, and how they move. Import it as `<workspace id>/<team key>/<key>`.",
@@ -343,13 +369,9 @@ func lineSchema() schema.Schema {
 					},
 					Blocks: map[string]schema.Block{
 						"judge": schema.SingleNestedBlock{
-							MarkdownDescription: "Judges the station's runs against checkable claims, for Insights and replays. A judge sets `claims`, `sample` and `min_agreement`. No run is judged when left out.",
+							MarkdownDescription: "Extra criteria for the judge. Every replay is already judged on whether it does what the accepted change did. A judge sets `claims`.",
 							Validators: []validator.Object{
-								objectvalidator.AlsoRequires(
-									path.MatchRelative().AtName("claims"),
-									path.MatchRelative().AtName("sample"),
-									path.MatchRelative().AtName("min_agreement"),
-								),
+								objectvalidator.AlsoRequires(path.MatchRelative().AtName("claims")),
 							},
 							Attributes: map[string]schema.Attribute{
 								"claims": schema.ListAttribute{
@@ -359,20 +381,15 @@ func lineSchema() schema.Schema {
 										listvalidator.SizeBetween(1, 20),
 										listvalidator.ValueStringsAre(stringvalidator.LengthBetween(1, 500)),
 									},
-									MarkdownDescription: "Checkable claims the judge answers yes or no about each run, from 1 to 20, each at most 500 characters. A run passes when the share of claims met is at least `pass_threshold`.",
+									MarkdownDescription: "Checkable claims the judge answers yes or no about each replay, from 1 to 20, each at most 500 characters. A replay passes the claims when the share of claims met is at least `pass_threshold`.",
 								},
 								"pass_threshold": schema.Float64Attribute{
-									Optional: true,
-									Computed: true,
-									Validators: []validator.Float64{
-										float64validator.Between(0, 1),
-										float64validator.NoneOf(0),
-									},
-									Default:             float64default.StaticFloat64(1),
-									MarkdownDescription: "Share of claims a run must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out.",
+									Optional:            true,
+									Computed:            true,
+									Validators:          []validator.Float64{lineAboveZero{most: lineAllClaims}},
+									Default:             float64default.StaticFloat64(lineAllClaims),
+									MarkdownDescription: "Share of claims a replay must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out.",
 								},
-								"sample":        lineShare("The share of runs judged, from 0 to 1."),
-								"min_agreement": lineShare("How often the judge must agree with people, from 0 to 1, before its verdicts show on runs."),
 							},
 						},
 						"alert": schema.ListNestedBlock{
@@ -414,7 +431,7 @@ func lineSchema() schema.Schema {
 								},
 								"ceiling": schema.Float64Attribute{
 									Optional:            true,
-									Validators:          []validator.Float64{float64validator.Between(0, lineMostCeiling), float64validator.NoneOf(0)},
+									Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
 									MarkdownDescription: "The most one search of this station may spend, in the line's `currency`, above 0 and at most the line's `monthly_ceiling` and 1,000.",
 								},
 								"period": schema.StringAttribute{
@@ -533,7 +550,7 @@ func lineSchema() schema.Schema {
 						Optional:            true,
 						Computed:            true,
 						Default:             float64default.StaticFloat64(10),
-						Validators:          []validator.Float64{float64validator.Between(0, lineMostCeiling), float64validator.NoneOf(0)},
+						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
 						MarkdownDescription: "The most one check's replay may spend, in `currency`, above 0 and at most 1,000. 10 when left out.",
 					},
 					"currency": schema.StringAttribute{
@@ -547,7 +564,7 @@ func lineSchema() schema.Schema {
 						Optional:            true,
 						Computed:            true,
 						Default:             float64Default(0.05),
-						Validators:          []validator.Float64{float64validator.Between(0, 1), float64validator.NoneOf(0)},
+						Validators:          []validator.Float64{lineAboveZero{most: 1}},
 						MarkdownDescription: "The smallest change in success rate worth acting on, above 0 and at most 1. Gains smaller than this, or inside the replays' confidence interval, read as within noise. 0.05 when left out.",
 					},
 				},
@@ -575,7 +592,7 @@ func lineSchema() schema.Schema {
 						Optional:            true,
 						Computed:            true,
 						Default:             float64default.StaticFloat64(lineSearchCeiling),
-						Validators:          []validator.Float64{float64validator.Between(0, lineMostCeiling), float64validator.NoneOf(0)},
+						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
 						MarkdownDescription: "The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` and 1,000. 10 when left out.",
 					},
 					"period":   lineDurationAttribute("The longest time between two scheduled searches of a station, as in `12h` or `7d`, from 1h to 365d. `7d` when left out.", lineSearchPeriod),
@@ -587,6 +604,31 @@ func lineSchema() schema.Schema {
 						Default:             int64default.StaticInt64(lineSearchRequestsPerDay),
 						Validators:          []validator.Int64{int64validator.Between(1, lineMostSearchRequestsPerDay)},
 						MarkdownDescription: "How many requested tests of a station change Spotlight takes for each station in one UTC day, from 1 to 20. The count resets at 00:00 UTC. 3 when left out.",
+					},
+				},
+			},
+			"maintenance": schema.SingleNestedBlock{
+				MarkdownDescription: "How Spotlight turns repeated corrections on the line's runs into maintenance tasks. A pattern of corrections surfaces for people to file as a task, or is filed on its own when `file` is `automatic`. When left out on a line with one work station, maintenance is on with the defaults, and tasks go to that station. When left out on a line with more than one work station, maintenance is off until this block names a `station`.",
+				Attributes: map[string]schema.Attribute{
+					"enabled": lineFlag("Whether patterns of corrections surface on the line. `true` when left out.", true),
+					"station": schema.StringAttribute{
+						Optional:            true,
+						Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
+						MarkdownDescription: "The work station that takes maintenance tasks, by key. A line with more than one work station must name it, because the first one is often a planner or triage. The line's one work station when left out on a line with one.",
+					},
+					"max_open": schema.Int64Attribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             int64default.StaticInt64(lineMaintenanceOpen),
+						Validators:          []validator.Int64{int64validator.Between(1, lineMostMaintenanceOpen)},
+						MarkdownDescription: "How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. 2 when left out.",
+					},
+					"file": schema.StringAttribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             stringdefault.StaticString("ask"),
+						Validators:          []validator.String{stringvalidator.OneOf(lineMaintenanceFilings...)},
+						MarkdownDescription: "How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.",
 					},
 				},
 			},
@@ -624,6 +666,65 @@ func (r *LineResource) IdentitySchema(_ context.Context, _ resource.IdentitySche
 
 func (r *LineResource) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	r.client = clientOf(req.ProviderData, &resp.Diagnostics)
+}
+
+// ValidateConfig checks that maintenance names a work station of the line,
+// and that a line with more than one work station names one.
+func (r *LineResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var maintenance types.Object
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("maintenance"), &maintenance)...)
+	if maintenance.IsNull() || maintenance.IsUnknown() {
+		return
+	}
+
+	named, _ := maintenance.Attributes()["station"].(types.String)
+	enabled, _ := maintenance.Attributes()["enabled"].(types.Bool)
+	if named.IsUnknown() || enabled.IsUnknown() {
+		return
+	}
+
+	var stations types.List
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("station"), &stations)...)
+	if stations.IsUnknown() {
+		return
+	}
+
+	working := []string{}
+	for _, element := range stations.Elements() {
+		station, ok := element.(types.Object)
+		if !ok || station.IsUnknown() {
+			return
+		}
+
+		key, _ := station.Attributes()["key"].(types.String)
+		kind, _ := station.Attributes()["kind"].(types.String)
+		if key.IsUnknown() || kind.IsUnknown() {
+			return
+		}
+
+		if kind.IsNull() || kind.ValueString() == "work" {
+			working = append(working, key.ValueString())
+		}
+	}
+
+	at := path.Root("maintenance").AtName("station")
+	if !named.IsNull() {
+		if !slices.Contains(working, named.ValueString()) {
+			resp.Diagnostics.AddAttributeError(at, "Maintenance Station Is Not A Work Station",
+				fmt.Sprintf("station: names %s, which is not a work station of the line. Name one of: %s.", named.ValueString(), strings.Join(working, ", ")))
+		}
+
+		return
+	}
+
+	if !enabled.ValueBool() && !enabled.IsNull() {
+		return
+	}
+
+	if len(working) > 1 {
+		resp.Diagnostics.AddAttributeError(at, "Maintenance Station Not Named",
+			fmt.Sprintf("station: is the work station that takes maintenance tasks, and a line with more than one work station must name it. Name one of: %s.", strings.Join(working, ", ")))
+	}
 }
 
 func (r *LineResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
