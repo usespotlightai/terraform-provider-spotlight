@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.0-rc.13](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.12...v0.1.0-rc.13) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* judge only replays, and add the maintenance block to spotlight_line ([#94](https://github.com/usespotlightai/terraform-provider-spotlight/issues/94))
+
+### Features
+
+* judge only replays, and add the maintenance block to spotlight_line ([#94](https://github.com/usespotlightai/terraform-provider-spotlight/issues/94)) ([9698ae9](https://github.com/usespotlightai/terraform-provider-spotlight/commit/9698ae9c22f45541c663a4c411982533bc1e16ba))
+
 ## [0.1.0-rc.12](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.11...v0.1.0-rc.12) (2026-11-29)
 
 
