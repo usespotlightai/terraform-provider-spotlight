@@ -71,8 +71,6 @@ resource "spotlight_line" "core_delivery" {
 
     judge {
       claims        = ["The change touches only files the task names."]
-      sample        = 0.2
-      min_agreement = 0.6
     }
 
     alert {
@@ -333,7 +331,7 @@ func TestLineExportedShapeRoundTrips(t *testing.T) {
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("warm_sandboxes"), knownvalue.Int64Exact(2)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_assignee"), knownvalue.StringExact("ada@example.com")),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("reaction"), knownvalue.SetSizeExact(1)),
-					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "judge").AtMapKey("sample"), knownvalue.Float64Exact(0.2)),
+					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "judge").AtMapKey("pass_threshold"), knownvalue.Float64Exact(1)),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "alert"), knownvalue.ListExact([]knownvalue.Check{
 						lineAlert("sent_back_rate", "rises_by", 0.2, 20),
 						lineAlert("cost_per_run", "above", 5, 10),
@@ -937,8 +935,6 @@ func TestLineStationsJudgeAndAlert(t *testing.T) {
 	judged := lineJudged(`
     judge {
       claims        = ["The change touches only files the task names."]
-      sample        = 0.2
-      min_agreement = 0.6
     }
 
     alert {
@@ -949,9 +945,10 @@ func TestLineStationsJudgeAndAlert(t *testing.T) {
 `)
 	retuned := lineJudged(`
     judge {
-      claims        = ["The change touches only files the task names."]
-      sample        = 1
-      min_agreement = 0.6
+      claims = [
+        "The change touches only files the task names.",
+        "Every new function has a test.",
+      ]
     }
 
     alert {
@@ -990,8 +987,6 @@ func TestLineStationsJudgeAndAlert(t *testing.T) {
 					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "judge"), knownvalue.ObjectExact(map[string]knownvalue.Check{
 						"claims":         knownvalue.ListExact([]knownvalue.Check{knownvalue.StringExact("The change touches only files the task names.")}),
 						"pass_threshold": knownvalue.Float64Exact(1),
-						"sample":         knownvalue.Float64Exact(0.2),
-						"min_agreement":  knownvalue.Float64Exact(0.6),
 					})),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "alert"), knownvalue.ListExact([]knownvalue.Check{
 						lineAlert("sent_back_rate", "rises_by", 0.2, 20),
@@ -1014,7 +1009,7 @@ func TestLineStationsJudgeAndAlert(t *testing.T) {
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
 				},
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "judge").AtMapKey("sample"), knownvalue.Float64Exact(1)),
+					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "judge").AtMapKey("claims"), knownvalue.ListSizeExact(2)),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "alert"), knownvalue.ListExact([]knownvalue.Check{
 						lineAlert("failed_rate", "above", 0.1, 5),
 						lineAlert("sent_back_rate", "rises_by", 0.2, 20),
@@ -1060,8 +1055,6 @@ func TestLineJudgeChecksClaims(t *testing.T) {
         "The change touches only files the task names.",
         "Every new function has a test.",
       ]
-      sample        = 0.2
-      min_agreement = 0.6
     }
 `)
 	lenient := lineJudged(`
@@ -1071,8 +1064,6 @@ func TestLineJudgeChecksClaims(t *testing.T) {
         "Every new function has a test.",
       ]
       pass_threshold = 0.5
-      sample         = 0.2
-      min_agreement  = 0.6
     }
 `)
 
@@ -1089,8 +1080,6 @@ func TestLineJudgeChecksClaims(t *testing.T) {
 							knownvalue.StringExact("Every new function has a test."),
 						}),
 						"pass_threshold": knownvalue.Float64Exact(1),
-						"sample":         knownvalue.Float64Exact(0.2),
-						"min_agreement":  knownvalue.Float64Exact(0.6),
 					})),
 				},
 			},
@@ -1131,12 +1120,16 @@ func TestLineJudgeChecksClaims(t *testing.T) {
 	})
 }
 
+func TestLineJudgeIsNotEmpty(t *testing.T) {
+	lineInvalid(t, `
+    judge {}
+`, regexp.MustCompile(`(?s)station\[0\]\.judge\.claims"?\s+must be specified`))
+}
+
 func TestLineJudgeSetsItsClaims(t *testing.T) {
 	lineInvalid(t, `
     judge {
       pass_threshold = 0.5
-      sample         = 0.2
-      min_agreement  = 0.6
     }
 `, regexp.MustCompile(`(?s)station\[0\]\.judge\.claims"?\s+must be specified`))
 }
@@ -1146,10 +1139,8 @@ func TestLineJudgePassThresholdIsAShare(t *testing.T) {
     judge {
       claims         = ["Every new function has a test."]
       pass_threshold = 1.5
-      sample         = 0.2
-      min_agreement  = 0.6
     }
-`, regexp.MustCompile(`(?s)station\[0\]\.judge\.pass_threshold value must be between 0\.0+ and\s+1\.0+`))
+`, regexp.MustCompile(`(?s)station\[0\]\.judge\.pass_threshold must be greater than 0\s+and at most 1`))
 }
 
 func TestLineJudgePassThresholdIsAboveZero(t *testing.T) {
@@ -1157,10 +1148,8 @@ func TestLineJudgePassThresholdIsAboveZero(t *testing.T) {
     judge {
       claims         = ["Every new function has a test."]
       pass_threshold = 0
-      sample         = 0.2
-      min_agreement  = 0.6
     }
-`, regexp.MustCompile(`(?s)station\[0\]\.judge\.pass_threshold value must be none of`))
+`, regexp.MustCompile(`(?s)station\[0\]\.judge\.pass_threshold must be greater than 0\s+and at most 1, got: 0`))
 }
 
 func TestLineJudgeClaimsAreFew(t *testing.T) {
@@ -1172,8 +1161,6 @@ func TestLineJudgeClaimsAreFew(t *testing.T) {
 	lineInvalid(t, `
     judge {
       claims        = [`+strings.Join(claims, ", ")+`]
-      sample        = 0.2
-      min_agreement = 0.6
     }
 `, regexp.MustCompile(`(?s)station\[0\]\.judge\.claims list must contain at least 1 elements and\s+at most 20`))
 }
@@ -1183,8 +1170,6 @@ func TestLineJudgeClaimsAreShortAndNotEmpty(t *testing.T) {
 		lineInvalid(t, `
     judge {
       claims        = [`+claim+`]
-      sample        = 0.2
-      min_agreement = 0.6
     }
 `, regexp.MustCompile(`(?s)station\[0\]\.judge\.claims\[0\].*between 1 and 500`))
 	}
@@ -1203,25 +1188,6 @@ func lineInvalid(t *testing.T, station string, want *regexp.Regexp) {
 			},
 		},
 	})
-}
-
-func TestLineJudgeSamplesAShare(t *testing.T) {
-	lineInvalid(t, `
-    judge {
-      claims        = ["The change is good."]
-      sample        = 1.5
-      min_agreement = 0.6
-    }
-`, regexp.MustCompile(`(?s)station\[0\]\.judge\.sample value must be between 0\.0+ and\s+1\.0+`))
-}
-
-func TestLineJudgeSetsItsSampleAndMinAgreement(t *testing.T) {
-	lineInvalid(t, `
-    judge {
-      claims = ["The change is good."]
-      sample = 0.2
-    }
-`, regexp.MustCompile(`(?s)station\[0\]\.judge\.min_agreement.*must be specified`))
 }
 
 func TestLineAlertWatchesAKnownMeasure(t *testing.T) {
@@ -1281,7 +1247,190 @@ func TestLineAlertComparesAtLeastOneRun(t *testing.T) {
 `, regexp.MustCompile(`(?s)station\[0\]\.alert\[0\]\.over.*at least 1`))
 }
 
-func lineJudgedAccConfig(k acctest.Keys, sample string, alert string) string {
+func lineMaintained(stations, maintenance string) string {
+	return acctest.Workspace + `
+resource "spotlight_line" "core_delivery" {
+  team_id = spotlight_team.core.id
+  key     = "delivery"
+  name    = "Delivery"
+` + stations + maintenance + `
+}
+`
+}
+
+const lineOneWorkStation = `
+  station {
+    key       = "backlog"
+    name      = "Backlog"
+    kind      = "backlog"
+    passes_to = ["implementation"]
+  }
+
+  station {
+    key  = "implementation"
+    name = "Implementation"
+  }
+`
+
+const lineTwoWorkStations = `
+  station {
+    key       = "triage"
+    name      = "Triage"
+    passes_to = ["implementation"]
+  }
+
+  station {
+    key  = "implementation"
+    name = "Implementation"
+  }
+`
+
+func lineMaintenanceOf(enabled bool, station knownvalue.Check, maxOpen int64, file string) knownvalue.Check {
+	return knownvalue.ObjectExact(map[string]knownvalue.Check{
+		"enabled":  knownvalue.Bool(enabled),
+		"station":  station,
+		"max_open": knownvalue.Int64Exact(maxOpen),
+		"file":     knownvalue.StringExact(file),
+	})
+}
+
+func TestLineMaintenance(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	byDefault := lineMaintained(lineOneWorkStation, `
+  maintenance {}
+`)
+	automatic := lineMaintained(lineOneWorkStation, `
+  maintenance {
+    station  = "implementation"
+    max_open = 3
+    file     = "automatic"
+  }
+`)
+	unmaintained := lineMaintained(lineOneWorkStation, "")
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: byDefault,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceOf(true, knownvalue.Null(), 2, "ask")),
+				},
+			},
+			{
+				Config:   byDefault,
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      lineAddress,
+				ImportState:       true,
+				ImportStateIdFunc: lineImportID,
+				ImportStateVerify: true,
+			},
+			{
+				Config: automatic,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceOf(true, knownvalue.StringExact("implementation"), 3, "automatic")),
+				},
+			},
+			{
+				Config:   automatic,
+				PlanOnly: true,
+			},
+			{
+				Config: unmaintained,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), knownvalue.Null()),
+				},
+			},
+			{
+				Config:   unmaintained,
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func TestLineMaintenanceOffNeedsNoStation(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	off := lineMaintained(lineTwoWorkStations, `
+  maintenance {
+    enabled = false
+  }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: off,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceOf(false, knownvalue.Null(), 2, "ask")),
+				},
+			},
+			{
+				Config:   off,
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func lineMaintenanceInvalid(t *testing.T, config string, want *regexp.Regexp) {
+	t.Helper()
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fakeapi.New(t)),
+		Steps: []resource.TestStep{
+			{
+				Config:      config,
+				PlanOnly:    true,
+				ExpectError: want,
+			},
+		},
+	})
+}
+
+func TestLineMaintenanceNamesItsStationOnALineWithManyWorkStations(t *testing.T) {
+	lineMaintenanceInvalid(t, lineMaintained(lineTwoWorkStations, `
+  maintenance {}
+`), regexp.MustCompile(`(?s)Maintenance Station Not Named.*Name one of: triage, implementation`))
+}
+
+func TestLineMaintenanceStationIsAWorkStation(t *testing.T) {
+	lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
+  maintenance {
+    station = "backlog"
+  }
+`), regexp.MustCompile(`(?s)Maintenance Station Is Not A Work Station.*names backlog`))
+}
+
+func TestLineMaintenanceFilesByAskingOrAutomatically(t *testing.T) {
+	lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
+  maintenance {
+    file = "sometimes"
+  }
+`), regexp.MustCompile(`(?s)maintenance\.file value must be one of`))
+}
+
+func TestLineMaintenanceKeepsAFewTasksOpen(t *testing.T) {
+	for _, open := range []string{"0", "21"} {
+		lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
+  maintenance {
+    max_open = `+open+`
+  }
+`), regexp.MustCompile(`(?s)maintenance\.max_open value must be between 1 and 20`))
+	}
+}
+
+func lineJudgedAccConfig(k acctest.Keys, passThreshold string, alert string) string {
 	return fmt.Sprintf(`
 resource "spotlight_team" "acc" {
   workspace_id = local.workspace_id
@@ -1308,9 +1457,8 @@ resource "spotlight_line" "delivery" {
     prompt  = "Implement the task."
 
     judge {
-      claims        = ["The change touches only files the task names."]
-      sample        = %[3]s
-      min_agreement = 0.6
+      claims         = ["The change touches only files the task names."]
+      pass_threshold = %[3]s
     }
 %[4]s
   }
@@ -1321,7 +1469,7 @@ resource "spotlight_line" "delivery" {
     kind = "completed"
   }
 }
-`, k.Team, k.Line, sample, alert)
+`, k.Team, k.Line, passThreshold, alert)
 }
 
 func TestAccLineStationJudgeAndAlerts(t *testing.T) {
@@ -1330,14 +1478,14 @@ func TestAccLineStationJudgeAndAlerts(t *testing.T) {
 	cp.Sweep(t, k)
 
 	id := cp.Workspace.ID
-	judged := acctest.AdoptedWorkspace(cp.Workspace) + lineJudgedAccConfig(k, "0.2", `
+	judged := acctest.AdoptedWorkspace(cp.Workspace) + lineJudgedAccConfig(k, "1", `
     alert {
       measure  = "sent_back_rate"
       rises_by = 0.2
       over     = 20
     }
 `)
-	retunedLine := lineJudgedAccConfig(k, "0.35", `
+	retunedLine := lineJudgedAccConfig(k, "0.5", `
     alert {
       measure = "cost_per_run"
       above   = 2.5
@@ -1371,7 +1519,7 @@ func TestAccLineStationJudgeAndAlerts(t *testing.T) {
 			{
 				Config: judged,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", lineStation(1, "judge").AtMapKey("min_agreement"), knownvalue.Float64Exact(0.6)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", lineStation(1, "judge").AtMapKey("pass_threshold"), knownvalue.Float64Exact(1)),
 					statecheck.ExpectKnownValue("spotlight_line.delivery", lineStation(1, "alert"), knownvalue.ListExact([]knownvalue.Check{
 						lineAlert("sent_back_rate", "rises_by", 0.2, 20),
 					})),
@@ -1535,7 +1683,7 @@ func TestLineReplayCheckCeilingIsAboveZeroAndAtMostAThousand(t *testing.T) {
   replay_check {
     ceiling = `+ceiling+`
   }
-`, regexp.MustCompile(`(?s)replay_check\.ceiling`))
+`, regexp.MustCompile(`(?s)replay_check\.ceiling must be greater than 0 and at\s+most 1000`))
 	}
 }
 
@@ -1545,7 +1693,7 @@ func TestLineReplayCheckMinGainIsAboveZeroAndAtMostOne(t *testing.T) {
   replay_check {
     min_gain = `+gain+`
   }
-`, regexp.MustCompile(`(?s)replay_check\.min_gain`))
+`, regexp.MustCompile(`(?s)replay_check\.min_gain must be greater than 0 and at\s+most 1`))
 	}
 }
 
