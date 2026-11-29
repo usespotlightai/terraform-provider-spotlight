@@ -37,6 +37,7 @@ func hookOf(dto hookAnswer) Hook {
 			When:           dto.When,
 			Vars:           dto.Vars,
 			Steps:          orNone(dto.Steps),
+			Brief:          dto.Brief,
 			Failure:        string(dto.Failure),
 			TimeoutSeconds: int64(dto.TimeoutSeconds),
 		},

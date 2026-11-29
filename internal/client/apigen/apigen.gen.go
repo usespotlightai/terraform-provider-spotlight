@@ -44,28 +44,31 @@ func (e ApiSpecResponseDtoKind) Valid() bool {
 
 // Defines values for ExpressionCallResponseDtoBy.
 const (
-	Chat         ExpressionCallResponseDtoBy = "chat"
-	InboxRequest ExpressionCallResponseDtoBy = "inbox-request"
-	Notice       ExpressionCallResponseDtoBy = "notice"
-	Schedule     ExpressionCallResponseDtoBy = "schedule"
-	Task         ExpressionCallResponseDtoBy = "task"
-	Tool         ExpressionCallResponseDtoBy = "tool"
+	ExpressionCallResponseDtoByChat         ExpressionCallResponseDtoBy = "chat"
+	ExpressionCallResponseDtoByInboxRequest ExpressionCallResponseDtoBy = "inbox-request"
+	ExpressionCallResponseDtoByLookup       ExpressionCallResponseDtoBy = "lookup"
+	ExpressionCallResponseDtoByNotice       ExpressionCallResponseDtoBy = "notice"
+	ExpressionCallResponseDtoBySchedule     ExpressionCallResponseDtoBy = "schedule"
+	ExpressionCallResponseDtoByTask         ExpressionCallResponseDtoBy = "task"
+	ExpressionCallResponseDtoByTool         ExpressionCallResponseDtoBy = "tool"
 )
 
 // Valid indicates whether the value is a known member of the ExpressionCallResponseDtoBy enum.
 func (e ExpressionCallResponseDtoBy) Valid() bool {
 	switch e {
-	case Chat:
+	case ExpressionCallResponseDtoByChat:
 		return true
-	case InboxRequest:
+	case ExpressionCallResponseDtoByInboxRequest:
 		return true
-	case Notice:
+	case ExpressionCallResponseDtoByLookup:
 		return true
-	case Schedule:
+	case ExpressionCallResponseDtoByNotice:
 		return true
-	case Task:
+	case ExpressionCallResponseDtoBySchedule:
 		return true
-	case Tool:
+	case ExpressionCallResponseDtoByTask:
+		return true
+	case ExpressionCallResponseDtoByTool:
 		return true
 	default:
 		return false
@@ -74,19 +77,22 @@ func (e ExpressionCallResponseDtoBy) Valid() bool {
 
 // Defines values for ExpressionPositionResponseDtoAddedVariables.
 const (
-	Captures ExpressionPositionResponseDtoAddedVariables = "captures"
-	Inputs   ExpressionPositionResponseDtoAddedVariables = "inputs"
-	Item     ExpressionPositionResponseDtoAddedVariables = "item"
+	ExpressionPositionResponseDtoAddedVariablesCaptures ExpressionPositionResponseDtoAddedVariables = "captures"
+	ExpressionPositionResponseDtoAddedVariablesInputs   ExpressionPositionResponseDtoAddedVariables = "inputs"
+	ExpressionPositionResponseDtoAddedVariablesItem     ExpressionPositionResponseDtoAddedVariables = "item"
+	ExpressionPositionResponseDtoAddedVariablesLookup   ExpressionPositionResponseDtoAddedVariables = "lookup"
 )
 
 // Valid indicates whether the value is a known member of the ExpressionPositionResponseDtoAddedVariables enum.
 func (e ExpressionPositionResponseDtoAddedVariables) Valid() bool {
 	switch e {
-	case Captures:
+	case ExpressionPositionResponseDtoAddedVariablesCaptures:
 		return true
-	case Inputs:
+	case ExpressionPositionResponseDtoAddedVariablesInputs:
 		return true
-	case Item:
+	case ExpressionPositionResponseDtoAddedVariablesItem:
+		return true
+	case ExpressionPositionResponseDtoAddedVariablesLookup:
 		return true
 	default:
 		return false
@@ -1871,14 +1877,14 @@ type ExchangeWorkloadTokenRequestDto struct {
 
 // ExpressionCallResponseDto defines model for ExpressionCallResponseDto.
 type ExpressionCallResponseDto struct {
-	// By What calls the expression: a binding of a task, chat, inbox-request or notice event, a tool, or a schedule
+	// By What calls the expression: a binding of a task, chat, inbox-request or notice event, a tool, a lookup, or a schedule
 	By ExpressionCallResponseDtoBy `json:"by"`
 
 	// Variables The variables that depend on what calls the expression, and that this caller gives
 	Variables []string `json:"variables"`
 }
 
-// ExpressionCallResponseDtoBy What calls the expression: a binding of a task, chat, inbox-request or notice event, a tool, or a schedule
+// ExpressionCallResponseDtoBy What calls the expression: a binding of a task, chat, inbox-request or notice event, a tool, a lookup, or a schedule
 type ExpressionCallResponseDtoBy string
 
 // ExpressionCheckResponseDto defines model for ExpressionCheckResponseDto.
@@ -1915,10 +1921,10 @@ type ExpressionErrorResponseDto struct {
 
 // ExpressionPositionResponseDto defines model for ExpressionPositionResponseDto.
 type ExpressionPositionResponseDto struct {
-	// AddedVariables What the definition adds here: item where the event has a forEach, the names its lookup captures, the inputs of the tools that do the action
+	// AddedVariables What the definition adds here: item where the event has a forEach, the names its lookup captures, lookup where the lookup calls a tool, the inputs of the tools that do the action
 	AddedVariables []ExpressionPositionResponseDtoAddedVariables `json:"addedVariables"`
 
-	// Calls What can call an expression here, each with the variables it gives. The expression is checked for each caller that the definition has: a binding for the events whose bindings name it, a tool or a schedule for the actions they name. Where the definition has no such caller, it is checked against all of them. Empty where the variables do not depend on what calls the expression
+	// Calls What can call an expression here, each with the variables it gives. The expression is checked for each caller that the definition has: a binding for the events whose bindings name it, a tool or a schedule for the actions they name, and a lookup for the actions of read-only tools. Where the definition has no such caller, it is checked against all of them. Empty where the variables do not depend on what calls the expression
 	Calls []ExpressionCallResponseDto `json:"calls"`
 
 	// Position Where an expression is written, with [*] for any list index or map key; a check names the concrete attribute and resolves it against the supplied definition
@@ -2010,6 +2016,8 @@ type HarnessProfileResourceResponseDto struct {
 
 // HookDefinitionRequestDto defines model for HookDefinitionRequestDto.
 type HookDefinitionRequestDto struct {
+	// Brief Text Spotlight adds to the briefing of the run before the agent starts; may contain ${{ }} expressions that read the steps. On run.starting only
+	Brief          *string                          `json:"brief,omitempty"`
 	Failure        *HookDefinitionRequestDtoFailure `json:"failure,omitempty"`
 	Key            string                           `json:"key"`
 	Match          *HookMatchDto                    `json:"match,omitempty"`
@@ -2099,6 +2107,9 @@ type HookResourceListResponseDto struct {
 type HookResourceResponseDto struct {
 	// Address Names the resource within its workspace; terraform import takes it
 	Address string `json:"address"`
+
+	// Brief Text Spotlight adds to the briefing of the run before the agent starts; may contain ${{ }} expressions that read the steps. On run.starting only
+	Brief *string `json:"brief,omitempty"`
 
 	// Failure What a failed step does to the event: continue lets it go on; block stops it, before an event only
 	Failure HookResourceResponseDtoFailure `json:"failure"`
@@ -2410,6 +2421,9 @@ type RunnerPoolResourceResponseDto struct {
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
 
+	// WorkingCopies Where the hosts keep the working copies of runs: a store that the working copy hook of each host reaches, which saves each archive as a snapshot. With null, Spotlight keeps them as archives in its own storage
+	WorkingCopies *WorkingCopiesResponseDto `json:"workingCopies"`
+
 	// WorkspaceId The workspace it belongs to
 	WorkspaceId string `json:"workspaceId"`
 }
@@ -2451,6 +2465,9 @@ type RunnerTrustResourceResponseDto struct {
 
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
+
+	// WorkingCopies Where the hosts keep the working copies of runs: a store that the working copy hook of each host reaches, which saves each archive as a snapshot. With null, Spotlight keeps them as archives in its own storage
+	WorkingCopies *WorkingCopiesResponseDto `json:"workingCopies"`
 
 	// WorkspaceId The workspace it belongs to
 	WorkspaceId string `json:"workspaceId"`
@@ -2589,6 +2606,15 @@ type TeamResourceResponseDto struct {
 
 	// WorkspaceId The workspace it belongs to
 	WorkspaceId string `json:"workspaceId"`
+}
+
+// WorkingCopiesResponseDto defines model for WorkingCopiesResponseDto.
+type WorkingCopiesResponseDto struct {
+	// Base The snapshot that a new working copy starts from, such as a workspace with its repositories cloned and set up. With null, the hook starts a new working copy as it sees fit, such as an empty disk
+	Base *string `json:"base"`
+
+	// Store The store that the working copy hook of each host keeps working copies in. Spotlight does not read it: any pool or trust with the same store restores the working copies that another one saved. The hook holds what the store needs to be reached; Spotlight never does
+	Store string `json:"store"`
 }
 
 // WorkspaceResourceListResponseDto defines model for WorkspaceResourceListResponseDto.
@@ -3048,6 +3074,15 @@ type UpdateRunnerPoolJSONBody struct {
 
 	// TokenVersion Changed, with a new token, to rotate the pool token in place: the old token stops working at once, while runs already claimed keep their own one-run credentials
 	TokenVersion *int `json:"tokenVersion,omitempty"`
+
+	// WorkingCopies Where the hosts keep the working copies of runs. Left out, Spotlight keeps them as archives in its own storage. Each host runs a working copy hook, the program that its working-copy-hook setting names, which opens each sandbox’s workspace from the store and saves each archive as a snapshot. Give every pool or trust that a line’s runs can go to the same store: a run on a host that reaches another store starts afresh. Only for a pool without provision
+	WorkingCopies *struct {
+		// Base The snapshot a new working copy starts from. A run that starts no session of its own also starts from it when the last working copy descends from another base
+		Base *string `json:"base,omitempty"`
+
+		// Store The name of the store, which Spotlight does not read: any host whose pool or trust names the same store restores its working copies
+		Store string `json:"store"`
+	} `json:"workingCopies,omitempty"`
 }
 
 // UpdateRunnerPoolParams defines parameters for UpdateRunnerPool.
@@ -3102,6 +3137,15 @@ type UpdateRunnerTrustJSONBody struct {
 	Key      string    `json:"key"`
 	Labels   *[]string `json:"labels,omitempty"`
 	Subject  string    `json:"subject"`
+
+	// WorkingCopies Where the hosts keep the working copies of runs. Left out, Spotlight keeps them as archives in its own storage. Each host runs a working copy hook, the program that its working-copy-hook setting names, which opens each sandbox’s workspace from the store and saves each archive as a snapshot. Give every pool or trust that a line’s runs can go to the same store: a run on a host that reaches another store starts afresh
+	WorkingCopies *struct {
+		// Base The snapshot a new working copy starts from. A run that starts no session of its own also starts from it when the last working copy descends from another base
+		Base *string `json:"base,omitempty"`
+
+		// Store The name of the store, which Spotlight does not read: any host whose pool or trust names the same store restores its working copies
+		Store string `json:"store"`
+	} `json:"workingCopies,omitempty"`
 }
 
 // UpdateRunnerTrustParams defines parameters for UpdateRunnerTrust.
@@ -3808,6 +3852,15 @@ type CreateRunnerPoolJSONBody struct {
 
 	// TokenVersion Changed, with a new token, to rotate the pool token in place: the old token stops working at once, while runs already claimed keep their own one-run credentials
 	TokenVersion *int `json:"tokenVersion,omitempty"`
+
+	// WorkingCopies Where the hosts keep the working copies of runs. Left out, Spotlight keeps them as archives in its own storage. Each host runs a working copy hook, the program that its working-copy-hook setting names, which opens each sandbox’s workspace from the store and saves each archive as a snapshot. Give every pool or trust that a line’s runs can go to the same store: a run on a host that reaches another store starts afresh. Only for a pool without provision
+	WorkingCopies *struct {
+		// Base The snapshot a new working copy starts from. A run that starts no session of its own also starts from it when the last working copy descends from another base
+		Base *string `json:"base,omitempty"`
+
+		// Store The name of the store, which Spotlight does not read: any host whose pool or trust names the same store restores its working copies
+		Store string `json:"store"`
+	} `json:"workingCopies,omitempty"`
 }
 
 // CreateRunnerPoolParams defines parameters for CreateRunnerPool.
@@ -3862,6 +3915,15 @@ type CreateRunnerTrustJSONBody struct {
 	Key      string    `json:"key"`
 	Labels   *[]string `json:"labels,omitempty"`
 	Subject  string    `json:"subject"`
+
+	// WorkingCopies Where the hosts keep the working copies of runs. Left out, Spotlight keeps them as archives in its own storage. Each host runs a working copy hook, the program that its working-copy-hook setting names, which opens each sandbox’s workspace from the store and saves each archive as a snapshot. Give every pool or trust that a line’s runs can go to the same store: a run on a host that reaches another store starts afresh
+	WorkingCopies *struct {
+		// Base The snapshot a new working copy starts from. A run that starts no session of its own also starts from it when the last working copy descends from another base
+		Base *string `json:"base,omitempty"`
+
+		// Store The name of the store, which Spotlight does not read: any host whose pool or trust names the same store restores its working copies
+		Store string `json:"store"`
+	} `json:"workingCopies,omitempty"`
 }
 
 // CreateRunnerTrustParams defines parameters for CreateRunnerTrust.
