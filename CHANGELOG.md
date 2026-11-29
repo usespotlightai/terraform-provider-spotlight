@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.0-rc.12](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.11...v0.1.0-rc.12) (2026-11-29)
+
+
+### Features
+
+* add requests_per_day to the search of spotlight_line and its stations ([#89](https://github.com/usespotlightai/terraform-provider-spotlight/issues/89)) ([1665a11](https://github.com/usespotlightai/terraform-provider-spotlight/commit/1665a11097346de2455d56e9869b8ae9a3129981))
+* let a hook plan its briefing and look things up before the agent starts ([#92](https://github.com/usespotlightai/terraform-provider-spotlight/issues/92)) ([62ec89a](https://github.com/usespotlightai/terraform-provider-spotlight/commit/62ec89a490eed2f3f8c3a09129b8abc39c517b02))
+
+
+### Bug Fixes
+
+* name the Spotlight URL when there is no token or the token is refused ([#90](https://github.com/usespotlightai/terraform-provider-spotlight/issues/90)) ([6f798aa](https://github.com/usespotlightai/terraform-provider-spotlight/commit/6f798aae0263b8f30b4ad9c8dd97c99fae97074f))
+
 ## [0.1.0-rc.11](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.10...v0.1.0-rc.11) (2026-11-23)
 
 
