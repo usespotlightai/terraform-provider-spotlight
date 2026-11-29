@@ -14354,10 +14354,11 @@
               "inbox-request",
               "notice",
               "tool",
+              "lookup",
               "schedule"
             ],
             "example": "notice",
-            "description": "What calls the expression: a binding of a task, chat, inbox-request or notice event, a tool, or a schedule"
+            "description": "What calls the expression: a binding of a task, chat, inbox-request or notice event, a tool, a lookup, or a schedule"
           },
           "variables": {
             "example": [
@@ -14403,18 +14404,19 @@
           },
           "addedVariables": {
             "type": "array",
-            "description": "What the definition adds here: item where the event has a forEach, the names its lookup captures, the inputs of the tools that do the action",
+            "description": "What the definition adds here: item where the event has a forEach, the names its lookup captures, lookup where the lookup calls a tool, the inputs of the tools that do the action",
             "items": {
               "type": "string",
               "enum": [
                 "item",
                 "captures",
+                "lookup",
                 "inputs"
               ]
             }
           },
           "calls": {
-            "description": "What can call an expression here, each with the variables it gives. The expression is checked for each caller that the definition has: a binding for the events whose bindings name it, a tool or a schedule for the actions they name. Where the definition has no such caller, it is checked against all of them. Empty where the variables do not depend on what calls the expression",
+            "description": "What can call an expression here, each with the variables it gives. The expression is checked for each caller that the definition has: a binding for the events whose bindings name it, a tool or a schedule for the actions they name, and a lookup for the actions of read-only tools. Where the definition has no such caller, it is checked against all of them. Empty where the variables do not depend on what calls the expression",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ExpressionCallResponseDto"
@@ -14663,6 +14665,11 @@
               "$ref": "#/components/schemas/HookStepDto"
             }
           },
+          "brief": {
+            "type": "string",
+            "example": "The failing test is ${{ step.extract.output.test }}",
+            "description": "Text Spotlight adds to the briefing of the run before the agent starts; may contain ${{ }} expressions that read the steps. On run.starting only"
+          },
           "signing": {
             "nullable": true,
             "type": "object",
@@ -14785,6 +14792,11 @@
             "items": {
               "$ref": "#/components/schemas/HookStepDto"
             }
+          },
+          "brief": {
+            "type": "string",
+            "example": "The failing test is ${{ step.extract.output.test }}",
+            "description": "Text Spotlight adds to the briefing of the run before the agent starts; may contain ${{ }} expressions that read the steps. On run.starting only"
           },
           "signing": {
             "nullable": true,
