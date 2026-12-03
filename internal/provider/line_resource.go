@@ -93,8 +93,11 @@ const (
 )
 
 const (
-	lineSearchCeiling        = 10
-	lineSearchMonthlyCeiling = 50
+	lineSearchCeiling = 10
+	// The least monthly ceiling Spotlight sizes for a line that leaves it out.
+	lineSearchSizedMonthlyCeiling = 150
+	// A canary ceiling left out holds this many searches at the line's search ceiling.
+	lineCanaryMonthSearches  = 4
 	lineMostSearchIterations = 10
 	lineMostSearchRepeats    = 5
 
@@ -291,7 +294,7 @@ func (lineHarmMarginPlan) PlanModifyFloat64(ctx context.Context, req planmodifie
 type lineSearchLimits struct{}
 
 func (lineSearchLimits) Description(_ context.Context) string {
-	return "The ceiling of one search is at most the monthly ceiling, and the cooldown is at most the period."
+	return "The ceiling of one search is at most the monthly ceiling, or the least one Spotlight sizes, and at most a written canary monthly ceiling, and the cooldown is at most the period."
 }
 
 func (v lineSearchLimits) MarkdownDescription(ctx context.Context) string {
@@ -306,11 +309,12 @@ func (lineSearchLimits) ValidateObject(_ context.Context, req validator.ObjectRe
 	attributes := req.ConfigValue.Attributes()
 	ceiling, ceilingSet := attributes["ceiling"].(types.Float64)
 	monthly, monthlySet := attributes["monthly_ceiling"].(types.Float64)
-	if !ceilingSet || !monthlySet || ceiling.IsUnknown() || monthly.IsUnknown() {
+	canary, canarySet := attributes["canary_monthly_ceiling"].(types.Float64)
+	if !ceilingSet || !monthlySet || !canarySet || ceiling.IsUnknown() || monthly.IsUnknown() || canary.IsUnknown() {
 		return
 	}
 
-	perSearch, perMonth := float64(lineSearchCeiling), float64(lineSearchMonthlyCeiling)
+	perSearch, perMonth := float64(lineSearchCeiling), float64(lineSearchSizedMonthlyCeiling)
 	if !ceiling.IsNull() {
 		perSearch = ceiling.ValueFloat64()
 	}
@@ -319,10 +323,20 @@ func (lineSearchLimits) ValidateObject(_ context.Context, req validator.ObjectRe
 	}
 
 	if perSearch > perMonth {
+		most := fmt.Sprintf("`monthly_ceiling`, %g", perMonth)
+		if monthly.IsNull() {
+			most = fmt.Sprintf("%g, the least `monthly_ceiling` Spotlight sizes", perMonth)
+		}
 		resp.Diagnostics.AddAttributeError(
 			req.Path.AtName("ceiling"),
 			"Search Ceiling Above The Monthly Ceiling",
-			fmt.Sprintf("The ceiling of one search, %g, must be at most `monthly_ceiling`, %g.", perSearch, perMonth),
+			fmt.Sprintf("The ceiling of one search, %g, must be at most %s.", perSearch, most),
+		)
+	} else if !canary.IsNull() && perSearch > canary.ValueFloat64() {
+		resp.Diagnostics.AddAttributeError(
+			req.Path.AtName("ceiling"),
+			"Search Ceiling Above The Canary Monthly Ceiling",
+			fmt.Sprintf("The ceiling of one search, %g, must be at most `canary_monthly_ceiling`, %g.", perSearch, canary.ValueFloat64()),
 		)
 	}
 
@@ -517,7 +531,7 @@ func lineSchema() schema.Schema {
 								"ceiling": schema.Float64Attribute{
 									Optional:            true,
 									Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
-									MarkdownDescription: "The most one search of this station may spend, in the line's `currency`, above 0 and at most the line's `monthly_ceiling` and 1,000.",
+									MarkdownDescription: "The most one search of this station may spend, in the line's `currency`, above 0 and at most the line's `monthly_ceiling` (150 while Spotlight sizes it) and 1,000.",
 								},
 								"period": schema.StringAttribute{
 									Optional:            true,
@@ -661,10 +675,13 @@ func lineSchema() schema.Schema {
 					"enabled": lineFlag("Whether Spotlight searches the line's work stations on its own. `true` when left out.", true),
 					"monthly_ceiling": schema.Float64Attribute{
 						Optional:            true,
-						Computed:            true,
-						Default:             float64default.StaticFloat64(lineSearchMonthlyCeiling),
 						Validators:          []validator.Float64{float64validator.AtLeast(0), float64validator.NoneOf(0)},
-						MarkdownDescription: "The most all automatic searches of the line may spend in one calendar month, in `currency`, above 0. 50 when left out.",
+						MarkdownDescription: "The most the line's replay searches may spend in one calendar month, in `currency`, above 0, counting what judging their runs costs. When left out, Spotlight sizes it from what the line's task runs cost over the last 30 days: a fifth of that, at least 150 and at most 1,000. Spotlight tells the team once a month when its searches committed four fifths of it.",
+					},
+					"canary_monthly_ceiling": schema.Float64Attribute{
+						Optional:            true,
+						Validators:          []validator.Float64{float64validator.AtLeast(0), float64validator.NoneOf(0)},
+						MarkdownDescription: "The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling` when left out.",
 					},
 					"currency": schema.StringAttribute{
 						Optional:            true,
@@ -678,7 +695,7 @@ func lineSchema() schema.Schema {
 						Computed:            true,
 						Default:             float64default.StaticFloat64(lineSearchCeiling),
 						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
-						MarkdownDescription: "The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` and 1,000. 10 when left out.",
+						MarkdownDescription: "The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. 10 when left out.",
 					},
 					"period":   lineDurationAttribute("The longest time between two scheduled searches of a station, as in `12h` or `7d`, from 1h to 365d. `7d` when left out.", lineSearchPeriod),
 					"on_alert": lineFlag("Whether an alert that goes off on a station starts a search. `true` when left out.", true),
