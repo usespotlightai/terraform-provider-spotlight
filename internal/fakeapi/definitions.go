@@ -475,9 +475,13 @@ func maintained(definition map[string]any, worked map[string]bool, errs *[]field
 	if open, ok := maintenance["maxOpen"].(float64); !ok || open < 1 || open > 20 || open != math.Trunc(open) {
 		*errs = append(*errs, fieldError{"maintenance.maxOpen", "must be a whole number from 1 to 20"})
 	}
-	if file := textOf(maintenance["file"]); file != "ask" && file != "automatic" {
-		*errs = append(*errs, fieldError{"maintenance.file", "must be one of ask, automatic"})
+	orDefault(maintenance, "search", "automatic")
+	for _, field := range []string{"file", "search"} {
+		if filing := textOf(maintenance[field]); filing != "ask" && filing != "automatic" {
+			*errs = append(*errs, fieldError{"maintenance." + field, "must be one of ask, automatic"})
+		}
 	}
+	canaried(maintenance, errs)
 
 	station, named := maintenance["station"].(string)
 	switch {
@@ -488,6 +492,41 @@ func maintained(definition map[string]any, worked map[string]bool, errs *[]field
 	}
 
 	definition["maintenance"] = maintenance
+}
+
+var canaryByDefault = map[string]any{"enabled": true, "share": 0.3, "window": "14d", "margin": 0.05, "onPass": "suggest"}
+
+// canaried fills a written canary's defaults, and leaves out one that is all defaults, as Spotlight does.
+func canaried(maintenance map[string]any, errs *[]fieldError) {
+	canary, ok := maintenance["canary"].(map[string]any)
+	if !ok {
+		return
+	}
+
+	canary = maps.Clone(canary)
+	for field, fallback := range canaryByDefault {
+		orDefault(canary, field, fallback)
+	}
+
+	if share, ok := canary["share"].(float64); !ok || share < 0.2 || share > 0.5 {
+		*errs = append(*errs, fieldError{"maintenance.canary", "share must be from 0.2 to 0.5"})
+	}
+	if margin, ok := canary["margin"].(float64); !ok || margin <= 0 || margin > 0.25 {
+		*errs = append(*errs, fieldError{"maintenance.canary", "margin must be above 0 and at most 0.25"})
+	}
+	if !isDuration(canary["window"]) {
+		*errs = append(*errs, fieldError{"maintenance.canary", "window must be a whole number of minutes, hours or days, as in 90m, 12h or 7d"})
+	}
+	if pass := textOf(canary["onPass"]); pass != "suggest" && pass != "merge" {
+		*errs = append(*errs, fieldError{"maintenance.canary", "onPass must be one of suggest, merge"})
+	}
+
+	if maps.Equal(canary, canaryByDefault) {
+		delete(maintenance, "canary")
+		return
+	}
+
+	maintenance["canary"] = canary
 }
 
 func repositories(definition map[string]any, errs *[]fieldError) {
