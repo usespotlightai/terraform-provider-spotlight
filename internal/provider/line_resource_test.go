@@ -1286,11 +1286,17 @@ const lineTwoWorkStations = `
 `
 
 func lineMaintenanceOf(enabled bool, station knownvalue.Check, maxOpen int64, file string) knownvalue.Check {
+	return lineMaintenanceSearchedOf(enabled, station, maxOpen, file, "automatic", knownvalue.Null())
+}
+
+func lineMaintenanceSearchedOf(enabled bool, station knownvalue.Check, maxOpen int64, file, search string, canary knownvalue.Check) knownvalue.Check {
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
 		"enabled":  knownvalue.Bool(enabled),
 		"station":  station,
 		"max_open": knownvalue.Int64Exact(maxOpen),
 		"file":     knownvalue.StringExact(file),
+		"search":   knownvalue.StringExact(search),
+		"canary":   canary,
 	})
 }
 
@@ -1383,6 +1389,75 @@ func TestLineMaintenanceOffNeedsNoStation(t *testing.T) {
 	})
 }
 
+func TestLineMaintenanceSearchAndCanary(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	asked := lineMaintained(lineOneWorkStation, `
+  maintenance {
+    file   = "automatic"
+    search = "ask"
+
+    canary {
+      share   = 0.5
+      window  = "7d"
+      margin  = 0.1
+      on_pass = "merge"
+    }
+  }
+`)
+	byDefault := lineMaintained(lineOneWorkStation, `
+  maintenance {
+    file = "automatic"
+  }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: asked,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceSearchedOf(true, knownvalue.Null(), 2, "automatic", "ask",
+						knownvalue.ObjectExact(map[string]knownvalue.Check{
+							"enabled": knownvalue.Bool(true),
+							"share":   knownvalue.Float64Exact(0.5),
+							"window":  knownvalue.StringExact("7d"),
+							"margin":  knownvalue.Float64Exact(0.1),
+							"on_pass": knownvalue.StringExact("merge"),
+						}))),
+				},
+			},
+			{
+				Config:   asked,
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      lineAddress,
+				ImportState:       true,
+				ImportStateIdFunc: lineImportID,
+				ImportStateVerify: true,
+			},
+			{
+				Config: byDefault,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceSearchedOf(true, knownvalue.Null(), 2, "automatic", "automatic", knownvalue.Null())),
+				},
+			},
+			{
+				Config:   byDefault,
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      lineAddress,
+				ImportState:       true,
+				ImportStateIdFunc: lineImportID,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
 func lineMaintenanceInvalid(t *testing.T, config string, want *regexp.Regexp) {
 	t.Helper()
 
@@ -1418,6 +1493,33 @@ func TestLineMaintenanceFilesByAskingOrAutomatically(t *testing.T) {
     file = "sometimes"
   }
 `), regexp.MustCompile(`(?s)maintenance\.file value must be one of`))
+}
+
+func TestLineMaintenanceSearchesByAskingOrAutomatically(t *testing.T) {
+	lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
+  maintenance {
+    search = "sometimes"
+  }
+`), regexp.MustCompile(`(?s)maintenance\.search value must be one of`))
+}
+
+func TestLineMaintenanceCanaryIsBounded(t *testing.T) {
+	for setting, want := range map[string]string{
+		`share = 0.1`:       `maintenance\.canary\.share value must be between 0\.2`,
+		`share = 0.6`:       `maintenance\.canary\.share value must be between 0\.2`,
+		`margin = 0`:        `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
+		`margin = 0.3`:      `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
+		`window = "2w"`:     `Invalid Duration`,
+		`on_pass = "never"`: `maintenance\.canary\.on_pass value must be one of`,
+	} {
+		lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
+  maintenance {
+    canary {
+      `+setting+`
+    }
+  }
+`), regexp.MustCompile(`(?s)`+want))
+	}
 }
 
 func TestLineMaintenanceKeepsAFewTasksOpen(t *testing.T) {

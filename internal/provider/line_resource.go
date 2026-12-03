@@ -71,6 +71,20 @@ const (
 var lineMaintenanceFilings = []string{"ask", "automatic"}
 
 const (
+	lineCanaryShare       = 0.3
+	lineCanaryLeastShare  = 0.2
+	lineCanaryMostShare   = 0.5
+	lineCanaryWindow      = "14d"
+	lineCanaryMargin      = 0.05
+	lineCanaryMostMargin  = 0.25
+	lineCanaryOnPass      = "suggest"
+	lineMaintenanceSearch = "automatic"
+	lineMaintenanceFiling = "ask"
+)
+
+var lineCanaryPasses = []string{"suggest", "merge"}
+
+const (
 	lineSearchPeriod   = "7d"
 	lineSearchCooldown = "3d"
 )
@@ -626,9 +640,46 @@ func lineSchema() schema.Schema {
 					"file": schema.StringAttribute{
 						Optional:            true,
 						Computed:            true,
-						Default:             stringdefault.StaticString("ask"),
+						Default:             stringdefault.StaticString(lineMaintenanceFiling),
 						Validators:          []validator.String{stringvalidator.OneOf(lineMaintenanceFilings...)},
 						MarkdownDescription: "How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.",
+					},
+					"search": schema.StringAttribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             stringdefault.StaticString(lineMaintenanceSearch),
+						Validators:          []validator.String{stringvalidator.OneOf(lineMaintenanceFilings...)},
+						MarkdownDescription: "How a pattern about a station's config goes to a station search when `file` is `automatic`: `automatic`, when Spotlight asks for the search itself, or `ask`, when a person does. `automatic` when left out.",
+					},
+				},
+				Blocks: map[string]schema.Block{
+					"canary": schema.SingleNestedBlock{
+						MarkdownDescription: "How the line tries a station config that people approved on a share of the station's live tasks before the config merges. Left out, the canary is on with the defaults.",
+						Attributes: map[string]schema.Attribute{
+							"enabled": lineFlag("Whether approved station configs run as a canary before they merge. `true` when left out.", true),
+							"share": schema.Float64Attribute{
+								Optional:            true,
+								Computed:            true,
+								Default:             float64default.StaticFloat64(lineCanaryShare),
+								Validators:          []validator.Float64{float64validator.Between(lineCanaryLeastShare, lineCanaryMostShare)},
+								MarkdownDescription: "The share of the station's live tasks that run the candidate config, from 0.2 to 0.5. 0.3 when left out.",
+							},
+							"window": lineDurationAttribute("How long the canary runs at most, as in `7d` or `14d`, from 1h to 365d. `14d` when left out.", lineCanaryWindow),
+							"margin": schema.Float64Attribute{
+								Optional:            true,
+								Computed:            true,
+								Default:             float64default.StaticFloat64(lineCanaryMargin),
+								Validators:          []validator.Float64{lineAboveZero{most: lineCanaryMostMargin}},
+								MarkdownDescription: "How much worse than the live config the candidate may do and still pass, as a share of tasks, above 0 and at most 0.25. 0.05 when left out.",
+							},
+							"on_pass": schema.StringAttribute{
+								Optional:            true,
+								Computed:            true,
+								Default:             stringdefault.StaticString(lineCanaryOnPass),
+								Validators:          []validator.String{stringvalidator.OneOf(lineCanaryPasses...)},
+								MarkdownDescription: "What Spotlight does when the canary passes: `suggest`, when it asks people to merge the config, or `merge`, when it merges it. `suggest` when left out.",
+							},
+						},
 					},
 				},
 			},

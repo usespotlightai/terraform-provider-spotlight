@@ -116,6 +116,13 @@ resource "spotlight_line" "core_delivery" {
     station  = "implementation"
     max_open = 2
     file     = "ask"
+    search   = "automatic"
+
+    canary {
+      share   = 0.3
+      window  = "14d"
+      on_pass = "suggest"
+    }
   }
 
   replay_check {
@@ -177,10 +184,24 @@ resource "spotlight_line" "core_delivery" {
 
 Optional:
 
+- `canary` (Block, Optional) How the line tries a station config that people approved on a share of the station's live tasks before the config merges. Left out, the canary is on with the defaults. (see [below for nested schema](#nestedblock--maintenance--canary))
 - `enabled` (Boolean) Whether patterns of corrections surface on the line. `true` when left out.
 - `file` (String) How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.
 - `max_open` (Number) How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. 2 when left out.
+- `search` (String) How a pattern about a station's config goes to a station search when `file` is `automatic`: `automatic`, when Spotlight asks for the search itself, or `ask`, when a person does. `automatic` when left out.
 - `station` (String) The work station that takes maintenance tasks, by key. A line with more than one work station must name it, because the first one is often a planner or triage. The line's one work station when left out on a line with one.
+
+<a id="nestedblock--maintenance--canary"></a>
+### Nested Schema for `maintenance.canary`
+
+Optional:
+
+- `enabled` (Boolean) Whether approved station configs run as a canary before they merge. `true` when left out.
+- `margin` (Number) How much worse than the live config the candidate may do and still pass, as a share of tasks, above 0 and at most 0.25. 0.05 when left out.
+- `on_pass` (String) What Spotlight does when the canary passes: `suggest`, when it asks people to merge the config, or `merge`, when it merges it. `suggest` when left out.
+- `share` (Number) The share of the station's live tasks that run the candidate config, from 0.2 to 0.5. 0.3 when left out.
+- `window` (String) How long the canary runs at most, as in `7d` or `14d`, from 1h to 365d. `14d` when left out.
+
 
 
 <a id="nestedblock--reaction"></a>

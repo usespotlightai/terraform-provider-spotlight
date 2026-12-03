@@ -143,6 +143,16 @@ type lineMaintenance struct {
 	Station types.String `tfsdk:"station"`
 	MaxOpen types.Int64  `tfsdk:"max_open"`
 	File    types.String `tfsdk:"file"`
+	Search  types.String `tfsdk:"search"`
+	Canary  *lineCanary  `tfsdk:"canary"`
+}
+
+type lineCanary struct {
+	Enabled types.Bool    `tfsdk:"enabled"`
+	Share   types.Float64 `tfsdk:"share"`
+	Window  types.String  `tfsdk:"window"`
+	Margin  types.Float64 `tfsdk:"margin"`
+	OnPass  types.String  `tfsdk:"on_pass"`
 }
 
 type lineWritten map[string]any
@@ -347,6 +357,16 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 		maintenance.text("station", plan.Maintenance.Station)
 		maintenance.count("maxOpen", plan.Maintenance.MaxOpen)
 		maintenance.text("file", plan.Maintenance.File)
+		maintenance.text("search", plan.Maintenance.Search)
+		if canary := plan.Maintenance.Canary; canary != nil {
+			written := lineWritten{}
+			written.flag("enabled", canary.Enabled)
+			written.number("share", canary.Share)
+			written.text("window", canary.Window)
+			written.number("margin", canary.Margin)
+			written.text("onPass", canary.OnPass)
+			maintenance["canary"] = map[string]any(written)
+		}
 		line["maintenance"] = map[string]any(maintenance)
 	}
 
@@ -395,6 +415,15 @@ func (r lineRead) countOr(name string, fallback int64) types.Int64 {
 	}
 
 	return types.Int64Value(fallback)
+}
+
+// textOr reads a text that a Spotlight from before the setting leaves out as its default.
+func (r lineRead) textOr(name, fallback string) types.String {
+	if value := r.text(name); !value.IsNull() {
+		return value
+	}
+
+	return types.StringValue(fallback)
 }
 
 func (r lineRead) texts(name string) []attr.Value {
@@ -528,6 +557,16 @@ func lineAnswered(answer client.Line) LineResourceModel {
 			Station: found.text("station"),
 			MaxOpen: found.count("maxOpen"),
 			File:    found.text("file"),
+			Search:  found.textOr("search", lineMaintenanceSearch),
+		}
+		if canary, ok := found.object("canary"); ok {
+			model.Maintenance.Canary = &lineCanary{
+				Enabled: canary.flag("enabled"),
+				Share:   canary.number("share"),
+				Window:  canary.text("window"),
+				Margin:  canary.number("margin"),
+				OnPass:  canary.text("onPass"),
+			}
 		}
 	}
 
