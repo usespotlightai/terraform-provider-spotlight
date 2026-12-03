@@ -660,7 +660,7 @@ func lineSchema() schema.Schema {
 							"share": schema.Float64Attribute{
 								Optional:            true,
 								Computed:            true,
-								Default:             float64default.StaticFloat64(lineCanaryShare),
+								Default:             float64Default(lineCanaryShare),
 								Validators:          []validator.Float64{float64validator.Between(lineCanaryLeastShare, lineCanaryMostShare)},
 								MarkdownDescription: "The share of the station's live tasks that run the candidate config, from 0.2 to 0.5. 0.3 when left out.",
 							},
@@ -668,7 +668,7 @@ func lineSchema() schema.Schema {
 							"margin": schema.Float64Attribute{
 								Optional:            true,
 								Computed:            true,
-								Default:             float64default.StaticFloat64(lineCanaryMargin),
+								Default:             float64Default(lineCanaryMargin),
 								Validators:          []validator.Float64{lineAboveZero{most: lineCanaryMostMargin}},
 								MarkdownDescription: "How much worse than the live config the candidate may do and still pass, as a share of tasks, above 0 and at most 0.25. 0.05 when left out.",
 							},
@@ -825,7 +825,9 @@ func (r *LineResource) Read(ctx context.Context, req resource.ReadRequest, resp 
 		prior = nil
 	}
 
-	resp.Diagnostics.Append(resp.State.Set(ctx, lineModel(line, prior))...)
+	model := lineModel(line, prior)
+	lineKeptCanary(&model, state)
+	resp.Diagnostics.Append(resp.State.Set(ctx, model)...)
 	resp.Diagnostics.Append(setIdentity(ctx, resp.Identity, line.ID)...)
 	resp.Diagnostics.Append(rememberAnswer(ctx, resp.Private, lineSettable(line))...)
 }
