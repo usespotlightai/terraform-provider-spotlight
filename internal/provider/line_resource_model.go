@@ -113,9 +113,10 @@ type lineSearch struct {
 	Cooldown       types.String  `tfsdk:"cooldown"`
 	RequestsPerDay types.Int64   `tfsdk:"requests_per_day"`
 
-	CatastropheMargin types.Float64 `tfsdk:"catastrophe_margin"`
-	GateTasks         types.Int64   `tfsdk:"gate_tasks"`
-	GateWaitDays      types.Int64   `tfsdk:"gate_wait_days"`
+	CanaryMonthlyCeiling types.Float64 `tfsdk:"canary_monthly_ceiling"`
+	CatastropheMargin    types.Float64 `tfsdk:"catastrophe_margin"`
+	GateTasks            types.Int64   `tfsdk:"gate_tasks"`
+	GateWaitDays         types.Int64   `tfsdk:"gate_wait_days"`
 }
 
 type lineStationSearch struct {
@@ -350,6 +351,7 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 		search.flag("onAlert", plan.Search.OnAlert)
 		search.text("cooldown", plan.Search.Cooldown)
 		search.count("requestsPerDay", plan.Search.RequestsPerDay)
+		search.number("canaryMonthlyCeiling", plan.Search.CanaryMonthlyCeiling)
 		search.number("catastropheMargin", plan.Search.CatastropheMargin)
 		search.count("gateTasks", plan.Search.GateTasks)
 		search.count("gateWaitDays", plan.Search.GateWaitDays)
@@ -582,9 +584,10 @@ func lineAnswered(answer client.Line) LineResourceModel {
 			Cooldown:       found.text("cooldown"),
 			RequestsPerDay: found.countOr("requestsPerDay", lineSearchRequestsPerDay),
 
-			CatastropheMargin: found.numberOr("catastropheMargin", lineSearchCatastropheMargin),
-			GateTasks:         found.countOr("gateTasks", lineSearchGateTasks),
-			GateWaitDays:      found.countOr("gateWaitDays", lineSearchGateWaitDays),
+			CanaryMonthlyCeiling: found.number("canaryMonthlyCeiling"),
+			CatastropheMargin:    found.numberOr("catastropheMargin", lineSearchCatastropheMargin),
+			GateTasks:            found.countOr("gateTasks", lineSearchGateTasks),
+			GateWaitDays:         found.countOr("gateWaitDays", lineSearchGateWaitDays),
 		}
 	}
 

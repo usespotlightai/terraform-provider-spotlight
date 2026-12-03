@@ -2109,6 +2109,7 @@ resource "spotlight_line" "core_delivery" {
 `
 }
 
+// A monthly ceiling of 0 stands for one left out, which Spotlight sizes.
 func lineSearch(enabled bool, monthlyCeiling float64, currency string, ceiling float64, period string, onAlert bool, cooldown string, requestsPerDay int64) knownvalue.Check {
 	return lineSearchGated(enabled, monthlyCeiling, currency, ceiling, period, onAlert, cooldown, requestsPerDay, lineSearchGates{0.25, 6, 21})
 }
@@ -2121,18 +2122,24 @@ type lineSearchGates struct {
 }
 
 func lineSearchGated(enabled bool, monthlyCeiling float64, currency string, ceiling float64, period string, onAlert bool, cooldown string, requestsPerDay int64, gates lineSearchGates) knownvalue.Check {
+	var monthly knownvalue.Check = knownvalue.Null()
+	if monthlyCeiling > 0 {
+		monthly = knownvalue.Float64Exact(monthlyCeiling)
+	}
+
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
-		"enabled":            knownvalue.Bool(enabled),
-		"monthly_ceiling":    knownvalue.Float64Exact(monthlyCeiling),
-		"currency":           knownvalue.StringExact(currency),
-		"ceiling":            knownvalue.Float64Exact(ceiling),
-		"period":             knownvalue.StringExact(period),
-		"on_alert":           knownvalue.Bool(onAlert),
-		"cooldown":           knownvalue.StringExact(cooldown),
-		"requests_per_day":   knownvalue.Int64Exact(requestsPerDay),
-		"catastrophe_margin": knownvalue.Float64Exact(gates.catastropheMargin),
-		"gate_tasks":         knownvalue.Int64Exact(gates.gateTasks),
-		"gate_wait_days":     knownvalue.Int64Exact(gates.gateWaitDays),
+		"enabled":                knownvalue.Bool(enabled),
+		"monthly_ceiling":        monthly,
+		"canary_monthly_ceiling": knownvalue.Null(),
+		"currency":               knownvalue.StringExact(currency),
+		"ceiling":                knownvalue.Float64Exact(ceiling),
+		"period":                 knownvalue.StringExact(period),
+		"on_alert":               knownvalue.Bool(onAlert),
+		"cooldown":               knownvalue.StringExact(cooldown),
+		"requests_per_day":       knownvalue.Int64Exact(requestsPerDay),
+		"catastrophe_margin":     knownvalue.Float64Exact(gates.catastropheMargin),
+		"gate_tasks":             knownvalue.Int64Exact(gates.gateTasks),
+		"gate_wait_days":         knownvalue.Int64Exact(gates.gateWaitDays),
 	})
 }
 
@@ -2181,7 +2188,7 @@ func TestLineSearchPolicy(t *testing.T) {
 			{
 				Config: defaulted,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search"), lineSearch(true, 50, "USD", 10, "7d", true, "3d", 3)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search"), lineSearch(true, 0, "USD", 10, "7d", true, "3d", 3)),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "search"), knownvalue.Null()),
 				},
 			},
@@ -2289,9 +2296,69 @@ func TestLineSearchCeilingIsAtMostTheMonthlyCeiling(t *testing.T) {
 func TestLineStationSearchCeilingIsAtMostTheLinesMonthlyCeiling(t *testing.T) {
 	lineSearchInvalid(t, `
     search {
-      ceiling = 60
+      ceiling = 160
     }
 `, "", regexp.MustCompile(`(?s)station\[1\]\.search\.ceiling.*monthly ceiling`))
+}
+
+func TestLineSearchKeepsAWrittenCanaryMonthlyCeiling(t *testing.T) {
+	fake := fakeapi.New(t)
+	written := lineSearchedAt("", `
+  search {
+    ceiling                = 20
+    canary_monthly_ceiling = 30
+  }
+`)
+	sized := lineSearchedAt("", `
+  search {
+    ceiling = 20
+  }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: written,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search").AtMapKey("canary_monthly_ceiling"), knownvalue.Float64Exact(30)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search").AtMapKey("monthly_ceiling"), knownvalue.Null()),
+				},
+			},
+			{
+				Config:   written,
+				PlanOnly: true,
+			},
+			{
+				Config: sized,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search").AtMapKey("canary_monthly_ceiling"), knownvalue.Null()),
+				},
+			},
+			{
+				Config:   sized,
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func TestLineSearchCeilingIsAtMostAWrittenCanaryMonthlyCeiling(t *testing.T) {
+	lineSearchInvalid(t, "", `
+  search {
+    ceiling                = 30
+    canary_monthly_ceiling = 20
+  }
+`, regexp.MustCompile(`(?s)Search Ceiling Above The Canary Monthly Ceiling.*canary_monthly_ceiling`))
+}
+
+func TestLineSearchCeilingIsAtMostTheLeastSizedMonthlyCeiling(t *testing.T) {
+	lineSearchInvalid(t, "", `
+  search {
+    ceiling = 160
+  }
+`, regexp.MustCompile(`(?s)Search Ceiling Above The Monthly Ceiling.*150, the least\s+.monthly_ceiling. Spotlight sizes`))
 }
 
 func TestLineSearchCooldownIsAtMostThePeriod(t *testing.T) {
@@ -2421,7 +2488,7 @@ func TestAccLineSearchPolicy(t *testing.T) {
 			{
 				Config: written,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("search"), lineSearch(true, 50, "USD", 10, "7d", true, "3d", 3)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("search"), lineSearch(true, 0, "USD", 10, "7d", true, "3d", 3)),
 				},
 			},
 			{

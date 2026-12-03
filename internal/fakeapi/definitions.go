@@ -310,7 +310,6 @@ var (
 	durationMinutes = map[string]float64{"m": 1, "h": 60, "d": 24 * 60}
 	searchDefaults  = map[string]any{
 		"enabled":        true,
-		"monthlyCeiling": float64(50),
 		"currency":       "USD",
 		"ceiling":        float64(10),
 		"period":         "7d",
@@ -346,8 +345,16 @@ func lineSearched(definition map[string]any, errs *[]fieldError) {
 	maps.Copy(search, written)
 	search["currency"] = strings.ToUpper(strings.TrimSpace(textOf(search["currency"])))
 
-	monthly, _ := search["monthlyCeiling"].(float64)
+	// Spotlight sizes a monthly ceiling left out from the line's live spend, at least 150.
+	monthly, monthlyWritten := search["monthlyCeiling"].(float64)
+	if !monthlyWritten {
+		monthly = 150
+	}
 	ceiling, _ := search["ceiling"].(float64)
+	canary, canaryWritten := search["canaryMonthlyCeiling"].(float64)
+	if canaryWritten && canary <= 0 {
+		*errs = append(*errs, fieldError{"search.canaryMonthlyCeiling", "must be above 0"})
+	}
 	if monthly <= 0 {
 		*errs = append(*errs, fieldError{"search.monthlyCeiling", "must be above 0"})
 	}
@@ -355,6 +362,8 @@ func lineSearched(definition map[string]any, errs *[]fieldError) {
 		*errs = append(*errs, fieldError{"search.ceiling", "must be above 0 and at most 1,000"})
 	} else if ceiling > monthly {
 		*errs = append(*errs, fieldError{"search.ceiling", fmt.Sprintf("must be at most the monthly ceiling, %g", monthly)})
+	} else if canaryWritten && ceiling > canary {
+		*errs = append(*errs, fieldError{"search.ceiling", fmt.Sprintf("must be at most the canary monthly ceiling, %g", canary)})
 	}
 	for _, field := range []string{"period", "cooldown"} {
 		if !isDuration(search[field]) {
