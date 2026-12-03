@@ -1468,6 +1468,47 @@ func TestLineMaintenanceSearchAndCanary(t *testing.T) {
 }
 
 // Spotlight leaves out a canary that is all defaults, so the block written with defaults stays as planned.
+// Left out, the harm margin is planned as Spotlight sizes it, so a change of margin shows its value rather than one known after apply.
+func TestLineMaintenanceCanaryPlansItsHarmMargin(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	withMargin := func(margin string) string {
+		return lineMaintained(lineOneWorkStation, `
+  maintenance {
+    canary {
+      margin = `+margin+`
+    }
+  }
+`)
+	}
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: withMargin("0.05"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance").AtMapKey("canary").AtMapKey("harm_margin"), knownvalue.Float64Exact(0.1))},
+				},
+			},
+			{
+				Config: withMargin("0.2"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance").AtMapKey("canary").AtMapKey("harm_margin"), knownvalue.Float64Exact(0.2))},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance").AtMapKey("canary").AtMapKey("harm_margin"), knownvalue.Float64Exact(0.2)),
+				},
+			},
+			{
+				Config:   withMargin("0.2"),
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
 func TestLineMaintenanceCanaryWrittenWithDefaults(t *testing.T) {
 	fake := fakeapi.New(t)
 
@@ -1554,13 +1595,15 @@ func TestLineMaintenanceSearchesByAskingOrAutomatically(t *testing.T) {
 
 func TestLineMaintenanceCanaryIsBounded(t *testing.T) {
 	for setting, want := range map[string]string{
-		`share = 0.1`:       `maintenance\.canary\.share value must be between 0\.2`,
-		`share = 0.6`:       `maintenance\.canary\.share value must be between 0\.2`,
-		`margin = 0`:        `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
-		`margin = 0.3`:      `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
-		`harm_margin = 0.3`: `maintenance\.canary\.harm_margin must be greater than 0 and at most 0\.25`,
-		`window = "2w"`:     `Invalid Duration`,
-		`on_pass = "never"`: `maintenance\.canary\.on_pass value must be one of`,
+		`share = 0.1`:                            `maintenance\.canary\.share value must be between 0\.2`,
+		`share = 0.6`:                            `maintenance\.canary\.share value must be between 0\.2`,
+		`margin = 0`:                             `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
+		`margin = 0.3`:                           `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
+		`harm_margin = 0.3`:                      `maintenance\.canary\.harm_margin must be greater than 0 and at most 0\.25`,
+		"margin = 0.2\n      harm_margin = 0.15": `(?s)Canary Harm Margin Below Its Margin.*must be at least .margin., 0\.2`,
+		`harm_margin = 0.04`:                     `(?s)Canary Harm Margin Below Its Margin.*must be at least .margin., 0\.05`,
+		`window = "2w"`:                          `Invalid Duration`,
+		`on_pass = "never"`:                      `maintenance\.canary\.on_pass value must be one of`,
 	} {
 		lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
   maintenance {

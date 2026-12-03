@@ -20,6 +20,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/float64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -223,6 +224,68 @@ func lineDurationAttribute(description, fallback string) schema.StringAttribute 
 		Validators:          []validator.String{lineDuration{}},
 		MarkdownDescription: description,
 	}
+}
+
+// lineCanaryHarm checks that a canary's harm margin is at least its margin, as Spotlight does.
+type lineCanaryHarm struct{}
+
+func (lineCanaryHarm) Description(_ context.Context) string {
+	return "The harm margin of a canary is at least its margin."
+}
+
+func (v lineCanaryHarm) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (lineCanaryHarm) ValidateObject(_ context.Context, req validator.ObjectRequest, resp *validator.ObjectResponse) {
+	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+
+	attributes := req.ConfigValue.Attributes()
+	harm, harmSet := attributes["harm_margin"].(types.Float64)
+	margin, marginSet := attributes["margin"].(types.Float64)
+	if !harmSet || !marginSet || harm.IsNull() || harm.IsUnknown() || margin.IsUnknown() {
+		return
+	}
+
+	least := float64(lineCanaryMargin)
+	if !margin.IsNull() {
+		least = margin.ValueFloat64()
+	}
+
+	if harm.ValueFloat64() < least {
+		resp.Diagnostics.AddAttributeError(
+			req.Path.AtName("harm_margin"),
+			"Canary Harm Margin Below Its Margin",
+			fmt.Sprintf("The harm margin, %g, must be at least `margin`, %g.", harm.ValueFloat64(), least),
+		)
+	}
+}
+
+// lineHarmMarginPlan plans a harm margin left out as Spotlight sizes it: the larger of 0.1 and the canary's margin.
+type lineHarmMarginPlan struct{}
+
+func (lineHarmMarginPlan) Description(_ context.Context) string {
+	return "Left out, the larger of 0.1 and the canary's margin."
+}
+
+func (v lineHarmMarginPlan) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (lineHarmMarginPlan) PlanModifyFloat64(ctx context.Context, req planmodifier.Float64Request, resp *planmodifier.Float64Response) {
+	if !req.ConfigValue.IsNull() {
+		return
+	}
+
+	var margin types.Float64
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, req.Path.ParentPath().AtName("margin"), &margin)...)
+	if resp.Diagnostics.HasError() || margin.IsNull() || margin.IsUnknown() {
+		return
+	}
+
+	resp.PlanValue = float64AsWritten(max(lineCanaryHarmMargin, margin.ValueFloat64()))
 }
 
 type lineSearchLimits struct{}
@@ -691,6 +754,7 @@ func lineSchema() schema.Schema {
 				Blocks: map[string]schema.Block{
 					"canary": schema.SingleNestedBlock{
 						MarkdownDescription: "How the line tries a station config that people approved on a share of the station's live tasks before the config merges. Left out, the canary is on with the defaults.",
+						Validators:          []validator.Object{lineCanaryHarm{}},
 						Attributes: map[string]schema.Attribute{
 							"enabled": lineFlag("Whether approved station configs run as a canary before they merge. `true` when left out.", true),
 							"share": schema.Float64Attribute{
@@ -712,6 +776,7 @@ func lineSchema() schema.Schema {
 								Optional:            true,
 								Computed:            true,
 								Validators:          []validator.Float64{lineAboveZero{most: lineCanaryMostMargin}},
+								PlanModifiers:       []planmodifier.Float64{lineHarmMarginPlan{}},
 								MarkdownDescription: "The widest margin a canary aimed at a pattern may bound its quality guards to, at least `margin` and at most 0.25; Spotlight sizes it to the station's volume. The larger of 0.1 and `margin` when left out.",
 							},
 							"on_pass": schema.StringAttribute{
