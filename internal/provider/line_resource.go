@@ -64,8 +64,9 @@ const lineMostWarmSandboxes = 5
 const lineAllClaims = 1
 
 const (
-	lineMaintenanceOpen     = 2
-	lineMostMaintenanceOpen = 20
+	lineMaintenanceOpen       = 2
+	lineMaintenanceSearchOpen = 1
+	lineMostMaintenanceOpen   = 20
 )
 
 var lineMaintenanceFilings = []string{"ask", "automatic"}
@@ -77,6 +78,7 @@ const (
 	lineCanaryWindow      = "14d"
 	lineCanaryMargin      = 0.05
 	lineCanaryMostMargin  = 0.25
+	lineCanaryHarmMargin  = 0.1
 	lineCanaryOnPass      = "suggest"
 	lineMaintenanceSearch = "automatic"
 	lineMaintenanceFiling = "ask"
@@ -97,6 +99,12 @@ const (
 
 	lineSearchRequestsPerDay     = 3
 	lineMostSearchRequestsPerDay = 20
+
+	lineSearchCatastropheMargin = 0.25
+	lineSearchGateTasks         = 6
+	lineMostSearchGateTasks     = 30
+	lineSearchGateWaitDays      = 21
+	lineMostSearchGateWaitDays  = 90
 )
 
 var lineSearchObjectives = []string{"success", "cost"}
@@ -619,6 +627,27 @@ func lineSchema() schema.Schema {
 						Validators:          []validator.Int64{int64validator.Between(1, lineMostSearchRequestsPerDay)},
 						MarkdownDescription: "How many requested tests of a station change Spotlight takes for each station in one UTC day, from 1 to 20. The count resets at 00:00 UTC. 3 when left out.",
 					},
+					"catastrophe_margin": schema.Float64Attribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             float64Default(lineSearchCatastropheMargin),
+						Validators:          []validator.Float64{lineAboveZero{most: 1}},
+						MarkdownDescription: "The most a searched candidate's success may plausibly drop on the station's control tasks before Spotlight declines it, as a share of tasks, above 0 and at most 1. 0.25 when left out.",
+					},
+					"gate_tasks": schema.Int64Attribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             int64default.StaticInt64(lineSearchGateTasks),
+						Validators:          []validator.Int64{int64validator.Between(1, lineMostSearchGateTasks)},
+						MarkdownDescription: "How many new tasks a pattern must show on, after a search for it found candidates, before the search proves them on those tasks, which no proposer saw. A whole number from 1 to 30. 6 when left out.",
+					},
+					"gate_wait_days": schema.Int64Attribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             int64default.StaticInt64(lineSearchGateWaitDays),
+						Validators:          []validator.Int64{int64validator.Between(1, lineMostSearchGateWaitDays)},
+						MarkdownDescription: "The most days a pattern search waits for its `gate_tasks`, holding no slot and spending nothing, before it ends inconclusive. A pattern too rare to show on them in time goes to a canary instead. From 1 to 90. 21 when left out.",
+					},
 				},
 			},
 			"maintenance": schema.SingleNestedBlock{
@@ -635,7 +664,14 @@ func lineSchema() schema.Schema {
 						Computed:            true,
 						Default:             int64default.StaticInt64(lineMaintenanceOpen),
 						Validators:          []validator.Int64{int64validator.Between(1, lineMostMaintenanceOpen)},
-						MarkdownDescription: "How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. 2 when left out.",
+						MarkdownDescription: "How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. Station searches have their own count, `search_max_open`. 2 when left out.",
+					},
+					"search_max_open": schema.Int64Attribute{
+						Optional:            true,
+						Computed:            true,
+						Default:             int64default.StaticInt64(lineMaintenanceSearchOpen),
+						Validators:          []validator.Int64{int64validator.Between(1, lineMostMaintenanceOpen)},
+						MarkdownDescription: "How many station searches the line may have asked for on its own at one time, a whole number from 1 to 20. 1 when left out.",
 					},
 					"file": schema.StringAttribute{
 						Optional:            true,
@@ -671,6 +707,12 @@ func lineSchema() schema.Schema {
 								Default:             float64Default(lineCanaryMargin),
 								Validators:          []validator.Float64{lineAboveZero{most: lineCanaryMostMargin}},
 								MarkdownDescription: "How much worse than the live config the candidate may do and still pass, as a share of tasks, above 0 and at most 0.25. 0.05 when left out.",
+							},
+							"harm_margin": schema.Float64Attribute{
+								Optional:            true,
+								Computed:            true,
+								Validators:          []validator.Float64{lineAboveZero{most: lineCanaryMostMargin}},
+								MarkdownDescription: "The widest margin a canary aimed at a pattern may bound its quality guards to, at least `margin` and at most 0.25; Spotlight sizes it to the station's volume. The larger of 0.1 and `margin` when left out.",
 							},
 							"on_pass": schema.StringAttribute{
 								Optional:            true,
