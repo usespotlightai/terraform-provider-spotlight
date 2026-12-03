@@ -269,14 +269,15 @@ Optional:
 
 Optional:
 
+- `canary_monthly_ceiling` (Number) The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling` when left out.
 - `catastrophe_margin` (Number) The most a searched candidate's success may plausibly drop on the station's control tasks before Spotlight declines it, as a share of tasks, above 0 and at most 1. 0.25 when left out.
-- `ceiling` (Number) The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` and 1,000. 10 when left out.
+- `ceiling` (Number) The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. 10 when left out.
 - `cooldown` (String) The shortest time between two automatic searches of a station, as in `12h` or `3d`, from 1h to 365d, and at most `period`. `3d` when left out.
 - `currency` (String) The three-letter currency the ceilings are counted in, in upper case, as in `EUR`. `USD` when left out.
 - `enabled` (Boolean) Whether Spotlight searches the line's work stations on its own. `true` when left out.
 - `gate_tasks` (Number) How many new tasks a pattern must show on, after a search for it found candidates, before the search proves them on those tasks, which no proposer saw. A whole number from 1 to 30. 6 when left out.
 - `gate_wait_days` (Number) The most days a pattern search waits for its `gate_tasks`, holding no slot and spending nothing, before it ends inconclusive. A pattern too rare to show on them in time goes to a canary instead. From 1 to 90. 21 when left out.
-- `monthly_ceiling` (Number) The most all automatic searches of the line may spend in one calendar month, in `currency`, above 0. 50 when left out.
+- `monthly_ceiling` (Number) The most the line's replay searches may spend in one calendar month, in `currency`, above 0, counting what judging their runs costs. When left out, Spotlight sizes it from what the line's task runs cost over the last 30 days: a fifth of that, at least 150 and at most 1,000. Spotlight tells the team once a month when its searches committed four fifths of it.
 - `on_alert` (Boolean) Whether an alert that goes off on a station starts a search. `true` when left out.
 - `period` (String) The longest time between two scheduled searches of a station, as in `12h` or `7d`, from 1h to 365d. `7d` when left out.
 - `requests_per_day` (Number) How many requested tests of a station change Spotlight takes for each station in one UTC day, from 1 to 20. The count resets at 00:00 UTC. 3 when left out.
@@ -353,7 +354,7 @@ Optional:
 Optional:
 
 - `agent` (Block, Optional) The agent that proposes candidate configs. An agent sets `harness`. (see [below for nested schema](#nestedblock--station--search--agent))
-- `ceiling` (Number) The most one search of this station may spend, in the line's `currency`, above 0 and at most the line's `monthly_ceiling` and 1,000.
+- `ceiling` (Number) The most one search of this station may spend, in the line's `currency`, above 0 and at most the line's `monthly_ceiling` (150 while Spotlight sizes it) and 1,000.
 - `cooldown` (String) The shortest time between two automatic searches of this station, as in `12h` or `3d`, from 1h to 365d.
 - `enabled` (Boolean) Whether Spotlight searches this station on its own.
 - `iterations` (Number) How many iterations one search runs, from 1 to 10.
