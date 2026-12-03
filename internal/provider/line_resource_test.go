@@ -1458,6 +1458,45 @@ func TestLineMaintenanceSearchAndCanary(t *testing.T) {
 	})
 }
 
+// Spotlight leaves out a canary that is all defaults, so the block written with defaults stays as planned.
+func TestLineMaintenanceCanaryWrittenWithDefaults(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	written := lineMaintained(lineOneWorkStation, `
+  maintenance {
+    canary {
+      enabled = true
+    }
+  }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: written,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance").AtMapKey("canary"), knownvalue.ObjectExact(map[string]knownvalue.Check{
+						"enabled": knownvalue.Bool(true),
+						"share":   knownvalue.Float64Exact(0.3),
+						"window":  knownvalue.StringExact("14d"),
+						"margin":  knownvalue.Float64Exact(0.05),
+						"on_pass": knownvalue.StringExact("suggest"),
+					})),
+				},
+			},
+			{
+				RefreshState: true,
+			},
+			{
+				Config:   written,
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
 func lineMaintenanceInvalid(t *testing.T, config string, want *regexp.Regexp) {
 	t.Helper()
 

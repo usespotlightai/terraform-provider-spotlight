@@ -668,6 +668,21 @@ func lineModel(answer client.Line, prior *LineResourceModel) LineResourceModel {
 	return merged
 }
 
+// lineKeptCanary keeps a canary block written with only defaults, which Spotlight leaves out of its answer.
+func lineKeptCanary(model *LineResourceModel, state LineResourceModel) {
+	if model.Maintenance == nil || model.Maintenance.Canary != nil || state.Maintenance == nil || state.Maintenance.Canary == nil {
+		return
+	}
+
+	model.Maintenance.Canary = &lineCanary{
+		Enabled: types.BoolValue(true),
+		Share:   float64AsWritten(lineCanaryShare),
+		Window:  types.StringValue(lineCanaryWindow),
+		Margin:  float64AsWritten(lineCanaryMargin),
+		OnPass:  types.StringValue(lineCanaryOnPass),
+	}
+}
+
 func lineOrAnswered(planned, answered types.String) types.String {
 	if planned.IsUnknown() {
 		return answered
