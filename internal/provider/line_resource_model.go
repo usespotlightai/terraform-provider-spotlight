@@ -112,6 +112,10 @@ type lineSearch struct {
 	OnAlert        types.Bool    `tfsdk:"on_alert"`
 	Cooldown       types.String  `tfsdk:"cooldown"`
 	RequestsPerDay types.Int64   `tfsdk:"requests_per_day"`
+
+	CatastropheMargin types.Float64 `tfsdk:"catastrophe_margin"`
+	GateTasks         types.Int64   `tfsdk:"gate_tasks"`
+	GateWaitDays      types.Int64   `tfsdk:"gate_wait_days"`
 }
 
 type lineStationSearch struct {
@@ -142,9 +146,12 @@ type lineMaintenance struct {
 	Enabled types.Bool   `tfsdk:"enabled"`
 	Station types.String `tfsdk:"station"`
 	MaxOpen types.Int64  `tfsdk:"max_open"`
-	File    types.String `tfsdk:"file"`
-	Search  types.String `tfsdk:"search"`
-	Canary  *lineCanary  `tfsdk:"canary"`
+
+	SearchMaxOpen types.Int64 `tfsdk:"search_max_open"`
+
+	File   types.String `tfsdk:"file"`
+	Search types.String `tfsdk:"search"`
+	Canary *lineCanary  `tfsdk:"canary"`
 }
 
 type lineCanary struct {
@@ -153,6 +160,8 @@ type lineCanary struct {
 	Window  types.String  `tfsdk:"window"`
 	Margin  types.Float64 `tfsdk:"margin"`
 	OnPass  types.String  `tfsdk:"on_pass"`
+
+	HarmMargin types.Float64 `tfsdk:"harm_margin"`
 }
 
 type lineWritten map[string]any
@@ -341,6 +350,9 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 		search.flag("onAlert", plan.Search.OnAlert)
 		search.text("cooldown", plan.Search.Cooldown)
 		search.count("requestsPerDay", plan.Search.RequestsPerDay)
+		search.number("catastropheMargin", plan.Search.CatastropheMargin)
+		search.count("gateTasks", plan.Search.GateTasks)
+		search.count("gateWaitDays", plan.Search.GateWaitDays)
 		line["search"] = map[string]any(search)
 	}
 
@@ -356,6 +368,7 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 		maintenance.flag("enabled", plan.Maintenance.Enabled)
 		maintenance.text("station", plan.Maintenance.Station)
 		maintenance.count("maxOpen", plan.Maintenance.MaxOpen)
+		maintenance.count("searchMaxOpen", plan.Maintenance.SearchMaxOpen)
 		maintenance.text("file", plan.Maintenance.File)
 		maintenance.text("search", plan.Maintenance.Search)
 		if canary := plan.Maintenance.Canary; canary != nil {
@@ -364,6 +377,7 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 			written.number("share", canary.Share)
 			written.text("window", canary.Window)
 			written.number("margin", canary.Margin)
+			written.number("harmMargin", canary.HarmMargin)
 			written.text("onPass", canary.OnPass)
 			maintenance["canary"] = map[string]any(written)
 		}
@@ -406,6 +420,29 @@ func (r lineRead) count(name string) types.Int64 {
 	}
 
 	return types.Int64Null()
+}
+
+// numberOr reads a number that a Spotlight from before the setting leaves out as its default.
+func (r lineRead) numberOr(name string, fallback float64) types.Float64 {
+	if value := r.number(name); !value.IsNull() {
+		return value
+	}
+
+	return float64AsWritten(fallback)
+}
+
+// harmMargin reads a canary's harm margin, which a Spotlight from before the setting leaves out: the larger of 0.1 and its margin.
+func (r lineRead) harmMargin() types.Float64 {
+	if value := r.number("harmMargin"); !value.IsNull() {
+		return value
+	}
+
+	margin := r.number("margin")
+	if margin.IsNull() {
+		return types.Float64Null()
+	}
+
+	return float64AsWritten(max(lineCanaryHarmMargin, margin.ValueFloat64()))
 }
 
 // countOr reads a count that a Spotlight from before the setting leaves out as its default.
@@ -544,6 +581,10 @@ func lineAnswered(answer client.Line) LineResourceModel {
 			OnAlert:        found.flag("onAlert"),
 			Cooldown:       found.text("cooldown"),
 			RequestsPerDay: found.countOr("requestsPerDay", lineSearchRequestsPerDay),
+
+			CatastropheMargin: found.numberOr("catastropheMargin", lineSearchCatastropheMargin),
+			GateTasks:         found.countOr("gateTasks", lineSearchGateTasks),
+			GateWaitDays:      found.countOr("gateWaitDays", lineSearchGateWaitDays),
 		}
 	}
 
@@ -558,6 +599,8 @@ func lineAnswered(answer client.Line) LineResourceModel {
 			MaxOpen: found.count("maxOpen"),
 			File:    found.text("file"),
 			Search:  found.textOr("search", lineMaintenanceSearch),
+
+			SearchMaxOpen: found.countOr("searchMaxOpen", lineMaintenanceSearchOpen),
 		}
 		if canary, ok := found.object("canary"); ok {
 			model.Maintenance.Canary = &lineCanary{
@@ -566,6 +609,8 @@ func lineAnswered(answer client.Line) LineResourceModel {
 				Window:  canary.text("window"),
 				Margin:  canary.number("margin"),
 				OnPass:  canary.text("onPass"),
+
+				HarmMargin: canary.harmMargin(),
 			}
 		}
 	}
@@ -665,7 +710,30 @@ func lineModel(answer client.Line, prior *LineResourceModel) LineResourceModel {
 		merged.Stations[at] = each
 	}
 
+	lineAnsweredHarmMargin(&merged, full)
+
 	return merged
+}
+
+// lineAnsweredHarmMargin fills a canary's harm margin left out of the plan with the one Spotlight sized from its margin.
+func lineAnsweredHarmMargin(merged *LineResourceModel, full LineResourceModel) {
+	planned := merged.Maintenance
+	if planned == nil || planned.Canary == nil || !planned.Canary.HarmMargin.IsUnknown() {
+		return
+	}
+
+	canary := *planned.Canary
+	canary.HarmMargin = types.Float64Null()
+	if full.Maintenance != nil && full.Maintenance.Canary != nil {
+		canary.HarmMargin = full.Maintenance.Canary.HarmMargin
+	}
+	if canary.HarmMargin.IsNull() && !canary.Margin.IsNull() && !canary.Margin.IsUnknown() {
+		canary.HarmMargin = float64AsWritten(max(lineCanaryHarmMargin, canary.Margin.ValueFloat64()))
+	}
+
+	maintenance := *planned
+	maintenance.Canary = &canary
+	merged.Maintenance = &maintenance
 }
 
 // lineKeptCanary keeps a canary block written with only defaults, which Spotlight leaves out of its answer.
@@ -680,6 +748,8 @@ func lineKeptCanary(model *LineResourceModel, state LineResourceModel) {
 		Window:  types.StringValue(lineCanaryWindow),
 		Margin:  float64AsWritten(lineCanaryMargin),
 		OnPass:  types.StringValue(lineCanaryOnPass),
+
+		HarmMargin: float64AsWritten(lineCanaryHarmMargin),
 	}
 }
 

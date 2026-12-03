@@ -1290,13 +1290,18 @@ func lineMaintenanceOf(enabled bool, station knownvalue.Check, maxOpen int64, fi
 }
 
 func lineMaintenanceSearchedOf(enabled bool, station knownvalue.Check, maxOpen int64, file, search string, canary knownvalue.Check) knownvalue.Check {
+	return lineMaintenanceOpenOf(enabled, station, maxOpen, 1, file, search, canary)
+}
+
+func lineMaintenanceOpenOf(enabled bool, station knownvalue.Check, maxOpen, searchMaxOpen int64, file, search string, canary knownvalue.Check) knownvalue.Check {
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
-		"enabled":  knownvalue.Bool(enabled),
-		"station":  station,
-		"max_open": knownvalue.Int64Exact(maxOpen),
-		"file":     knownvalue.StringExact(file),
-		"search":   knownvalue.StringExact(search),
-		"canary":   canary,
+		"enabled":         knownvalue.Bool(enabled),
+		"station":         station,
+		"max_open":        knownvalue.Int64Exact(maxOpen),
+		"search_max_open": knownvalue.Int64Exact(searchMaxOpen),
+		"file":            knownvalue.StringExact(file),
+		"search":          knownvalue.StringExact(search),
+		"canary":          canary,
 	})
 }
 
@@ -1397,11 +1402,14 @@ func TestLineMaintenanceSearchAndCanary(t *testing.T) {
     file   = "automatic"
     search = "ask"
 
+    search_max_open = 3
+
     canary {
-      share   = 0.5
-      window  = "7d"
-      margin  = 0.1
-      on_pass = "merge"
+      share       = 0.5
+      window      = "7d"
+      margin      = 0.1
+      harm_margin = 0.2
+      on_pass     = "merge"
     }
   }
 `)
@@ -1418,13 +1426,14 @@ func TestLineMaintenanceSearchAndCanary(t *testing.T) {
 			{
 				Config: asked,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceSearchedOf(true, knownvalue.Null(), 2, "automatic", "ask",
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceOpenOf(true, knownvalue.Null(), 2, 3, "automatic", "ask",
 						knownvalue.ObjectExact(map[string]knownvalue.Check{
-							"enabled": knownvalue.Bool(true),
-							"share":   knownvalue.Float64Exact(0.5),
-							"window":  knownvalue.StringExact("7d"),
-							"margin":  knownvalue.Float64Exact(0.1),
-							"on_pass": knownvalue.StringExact("merge"),
+							"enabled":     knownvalue.Bool(true),
+							"share":       knownvalue.Float64Exact(0.5),
+							"window":      knownvalue.StringExact("7d"),
+							"margin":      knownvalue.Float64Exact(0.1),
+							"harm_margin": knownvalue.Float64Exact(0.2),
+							"on_pass":     knownvalue.StringExact("merge"),
 						}))),
 				},
 			},
@@ -1478,11 +1487,12 @@ func TestLineMaintenanceCanaryWrittenWithDefaults(t *testing.T) {
 				Config: written,
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance").AtMapKey("canary"), knownvalue.ObjectExact(map[string]knownvalue.Check{
-						"enabled": knownvalue.Bool(true),
-						"share":   knownvalue.Float64Exact(0.3),
-						"window":  knownvalue.StringExact("14d"),
-						"margin":  knownvalue.Float64Exact(0.05),
-						"on_pass": knownvalue.StringExact("suggest"),
+						"enabled":     knownvalue.Bool(true),
+						"share":       knownvalue.Float64Exact(0.3),
+						"window":      knownvalue.StringExact("14d"),
+						"margin":      knownvalue.Float64Exact(0.05),
+						"harm_margin": knownvalue.Float64Exact(0.1),
+						"on_pass":     knownvalue.StringExact("suggest"),
 					})),
 				},
 			},
@@ -1548,6 +1558,7 @@ func TestLineMaintenanceCanaryIsBounded(t *testing.T) {
 		`share = 0.6`:       `maintenance\.canary\.share value must be between 0\.2`,
 		`margin = 0`:        `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
 		`margin = 0.3`:      `maintenance\.canary\.margin must be greater than 0 and at most 0\.25`,
+		`harm_margin = 0.3`: `maintenance\.canary\.harm_margin must be greater than 0 and at most 0\.25`,
 		`window = "2w"`:     `Invalid Duration`,
 		`on_pass = "never"`: `maintenance\.canary\.on_pass value must be one of`,
 	} {
@@ -1568,6 +1579,16 @@ func TestLineMaintenanceKeepsAFewTasksOpen(t *testing.T) {
     max_open = `+open+`
   }
 `), regexp.MustCompile(`(?s)maintenance\.max_open value must be between 1 and 20`))
+	}
+}
+
+func TestLineMaintenanceKeepsAFewSearchesOpen(t *testing.T) {
+	for _, open := range []string{"0", "21"} {
+		lineMaintenanceInvalid(t, lineMaintained(lineOneWorkStation, `
+  maintenance {
+    search_max_open = `+open+`
+  }
+`), regexp.MustCompile(`(?s)maintenance\.search_max_open value must be between 1 and 20`))
 	}
 }
 
@@ -2046,15 +2067,29 @@ resource "spotlight_line" "core_delivery" {
 }
 
 func lineSearch(enabled bool, monthlyCeiling float64, currency string, ceiling float64, period string, onAlert bool, cooldown string, requestsPerDay int64) knownvalue.Check {
+	return lineSearchGated(enabled, monthlyCeiling, currency, ceiling, period, onAlert, cooldown, requestsPerDay, lineSearchGates{0.25, 6, 21})
+}
+
+// What a pattern search's gates are sized by: the catastrophe margin of gate (b), and the new tasks gate (a) waits for and for how many days.
+type lineSearchGates struct {
+	catastropheMargin float64
+	gateTasks         int64
+	gateWaitDays      int64
+}
+
+func lineSearchGated(enabled bool, monthlyCeiling float64, currency string, ceiling float64, period string, onAlert bool, cooldown string, requestsPerDay int64, gates lineSearchGates) knownvalue.Check {
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
-		"enabled":          knownvalue.Bool(enabled),
-		"monthly_ceiling":  knownvalue.Float64Exact(monthlyCeiling),
-		"currency":         knownvalue.StringExact(currency),
-		"ceiling":          knownvalue.Float64Exact(ceiling),
-		"period":           knownvalue.StringExact(period),
-		"on_alert":         knownvalue.Bool(onAlert),
-		"cooldown":         knownvalue.StringExact(cooldown),
-		"requests_per_day": knownvalue.Int64Exact(requestsPerDay),
+		"enabled":            knownvalue.Bool(enabled),
+		"monthly_ceiling":    knownvalue.Float64Exact(monthlyCeiling),
+		"currency":           knownvalue.StringExact(currency),
+		"ceiling":            knownvalue.Float64Exact(ceiling),
+		"period":             knownvalue.StringExact(period),
+		"on_alert":           knownvalue.Bool(onAlert),
+		"cooldown":           knownvalue.StringExact(cooldown),
+		"requests_per_day":   knownvalue.Int64Exact(requestsPerDay),
+		"catastrophe_margin": knownvalue.Float64Exact(gates.catastropheMargin),
+		"gate_tasks":         knownvalue.Int64Exact(gates.gateTasks),
+		"gate_wait_days":     knownvalue.Int64Exact(gates.gateWaitDays),
 	})
 }
 
@@ -2088,6 +2123,10 @@ func TestLineSearchPolicy(t *testing.T) {
     on_alert         = false
     cooldown         = "1d"
     requests_per_day = 8
+
+    catastrophe_margin = 0.2
+    gate_tasks         = 8
+    gate_wait_days     = 28
   }
 `)
 	unset := lineSearchedAt("", "")
@@ -2119,7 +2158,7 @@ func TestLineSearchPolicy(t *testing.T) {
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
 				},
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search"), lineSearch(false, 120, "EUR", 15, "36h", false, "1d", 8)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search"), lineSearchGated(false, 120, "EUR", 15, "36h", false, "1d", 8, lineSearchGates{0.2, 8, 28})),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "search"), knownvalue.ObjectExact(map[string]knownvalue.Check{
 						"enabled":          knownvalue.Bool(false),
 						"ceiling":          knownvalue.Float64Exact(25),
@@ -2255,6 +2294,23 @@ func TestLineStationSearchCountsAreInRange(t *testing.T) {
       %s
     }
 `, setting), "", regexp.MustCompile(`(?s)`+want))
+	}
+}
+
+func TestLineSearchGatesAreBounded(t *testing.T) {
+	for setting, want := range map[string]string{
+		"catastrophe_margin = 0":   `search\.catastrophe_margin`,
+		"catastrophe_margin = 1.5": `search\.catastrophe_margin`,
+		"gate_tasks = 0":           `search\.gate_tasks.*between 1 and 30`,
+		"gate_tasks = 31":          `search\.gate_tasks.*between 1 and 30`,
+		"gate_wait_days = 0":       `search\.gate_wait_days.*between 1 and 90`,
+		"gate_wait_days = 91":      `search\.gate_wait_days.*between 1 and 90`,
+	} {
+		lineSearchInvalid(t, "", fmt.Sprintf(`
+  search {
+    %s
+  }
+`, setting), regexp.MustCompile(`(?s)`+want))
 	}
 }
 

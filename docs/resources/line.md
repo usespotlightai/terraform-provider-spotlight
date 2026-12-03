@@ -187,8 +187,9 @@ Optional:
 - `canary` (Block, Optional) How the line tries a station config that people approved on a share of the station's live tasks before the config merges. Left out, the canary is on with the defaults. (see [below for nested schema](#nestedblock--maintenance--canary))
 - `enabled` (Boolean) Whether patterns of corrections surface on the line. `true` when left out.
 - `file` (String) How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.
-- `max_open` (Number) How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. 2 when left out.
+- `max_open` (Number) How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. Station searches have their own count, `search_max_open`. 2 when left out.
 - `search` (String) How a pattern about a station's config goes to a station search when `file` is `automatic`: `automatic`, when Spotlight asks for the search itself, or `ask`, when a person does. `automatic` when left out.
+- `search_max_open` (Number) How many station searches the line may have asked for on its own at one time, a whole number from 1 to 20. 1 when left out.
 - `station` (String) The work station that takes maintenance tasks, by key. A line with more than one work station must name it, because the first one is often a planner or triage. The line's one work station when left out on a line with one.
 
 <a id="nestedblock--maintenance--canary"></a>
@@ -197,6 +198,7 @@ Optional:
 Optional:
 
 - `enabled` (Boolean) Whether approved station configs run as a canary before they merge. `true` when left out.
+- `harm_margin` (Number) The widest margin a canary aimed at a pattern may bound its quality guards to, at least `margin` and at most 0.25; Spotlight sizes it to the station's volume. The larger of 0.1 and `margin` when left out.
 - `margin` (Number) How much worse than the live config the candidate may do and still pass, as a share of tasks, above 0 and at most 0.25. 0.05 when left out.
 - `on_pass` (String) What Spotlight does when the canary passes: `suggest`, when it asks people to merge the config, or `merge`, when it merges it. `suggest` when left out.
 - `share` (Number) The share of the station's live tasks that run the candidate config, from 0.2 to 0.5. 0.3 when left out.
@@ -267,10 +269,13 @@ Optional:
 
 Optional:
 
+- `catastrophe_margin` (Number) The most a searched candidate's success may plausibly drop on the station's control tasks before Spotlight declines it, as a share of tasks, above 0 and at most 1. 0.25 when left out.
 - `ceiling` (Number) The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` and 1,000. 10 when left out.
 - `cooldown` (String) The shortest time between two automatic searches of a station, as in `12h` or `3d`, from 1h to 365d, and at most `period`. `3d` when left out.
 - `currency` (String) The three-letter currency the ceilings are counted in, in upper case, as in `EUR`. `USD` when left out.
 - `enabled` (Boolean) Whether Spotlight searches the line's work stations on its own. `true` when left out.
+- `gate_tasks` (Number) How many new tasks a pattern must show on, after a search for it found candidates, before the search proves them on those tasks, which no proposer saw. A whole number from 1 to 30. 6 when left out.
+- `gate_wait_days` (Number) The most days a pattern search waits for its `gate_tasks`, holding no slot and spending nothing, before it ends inconclusive. A pattern too rare to show on them in time goes to a canary instead. From 1 to 90. 21 when left out.
 - `monthly_ceiling` (Number) The most all automatic searches of the line may spend in one calendar month, in `currency`, above 0. 50 when left out.
 - `on_alert` (Boolean) Whether an alert that goes off on a station starts a search. `true` when left out.
 - `period` (String) The longest time between two scheduled searches of a station, as in `12h` or `7d`, from 1h to 365d. `7d` when left out.
