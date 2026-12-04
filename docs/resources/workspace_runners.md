@@ -35,7 +35,7 @@ resource "spotlight_workspace_runners" "acme" {
 
 - `pools` (Set of String) The runner pools, by key, the workspace lets work through.
 - `trusts` (Set of String) The runner trusts, by key, the workspace lets work through.
-- `working_copies` (Attributes) Where the working copies of work on no line live, such as a chat whose repositories no line names, a team's setup chat, or an API run that names a working copy to carry on from. Such work goes only to a pool or trust that keeps working copies in this store. Left out, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store. (see [below for nested schema](#nestedatt--working_copies))
+- `working_copies` (Attributes) Where the working copies live of every line that names no store of its own, and of work on no line, such as a chat whose repositories no line names, a team's setup chat, or an API run that names a working copy to carry on from. Such work goes only to a pool or trust that keeps working copies in this store. Left out, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store. Spotlight warns when no pool or trust in the workspace keeps the store. (see [below for nested schema](#nestedatt--working_copies))
 
 ### Read-Only
 

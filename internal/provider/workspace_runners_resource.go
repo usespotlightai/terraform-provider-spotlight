@@ -63,9 +63,10 @@ func workspaceRunnersSchema() schema.Schema {
 			"workspace_id": ownerAttribute("workspace", "declaration"),
 			"trusts":       stringSetAttribute("The runner trusts, by key, the workspace lets work through."),
 			"pools":        stringSetAttribute("The runner pools, by key, the workspace lets work through."),
-			"working_copies": workingCopyStoreAttribute("Where the working copies of work on no line live, such as a chat whose repositories no line names, " +
+			"working_copies": workingCopyStoreAttribute("Where the working copies live of every line that names no store of its own, and of work on no line, such as a chat whose repositories no line names, " +
 				"a team's setup chat, or an API run that names a working copy to carry on from. Such work goes only to a pool or trust that keeps working copies in this store. " +
-				"Left out, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store."),
+				"Left out, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store. " +
+				"Spotlight warns when no pool or trust in the workspace keeps the store."),
 		},
 	}
 }
