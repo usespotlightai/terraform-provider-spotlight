@@ -82,7 +82,6 @@ const (
 	lineCanaryHarmMargin  = 0.1
 	lineCanaryOnPass      = "suggest"
 	lineMaintenanceSearch = "automatic"
-	lineMaintenanceFiling = "ask"
 )
 
 var lineCanaryPasses = []string{"suggest", "merge"}
@@ -263,6 +262,23 @@ func (lineCanaryHarm) ValidateObject(_ context.Context, req validator.ObjectRequ
 			"Canary Harm Margin Below Its Margin",
 			fmt.Sprintf("The harm margin, %g, must be at least `margin`, %g.", harm.ValueFloat64(), least),
 		)
+	}
+}
+
+// lineKeptFiling plans a file left out as the line's own: the one in state, or, with none there, Spotlight's answer.
+type lineKeptFiling struct{}
+
+func (lineKeptFiling) Description(_ context.Context) string {
+	return "Keeps the line's filing when file is left out."
+}
+
+func (v lineKeptFiling) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (lineKeptFiling) PlanModifyString(_ context.Context, req planmodifier.StringRequest, resp *planmodifier.StringResponse) {
+	if req.PlanValue.IsUnknown() && !req.ConfigValue.IsUnknown() && !req.StateValue.IsNull() && !req.StateValue.IsUnknown() {
+		resp.PlanValue = req.StateValue
 	}
 }
 
@@ -756,9 +772,9 @@ func lineSchema() schema.Schema {
 					"file": schema.StringAttribute{
 						Optional:            true,
 						Computed:            true,
-						Default:             stringdefault.StaticString(lineMaintenanceFiling),
+						PlanModifiers:       []planmodifier.String{lineKeptFiling{}},
 						Validators:          []validator.String{stringvalidator.OneOf(lineMaintenanceFilings...)},
-						MarkdownDescription: "How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.",
+						MarkdownDescription: "How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. When left out, a new line files `automatic`, and a line keeps the setting it has; a line made before Spotlight filed by itself keeps `ask`.",
 					},
 					"search": schema.StringAttribute{
 						Optional:            true,

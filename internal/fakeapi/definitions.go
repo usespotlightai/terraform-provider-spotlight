@@ -479,7 +479,7 @@ func maintained(definition map[string]any, worked map[string]bool, errs *[]field
 	maintenance = maps.Clone(maintenance)
 	orDefault(maintenance, "enabled", true)
 	orDefault(maintenance, "maxOpen", float64(2))
-	orDefault(maintenance, "file", "ask")
+	orDefault(maintenance, "file", "automatic")
 
 	if open, ok := maintenance["maxOpen"].(float64); !ok || open < 1 || open > 20 || open != math.Trunc(open) {
 		*errs = append(*errs, fieldError{"maintenance.maxOpen", "must be a whole number from 1 to 20"})
