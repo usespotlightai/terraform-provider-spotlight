@@ -22,6 +22,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
@@ -82,7 +83,6 @@ const (
 	lineCanaryHarmMargin  = 0.1
 	lineCanaryOnPass      = "suggest"
 	lineMaintenanceSearch = "automatic"
-	lineMaintenanceFiling = "ask"
 )
 
 var lineCanaryPasses = []string{"suggest", "merge"}
@@ -756,9 +756,9 @@ func lineSchema() schema.Schema {
 					"file": schema.StringAttribute{
 						Optional:            true,
 						Computed:            true,
-						Default:             stringdefault.StaticString(lineMaintenanceFiling),
+						PlanModifiers:       []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 						Validators:          []validator.String{stringvalidator.OneOf(lineMaintenanceFilings...)},
-						MarkdownDescription: "How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. `ask` when left out.",
+						MarkdownDescription: "How a pattern becomes a task: `ask`, when a person files it, or `automatic`, when Spotlight files it as soon as it is ready. When left out, a new line files `automatic`, and a line keeps the setting it has; a line made before Spotlight filed by itself keeps `ask`.",
 					},
 					"search": schema.StringAttribute{
 						Optional:            true,
