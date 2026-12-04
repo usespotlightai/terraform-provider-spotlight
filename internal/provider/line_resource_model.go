@@ -714,8 +714,23 @@ func lineModel(answer client.Line, prior *LineResourceModel) LineResourceModel {
 	}
 
 	lineAnsweredHarmMargin(&merged, full)
+	lineAnsweredFile(&merged, full)
 
 	return merged
+}
+
+// lineAnsweredFile fills a file left out of the plan with the one Spotlight answered: the line's own default.
+func lineAnsweredFile(merged *LineResourceModel, full LineResourceModel) {
+	if merged.Maintenance == nil || !merged.Maintenance.File.IsUnknown() {
+		return
+	}
+
+	maintenance := *merged.Maintenance
+	maintenance.File = types.StringNull()
+	if full.Maintenance != nil {
+		maintenance.File = full.Maintenance.File
+	}
+	merged.Maintenance = &maintenance
 }
 
 // lineAnsweredHarmMargin fills a canary's harm margin left out of the plan with the one Spotlight sized from its margin.
