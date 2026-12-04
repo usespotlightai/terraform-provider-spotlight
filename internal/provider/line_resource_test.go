@@ -1380,11 +1380,21 @@ func TestLineMaintenanceKeepsItsFiling(t *testing.T) {
     max_open = 3
   }
 `)
+	unmaintained := lineMaintained(lineOneWorkStation, "")
 
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
 		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
 		Steps: []resource.TestStep{
+			{
+				Config: unmaintained,
+			},
+			{
+				Config: leftOut,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceOf(true, knownvalue.Null(), 3, "automatic")),
+				},
+			},
 			{
 				Config: asking,
 				ConfigStateChecks: []statecheck.StateCheck{
