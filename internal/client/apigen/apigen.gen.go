@@ -2673,8 +2673,17 @@ type WorkspaceRunnersResourceResponseDto struct {
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
 
+	// WorkingCopies Where the working copies of work on no line live, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. With null, Spotlight keeps them as archives in its own storage
+	WorkingCopies *WorkspaceWorkingCopiesResponseDto `json:"workingCopies"`
+
 	// WorkspaceId The workspace it belongs to
 	WorkspaceId string `json:"workspaceId"`
+}
+
+// WorkspaceWorkingCopiesResponseDto defines model for WorkspaceWorkingCopiesResponseDto.
+type WorkspaceWorkingCopiesResponseDto struct {
+	// Store The store, as a pool or trust names it, that the working copies of work on no line live in
+	Store string `json:"store"`
 }
 
 // bearerContextKey is the context key for bearer security scheme
@@ -3475,6 +3484,11 @@ type UpdateWorkspaceRunnersJSONBody struct {
 	Pools   *[]string `json:"pools,omitempty"`
 	Runners *[]string `json:"runners,omitempty"`
 	Trusts  *[]string `json:"trusts,omitempty"`
+
+	// WorkingCopies Where the working copies of work on no line live, such as a chat whose repositories no line names or a team’s setup chat. Leave it out for Spotlight to keep them as archives in its own storage
+	WorkingCopies *struct {
+		Store string `json:"store"`
+	} `json:"workingCopies,omitempty"`
 }
 
 // UpdateWorkspaceRunnersParams defines parameters for UpdateWorkspaceRunners.
@@ -4118,6 +4132,11 @@ type CreateWorkspaceRunnersJSONBody struct {
 	Pools   *[]string `json:"pools,omitempty"`
 	Runners *[]string `json:"runners,omitempty"`
 	Trusts  *[]string `json:"trusts,omitempty"`
+
+	// WorkingCopies Where the working copies of work on no line live, such as a chat whose repositories no line names or a team’s setup chat. Leave it out for Spotlight to keep them as archives in its own storage
+	WorkingCopies *struct {
+		Store string `json:"store"`
+	} `json:"workingCopies,omitempty"`
 }
 
 // CreateWorkspaceRunnersParams defines parameters for CreateWorkspaceRunners.

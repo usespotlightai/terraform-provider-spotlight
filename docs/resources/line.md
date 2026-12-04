@@ -22,6 +22,10 @@ resource "spotlight_line" "core_delivery" {
   warm_sandboxes   = 2
   default_assignee = "ada@example.com"
 
+  working_copies = {
+    store = "pando-eu"
+  }
+
   repository {
     name  = "acme/api"
     image = "ghcr.io/acme/api-runner:main"
@@ -172,6 +176,7 @@ resource "spotlight_line" "core_delivery" {
 - `source` (Block, Optional) Where the line's Terraform lives, which Spotlight opens pull requests against when it finds a better station config. A source sets `repository` and `path`. (see [below for nested schema](#nestedblock--source))
 - `station` (Block List) A station along the line, in order. A line has at least one. (see [below for nested schema](#nestedblock--station))
 - `warm_sandboxes` (Number) How many warm sandboxes a host keeps ready for the line: its repositories cloned at the default branch and set up, so that a task's first run starts with no setup. A whole number from 0 to 5. 0 when left out.
+- `working_copies` (Attributes) Where the working copies of the line's tasks live. Every station run of the line goes only to a pool or trust that keeps working copies in this store; a replay goes to the store its archive is in. Left out, Spotlight keeps them as archives in its own storage, and the line's runs go only to a pool or trust that names no store. A change of store starts the line's running tasks afresh in the new store; their committed work stays on their branches. (see [below for nested schema](#nestedatt--working_copies))
 
 ### Read-Only
 
@@ -372,6 +377,16 @@ Optional:
 - `effort` (String) How hard the agent thinks: `low`, `medium`, `high`, `xhigh`, `max`.
 - `harness` (String) The agent harness, as in `claude-code`.
 - `model` (String) The model the harness uses.
+
+
+
+
+<a id="nestedatt--working_copies"></a>
+### Nested Schema for `working_copies`
+
+Required:
+
+- `store` (String) The store, as the `working_copies` of a `spotlight_runner_pool` or `spotlight_runner_trust` names it, such as `pando-eu`.
 
 ## Import
 

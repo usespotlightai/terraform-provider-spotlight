@@ -105,6 +105,9 @@ resource "spotlight_runner_trust" "production-cluster" {
   subject      = "system:serviceaccount:spotlight:runner"
   audience     = "spotlight"
   labels       = ["gpu"]
+  working_copies = {
+    store = "s3://acme/working-copies"
+  }
 }
 
 import {
@@ -132,6 +135,10 @@ resource "spotlight_runner_pool" "burst" {
   max_runs      = 4
   token         = var.runner_pool_burst_token
   token_version = 2
+  working_copies = {
+    store = "s3://acme/working-copies"
+    base  = "base-v1"
+  }
 }
 
 import {
@@ -160,6 +167,9 @@ resource "spotlight_workspace_runners" "acme" {
   workspace_id = spotlight_workspace.acme.id
   trusts       = [spotlight_runner_trust.production-cluster.key]
   pools        = [spotlight_runner_pool.burst.key, spotlight_runner_pool.k8s-jobs.key]
+  working_copies = {
+    store = "s3://acme/working-copies"
+  }
 }
 
 import {
@@ -184,6 +194,9 @@ resource "spotlight_line" "core_delivery" {
   name    = "Delivery"
   role    = "review"
   runners = ["vpc-internal"]
+  working_copies = {
+    store = "s3://acme/working-copies"
+  }
 
   repository {
     name  = "acme/api"

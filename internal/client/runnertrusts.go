@@ -18,6 +18,8 @@ func runnerTrustOf(dto apigen.RunnerTrustResourceResponseDto) RunnerTrust {
 			Subject:  dto.Subject,
 			Audience: dto.Audience,
 			Labels:   orNone(dto.Labels),
+
+			WorkingCopies: hostWorkingCopiesOf(dto.WorkingCopies),
 		},
 	}
 }

@@ -19,6 +19,11 @@ resource "spotlight_runner_pool" "ephemeral" {
   max_runs      = 8
   token         = random_password.ephemeral.result
   token_version = local.ephemeral.token_version
+
+  working_copies = {
+    store = "pando-eu"
+    base  = "base-v1"
+  }
 }
 
 resource "random_password" "provision" {

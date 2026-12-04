@@ -37,6 +37,8 @@ type WorkspaceRunnersResourceModel struct {
 	WorkspaceID types.String `tfsdk:"workspace_id"`
 	Trusts      types.Set    `tfsdk:"trusts"`
 	Pools       types.Set    `tfsdk:"pools"`
+
+	WorkingCopies *workingCopyStore `tfsdk:"working_copies"`
 }
 
 var workspaceRunnersFields = fieldpath.Locator{Schema: workspaceRunnersSchema().Type()}
@@ -61,6 +63,9 @@ func workspaceRunnersSchema() schema.Schema {
 			"workspace_id": ownerAttribute("workspace", "declaration"),
 			"trusts":       stringSetAttribute("The runner trusts, by key, the workspace lets work through."),
 			"pools":        stringSetAttribute("The runner pools, by key, the workspace lets work through."),
+			"working_copies": workingCopyStoreAttribute("Where the working copies of work on no line live, such as a chat whose repositories no line names, " +
+				"a team's setup chat, or an API run that names a working copy to carry on from. Such work goes only to a pool or trust that keeps working copies in this store. " +
+				"Left out, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store."),
 		},
 	}
 }
@@ -199,6 +204,8 @@ func workspaceRunnersInput(plan WorkspaceRunnersResourceModel) (client.Workspace
 	return client.WorkspaceRunnersInput{
 		Trusts: stringsIn(plan.Trusts, &diags),
 		Pools:  stringsIn(plan.Pools, &diags),
+
+		WorkingCopies: workingCopyStoreIn(plan.WorkingCopies),
 	}, diags
 }
 
@@ -210,11 +217,14 @@ func workspaceRunnersModel(declared client.WorkspaceRunners, prior *WorkspaceRun
 		WorkspaceID: types.StringValue(declared.WorkspaceID),
 		Trusts:      stringSet(declared.Trusts),
 		Pools:       stringSet(declared.Pools),
+
+		WorkingCopies: workingCopyStoreOf(declared.WorkingCopies),
 	}
 
 	if prior != nil {
 		model.Trusts = prior.Trusts
 		model.Pools = prior.Pools
+		model.WorkingCopies = prior.WorkingCopies
 	}
 
 	return model

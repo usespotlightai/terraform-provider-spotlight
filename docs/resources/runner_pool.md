@@ -34,6 +34,11 @@ resource "spotlight_runner_pool" "ephemeral" {
   max_runs      = 8
   token         = random_password.ephemeral.result
   token_version = local.ephemeral.token_version
+
+  working_copies = {
+    store = "pando-eu"
+    base  = "base-v1"
+  }
 }
 
 resource "random_password" "provision" {
@@ -72,6 +77,7 @@ resource "spotlight_runner_pool" "k8s_jobs" {
 - `provision` (Attributes) Makes the pool one Spotlight pushes to: it calls `url` to start a runner for each run, and the pool has no token. Left out, a `spotlight-host` pulls work from the pool with its token. Which of the two a pool does is immutable, so adding or removing `provision` replaces the pool. (see [below for nested schema](#nestedatt--provision))
 - `token` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) The token a `spotlight-host` serving the pool claims work with: 32 to 255 URL-safe characters, as a generated password would be. Only for a pool without `provision`. Spotlight stores only its hash. Left out, Spotlight issues one when it creates the pool, which Terraform does not store; a change to `token_version` must come with a token. Each token is single-use. Spotlight does not accept the token of another pool. A token that you rotated away, or that a deleted or replaced pool used, was used once, so no pool accepts it again, the same pool included. Thus, to rotate or replace a pool, you always need a new token. It is sent to Spotlight and never stored in the plan or the state, so it needs Terraform 1.11 or later; change `token_version` to send it again.
 - `token_version` (Number) Any number; change it whenever `token` changes, so Terraform sends the new value.
+- `working_copies` (Attributes) Where the pool's hosts keep the working copies of runs. Only for a pool without `provision`. Left out, Spotlight keeps them as archives in its own storage. Each host runs a working copy hook, the program that its `working-copy-hook` setting names, which opens each sandbox's workspace from the store and saves each archive as a snapshot. Spotlight sends a run to the pool only when the run's working copies live in this store, as a line's or the workspace's `working_copies` names it. (see [below for nested schema](#nestedatt--working_copies))
 
 ### Read-Only
 
@@ -92,6 +98,18 @@ Optional:
 - `egress` (String) The egress the pool's runners send their traffic through: `spotlight` for the egress that Spotlight operates, or the `id` of a `spotlight_egress` in the workspace. Left out, the runners have no egress, and Spotlight does not send to the pool a run whose secrets egress injects, or that uses the Spotlight API. Changing it updates the pool in place.
 - `egress_traffic` (String) Which traffic of a run goes through the egress: `all`, so egress records every connection and its allow-list applies to every host, or `bound`, only the traffic to hosts that a secret of the run is bound to. Other traffic then goes directly. Only with `egress`.
 - `secret_version` (Number) Any number; change it whenever `secret` changes, so Terraform sends the new value.
+
+
+<a id="nestedatt--working_copies"></a>
+### Nested Schema for `working_copies`
+
+Required:
+
+- `store` (String) The store that the working copy hook of each host keeps working copies in, such as `pando-eu`. Spotlight does not read it: any pool or trust with the same store restores the working copies that another one saved. The hook holds what the store needs to be reached; Spotlight never does.
+
+Optional:
+
+- `base` (String) The snapshot that a new working copy starts from, such as a workspace with its repositories cloned and set up. Left out, the hook starts a new working copy as it sees fit, such as an empty disk.
 
 ## Import
 

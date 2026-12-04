@@ -416,6 +416,9 @@ func lineSchema() schema.Schema {
 			},
 			"role":    lineOptional("The role the line plays for its team, as in `delivery` or `review`. A role names one line."),
 			"runners": stringSetAttribute("Where the line's work runs: the labels of a runner pool or trust, any of which a runner must answer to. A station's own `runners` replace it. Anywhere when left out."),
+			"working_copies": workingCopyStoreAttribute("Where the working copies of the line's tasks live. Every station run of the line goes only to a pool or trust that keeps working copies in this store; a replay goes to the store its archive is in. " +
+				"Left out, Spotlight keeps them as archives in its own storage, and the line's runs go only to a pool or trust that names no store. " +
+				"A change of store starts the line's running tasks afresh in the new store; their committed work stays on their branches."),
 			"warm_sandboxes": schema.Int64Attribute{
 				Optional:            true,
 				Computed:            true,

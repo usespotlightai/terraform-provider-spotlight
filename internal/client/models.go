@@ -200,6 +200,22 @@ type RunnerTrustInput struct {
 	Subject  string   `json:"subject"`
 	Audience string   `json:"audience"`
 	Labels   []string `json:"labels"`
+
+	WorkingCopies *HostWorkingCopies `json:"workingCopies"`
+}
+
+// HostWorkingCopies is where the hosts of a pool or trust keep the working
+// copies of runs: a store their working copy hook reaches, and the snapshot
+// that a new working copy starts from.
+type HostWorkingCopies struct {
+	Store string  `json:"store"`
+	Base  *string `json:"base"`
+}
+
+// WorkingCopyStore is the store that working copies live in. Work goes only
+// to a pool or trust that keeps working copies in it.
+type WorkingCopyStore struct {
+	Store string `json:"store"`
 }
 
 // OidcTrust is a CI workload that exchanges its OIDC tokens for
@@ -242,6 +258,8 @@ type RunnerPoolInput struct {
 	Token        string         `json:"token,omitempty"`
 	TokenVersion *int64         `json:"tokenVersion,omitempty"`
 	Provision    *PoolProvision `json:"provision,omitempty"`
+
+	WorkingCopies *HostWorkingCopies `json:"workingCopies"`
 }
 
 // PoolProvision is the URL that Spotlight calls to start a runner for each
@@ -296,6 +314,8 @@ type WorkspaceRunners struct {
 type WorkspaceRunnersInput struct {
 	Trusts []string `json:"trusts"`
 	Pools  []string `json:"pools"`
+
+	WorkingCopies *WorkingCopyStore `json:"workingCopies"`
 }
 
 // HarnessProfile contains the settings of a team. Spotlight sends the
