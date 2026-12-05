@@ -259,6 +259,24 @@ func TestALineNamesTheStoreItsWorkingCopiesLiveIn(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
+				PreConfig: func() {
+					fake.Change(fake.IDOf("line", "core/delivery"), func(fields map[string]any) {
+						definition, ok := fields["definition"].(map[string]any)
+						if !ok {
+							t.Fatalf("the fake stores no definition: %v", fields)
+						}
+						delete(definition, "workingCopies")
+					})
+				},
+				Config: lineKeeping(kept),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("working_copies"), storeOf("pando-eu")),
+				},
+			},
+			{
 				Config: lineKeeping(`working_copies = { store = "pando-us" }`),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
