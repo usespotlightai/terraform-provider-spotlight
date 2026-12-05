@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.0-rc.14](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.13...v0.1.0-rc.14) (2026-12-05)
+
+
+### Features
+
+* add must_hold to the line judge, claims a replay must meet whatever the pass threshold (DOP-66) ([#102](https://github.com/usespotlightai/terraform-provider-spotlight/issues/102)) ([b566693](https://github.com/usespotlightai/terraform-provider-spotlight/commit/b566693f306631157afd12d5f1b5099afee31c7d))
+* add search and canary to the maintenance block of spotlight_line ([#96](https://github.com/usespotlightai/terraform-provider-spotlight/issues/96)) ([4fa272c](https://github.com/usespotlightai/terraform-provider-spotlight/commit/4fa272cbe5b860bf042aaad20d12c02c9d35b0cd))
+* add the gate, catastrophe and search slot settings to spotlight_line (B6) ([#98](https://github.com/usespotlightai/terraform-provider-spotlight/issues/98)) ([692e0df](https://github.com/usespotlightai/terraform-provider-spotlight/commit/692e0df5d9c19cbf2b52487411796dbbade9112f))
+* add working_copies to line, workspace runners, runner pool and runner trust ([#101](https://github.com/usespotlightai/terraform-provider-spotlight/issues/101)) ([5e7ceef](https://github.com/usespotlightai/terraform-provider-spotlight/commit/5e7ceef8401c98855edc6654021982cd2dba0089))
+* file maintenance automatically on a new line when maintenance.file is left out (DOP-1) ([#100](https://github.com/usespotlightai/terraform-provider-spotlight/issues/100)) ([0b01602](https://github.com/usespotlightai/terraform-provider-spotlight/commit/0b01602656a9553c7ed2044b032b3b8ec4c84cd6))
+* size the line's monthly search ceiling when left out, and add canary_monthly_ceiling (DOP-14) ([#99](https://github.com/usespotlightai/terraform-provider-spotlight/issues/99)) ([399166e](https://github.com/usespotlightai/terraform-provider-spotlight/commit/399166e7a7c536ecd7d19a8478ad31bead1d7576))
+
+
+### Bug Fixes
+
+* plan no change to an unchanged judge whose state predates must_hold (DOP-68) ([#103](https://github.com/usespotlightai/terraform-provider-spotlight/issues/103)) ([1616587](https://github.com/usespotlightai/terraform-provider-spotlight/commit/16165870a86cd3ff6ddb9f7888af0af96ee925de))
+
 ## [0.1.0-rc.13](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.12...v0.1.0-rc.13) (2026-11-29)
 
 
