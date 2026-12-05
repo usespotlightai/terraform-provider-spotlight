@@ -168,12 +168,13 @@ func TestEveryReadWarnsOfWhatNoTrustOrPoolAnswers(t *testing.T) {
 	kind := schemas.ResourceSchemas["spotlight_workspace_runners"].ValueType()
 	names := tftypes.Set{ElementType: tftypes.String}
 	state, err := tfprotov6.NewDynamicValue(kind, tftypes.NewValue(kind, map[string]tftypes.Value{
-		"id":           tftypes.NewValue(tftypes.String, declaration.ID),
-		"version":      tftypes.NewValue(tftypes.Number, declaration.Version),
-		"address":      tftypes.NewValue(tftypes.String, "acme"),
-		"workspace_id": tftypes.NewValue(tftypes.String, workspace.ID),
-		"trusts":       tftypes.NewValue(names, []tftypes.Value{tftypes.NewValue(tftypes.String, "cluster")}),
-		"pools":        tftypes.NewValue(names, []tftypes.Value{tftypes.NewValue(tftypes.String, "burst")}),
+		"id":             tftypes.NewValue(tftypes.String, declaration.ID),
+		"version":        tftypes.NewValue(tftypes.Number, declaration.Version),
+		"address":        tftypes.NewValue(tftypes.String, "acme"),
+		"workspace_id":   tftypes.NewValue(tftypes.String, workspace.ID),
+		"trusts":         tftypes.NewValue(names, []tftypes.Value{tftypes.NewValue(tftypes.String, "cluster")}),
+		"pools":          tftypes.NewValue(names, []tftypes.Value{tftypes.NewValue(tftypes.String, "burst")}),
+		"working_copies": tftypes.NewValue(tftypes.Object{AttributeTypes: map[string]tftypes.Type{"store": tftypes.String}}, nil),
 	}))
 	if err != nil {
 		t.Fatal(err)

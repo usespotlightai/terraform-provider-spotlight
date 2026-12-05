@@ -41,6 +41,8 @@ type RunnerTrustResourceModel struct {
 	Subject     types.String `tfsdk:"subject"`
 	Audience    types.String `tfsdk:"audience"`
 	Labels      types.Set    `tfsdk:"labels"`
+
+	WorkingCopies *hostWorkingCopies `tfsdk:"working_copies"`
 }
 
 var runnerTrustFields = fieldpath.Locator{Schema: runnerTrustSchema().Type()}
@@ -79,6 +81,10 @@ func runnerTrustSchema() schema.Schema {
 				MarkdownDescription: "The audience a token must be issued for.",
 			},
 			"labels": stringSetAttribute("What a line or station may name in `runners` to place its work on the runners claimed through here, as in `gpu`."),
+			"working_copies": hostWorkingCopiesAttribute(
+				"Where the hosts that claim through the trust keep the working copies of runs. Left out, Spotlight keeps them as archives in its own storage. " +
+					"Each host runs a working copy hook, the program that its `working-copy-hook` setting names, which opens each sandbox's workspace from the store and saves each archive as a snapshot. " +
+					"Spotlight sends a run through the trust only when the run's working copies live in this store, as a line's or the workspace's `working_copies` names it."),
 		},
 	}
 }
@@ -218,6 +224,8 @@ func runnerTrustInput(plan RunnerTrustResourceModel) (client.RunnerTrustInput, d
 		Subject:  plan.Subject.ValueString(),
 		Audience: plan.Audience.ValueString(),
 		Labels:   stringsIn(plan.Labels, &diags),
+
+		WorkingCopies: hostWorkingCopiesIn(plan.WorkingCopies),
 	}, diags
 }
 
@@ -232,6 +240,8 @@ func runnerTrustModel(trust client.RunnerTrust, prior *RunnerTrustResourceModel)
 		Subject:     types.StringValue(trust.Subject),
 		Audience:    types.StringValue(trust.Audience),
 		Labels:      stringSet(trust.Labels),
+
+		WorkingCopies: hostWorkingCopiesOf(trust.WorkingCopies),
 	}
 
 	if prior != nil {
@@ -240,6 +250,7 @@ func runnerTrustModel(trust client.RunnerTrust, prior *RunnerTrustResourceModel)
 		model.Subject = prior.Subject
 		model.Audience = prior.Audience
 		model.Labels = prior.Labels
+		model.WorkingCopies = prior.WorkingCopies
 	}
 
 	return model

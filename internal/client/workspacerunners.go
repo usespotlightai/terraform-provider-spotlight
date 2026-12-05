@@ -15,6 +15,8 @@ func workspaceRunnersOf(dto apigen.WorkspaceRunnersResourceResponseDto) Workspac
 		WorkspaceRunnersInput: WorkspaceRunnersInput{
 			Trusts: orNone(dto.Trusts),
 			Pools:  orNone(dto.Pools),
+
+			WorkingCopies: workingCopyStoreOf(dto.WorkingCopies),
 		},
 	}
 }
@@ -110,4 +112,12 @@ func (c *Client) ListWorkspaceRunners(ctx context.Context, workspaceID string) (
 	}
 
 	return out, nil
+}
+
+func workingCopyStoreOf(dto *apigen.WorkspaceWorkingCopiesResponseDto) *WorkingCopyStore {
+	if dto == nil {
+		return nil
+	}
+
+	return &WorkingCopyStore{Store: dto.Store}
 }

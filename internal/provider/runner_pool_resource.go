@@ -56,6 +56,8 @@ type RunnerPoolResourceModel struct {
 	Token        types.String         `tfsdk:"token"`
 	TokenVersion types.Int64          `tfsdk:"token_version"`
 	Provision    *runnerPoolProvision `tfsdk:"provision"`
+
+	WorkingCopies *hostWorkingCopies `tfsdk:"working_copies"`
 }
 
 type runnerPoolProvision struct {
@@ -121,6 +123,11 @@ func runnerPoolSchema() schema.Schema {
 		PlanModifiers: []planmodifier.Object{objectplanmodifier.RequiresReplaceIf(provisionAddedOrRemoved, "Adding or removing provision replaces the pool.", "Adding or removing `provision` replaces the pool.")},
 	}
 
+	attributes["working_copies"] = hostWorkingCopiesAttribute(
+		"Where the pool's hosts keep the working copies of runs. Only for a pool without `provision`. Left out, Spotlight keeps them as archives in its own storage. " +
+			"Each host runs a working copy hook, the program that its `working-copy-hook` setting names, which opens each sandbox's workspace from the store and saves each archive as a snapshot. " +
+			"Spotlight sends a run to the pool only when the run's working copies live in this store, as a line's or the workspace's `working_copies` names it.")
+
 	return schema.Schema{
 		MarkdownDescription: "A pool of one-run runners: each run the pool serves gets a fresh runner of its own that ends with it. " +
 			"A `spotlight-host` on any machine pulls work from the pool with its token and starts a fresh sandbox for each run; " +
@@ -143,13 +150,16 @@ func (r *RunnerPoolResource) Configure(_ context.Context, req resource.Configure
 	r.client = clientOf(req.ProviderData, &resp.Diagnostics)
 }
 
-// ValidateConfig rejects a token for a push pool, because Spotlight calls the
-// provision URL of a push pool.
+// ValidateConfig rejects what only a pull pool takes for a push pool: a token,
+// because Spotlight calls the provision URL of a push pool, and working
+// copies, because its provisioner keeps its own.
 func (r *RunnerPoolResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var provision types.Object
 	var token types.String
 	var tokenVersion types.Int64
+	var workingCopies types.Object
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("provision"), &provision)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("working_copies"), &workingCopies)...)
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, writeonly.Token.Path(), &token)...)
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root(writeonly.Token.Version), &tokenVersion)...)
 
@@ -165,6 +175,11 @@ func (r *RunnerPoolResource) ValidateConfig(ctx context.Context, req resource.Va
 	if !tokenVersion.IsNull() {
 		resp.Diagnostics.AddAttributeError(path.Root(writeonly.Token.Version), "A pool that provisions takes no token",
 			writeonly.Token.Version+": "+runnerPoolPullOnly+" Leave token_version out, or leave provision out for a pool its runners pull from.")
+	}
+
+	if !workingCopies.IsNull() && !workingCopies.IsUnknown() {
+		resp.Diagnostics.AddAttributeError(path.Root("working_copies"), "A pool that provisions keeps no working copies",
+			"working_copies: is only for a pool that is pulled from. The provisioner of a pool that provisions keeps its own working copies. Leave working_copies out, or leave provision out for a pool its runners pull from.")
 	}
 }
 
@@ -297,6 +312,8 @@ func runnerPoolInput(plan RunnerPoolResourceModel) (client.RunnerPoolInput, diag
 		Labels:       stringsIn(plan.Labels, &diags),
 		MaxRuns:      plan.MaxRuns.ValueInt64Pointer(),
 		TokenVersion: plan.TokenVersion.ValueInt64Pointer(),
+
+		WorkingCopies: hostWorkingCopiesIn(plan.WorkingCopies),
 	}
 
 	if plan.Provision != nil {
@@ -354,6 +371,8 @@ func runnerPoolModel(pool client.RunnerPool, prior *RunnerPoolResourceModel) Run
 		MaxRuns:      types.Int64PointerValue(pool.MaxRuns),
 		Token:        types.StringNull(),
 		TokenVersion: types.Int64PointerValue(pool.TokenVersion),
+
+		WorkingCopies: hostWorkingCopiesOf(pool.WorkingCopies),
 	}
 
 	if pool.Provision != nil {
@@ -371,6 +390,7 @@ func runnerPoolModel(pool client.RunnerPool, prior *RunnerPoolResourceModel) Run
 		model.Labels = prior.Labels
 		model.MaxRuns = prior.MaxRuns
 		model.TokenVersion = prior.TokenVersion
+		model.WorkingCopies = prior.WorkingCopies
 
 		if model.Provision != nil && prior.Provision != nil {
 			model.Provision.URL = prior.Provision.URL

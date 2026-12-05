@@ -198,6 +198,9 @@ func line(body map[string]any) (map[string]any, []fieldError) {
 	}
 
 	placed(definition, "runners", "runners", &errs)
+	if written, ok := definition["workingCopies"]; ok {
+		definition["workingCopies"] = workingCopiesOf(written, false, &errs)
+	}
 
 	orDefault(definition, "warmSandboxes", float64(0))
 	if warm, ok := definition["warmSandboxes"].(float64); !ok || warm < 0 || warm > 5 || warm != math.Trunc(warm) {

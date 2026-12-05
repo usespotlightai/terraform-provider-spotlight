@@ -7,6 +7,10 @@ resource "spotlight_line" "core_delivery" {
   warm_sandboxes   = 2
   default_assignee = "ada@example.com"
 
+  working_copies = {
+    store = "pando-eu"
+  }
+
   repository {
     name  = "acme/api"
     image = "ghcr.io/acme/api-runner:main"

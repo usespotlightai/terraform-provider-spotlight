@@ -207,7 +207,10 @@ var (
 	}
 )
 
-const pullOnly = "is only for a pool that is pulled from; a pool that provisions is called instead, and has no token"
+const (
+	pullOnly           = "is only for a pool that is pulled from; a pool that provisions is called instead, and has no token"
+	provisionerKeepsIt = "is only for a pool that is pulled from. The provisioner of a pool that provisions keeps its own working copies"
+)
 
 func runnerPool(body map[string]any) (map[string]any, []fieldError) {
 	var errs []fieldError
@@ -219,12 +222,13 @@ func runnerPool(body map[string]any) (map[string]any, []fieldError) {
 	}
 
 	fields := map[string]any{
-		"key":          key,
-		"labels":       onceEach(texts(body["labels"]), "labels", wordsLike("vpc-internal"), &errs),
-		"maxRuns":      nil,
-		"mode":         "pull",
-		"tokenVersion": nil,
-		"provision":    nil,
+		"key":           key,
+		"labels":        onceEach(texts(body["labels"]), "labels", wordsLike("vpc-internal"), &errs),
+		"maxRuns":       nil,
+		"mode":          "pull",
+		"tokenVersion":  nil,
+		"provision":     nil,
+		"workingCopies": workingCopiesOf(body["workingCopies"], true, &errs),
 	}
 
 	if maxRuns, ok := body["maxRuns"].(float64); ok {
@@ -244,6 +248,9 @@ func runnerPool(body map[string]any) (map[string]any, []fieldError) {
 		if body[field] != nil {
 			errs = append(errs, fieldError{field, pullOnly})
 		}
+	}
+	if body["workingCopies"] != nil {
+		errs = append(errs, fieldError{"workingCopies", provisionerKeepsIt})
 	}
 
 	written, _ := input["url"].(string)
@@ -415,6 +422,8 @@ func runnerTrust(body map[string]any) (map[string]any, []fieldError) {
 		"subject":  subject,
 		"audience": audience,
 		"labels":   onceEach(texts(body["labels"]), "labels", wordsLike("vpc-internal"), &errs),
+
+		"workingCopies": workingCopiesOf(body["workingCopies"], true, &errs),
 	}, errs
 }
 
@@ -424,7 +433,47 @@ func workspaceRunners(body map[string]any) (map[string]any, []fieldError) {
 	return map[string]any{
 		"trusts": onceEach(texts(body["trusts"]), "trusts", wordsLike("production-cluster"), &errs),
 		"pools":  onceEach(texts(body["pools"]), "pools", wordsLike("ephemeral"), &errs),
+
+		"workingCopies": workingCopiesOf(body["workingCopies"], false, &errs),
 	}, errs
+}
+
+var (
+	workingCopyStore    = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,511}$`)
+	workingCopySnapshot = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`)
+)
+
+// workingCopiesOf reads where working copies live: a store, and for the hosts
+// of a pool or trust the snapshot new working copies start from.
+func workingCopiesOf(value any, withBase bool, errs *[]fieldError) any {
+	if value == nil {
+		return nil
+	}
+
+	written, ok := value.(map[string]any)
+	if !ok {
+		*errs = append(*errs, fieldError{"workingCopies", "is an object that names the store, as in { store: s3://team-a }"})
+		return nil
+	}
+
+	store, _ := written["store"].(string)
+	if !workingCopyStore.MatchString(store) {
+		*errs = append(*errs, fieldError{"workingCopies.store", "must name the store the hosts' working copy hook reaches, such as s3://team-a"})
+	}
+
+	if !withBase {
+		return map[string]any{"store": store}
+	}
+
+	base, _ := written["base"].(string)
+	if written["base"] != nil && !workingCopySnapshot.MatchString(base) {
+		*errs = append(*errs, fieldError{"workingCopies.base", "must be the name of a snapshot"})
+	}
+	if written["base"] == nil {
+		return map[string]any{"store": store, "base": nil}
+	}
+
+	return map[string]any{"store": store, "base": base}
 }
 
 func (s *Server) unansweredOf(declared *resource) []any {

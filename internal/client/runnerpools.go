@@ -34,6 +34,8 @@ func runnerPoolOf(dto apigen.RunnerPoolResourceResponseDto) RunnerPool {
 			Labels:       orNone(dto.Labels),
 			MaxRuns:      wholeOrNone(dto.MaxRuns),
 			TokenVersion: wholeOrNone(dto.TokenVersion),
+
+			WorkingCopies: hostWorkingCopiesOf(dto.WorkingCopies),
 		},
 	}
 
@@ -152,4 +154,12 @@ func trafficOf(traffic apigen.PoolProvisionResponseDtoEgressTraffic) *string {
 		sent = EgressTrafficAll
 	}
 	return &sent
+}
+
+func hostWorkingCopiesOf(dto *apigen.WorkingCopiesResponseDto) *HostWorkingCopies {
+	if dto == nil {
+		return nil
+	}
+
+	return &HostWorkingCopies{Store: dto.Store, Base: dto.Base}
 }

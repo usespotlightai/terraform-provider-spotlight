@@ -12,24 +12,25 @@ import (
 
 // LineResourceModel is a spotlight_line as Terraform stores it.
 type LineResourceModel struct {
-	ID              types.String     `tfsdk:"id"`
-	Version         types.Int64      `tfsdk:"version"`
-	Address         types.String     `tfsdk:"address"`
-	TeamID          types.String     `tfsdk:"team_id"`
-	Key             types.String     `tfsdk:"key"`
-	Name            types.String     `tfsdk:"name"`
-	Role            types.String     `tfsdk:"role"`
-	Runners         types.Set        `tfsdk:"runners"`
-	WarmSandboxes   types.Int64      `tfsdk:"warm_sandboxes"`
-	DefaultAssignee types.String     `tfsdk:"default_assignee"`
-	Repositories    []lineRepository `tfsdk:"repository"`
-	Stations        []lineStation    `tfsdk:"station"`
-	Reactions       []lineReaction   `tfsdk:"reaction"`
-	Reviews         *lineReviews     `tfsdk:"reviews"`
-	ReplayCheck     *lineReplayCheck `tfsdk:"replay_check"`
-	Search          *lineSearch      `tfsdk:"search"`
-	Source          *lineSource      `tfsdk:"source"`
-	Maintenance     *lineMaintenance `tfsdk:"maintenance"`
+	ID              types.String      `tfsdk:"id"`
+	Version         types.Int64       `tfsdk:"version"`
+	Address         types.String      `tfsdk:"address"`
+	TeamID          types.String      `tfsdk:"team_id"`
+	Key             types.String      `tfsdk:"key"`
+	Name            types.String      `tfsdk:"name"`
+	Role            types.String      `tfsdk:"role"`
+	Runners         types.Set         `tfsdk:"runners"`
+	WorkingCopies   *workingCopyStore `tfsdk:"working_copies"`
+	WarmSandboxes   types.Int64       `tfsdk:"warm_sandboxes"`
+	DefaultAssignee types.String      `tfsdk:"default_assignee"`
+	Repositories    []lineRepository  `tfsdk:"repository"`
+	Stations        []lineStation     `tfsdk:"station"`
+	Reactions       []lineReaction    `tfsdk:"reaction"`
+	Reviews         *lineReviews      `tfsdk:"reviews"`
+	ReplayCheck     *lineReplayCheck  `tfsdk:"replay_check"`
+	Search          *lineSearch       `tfsdk:"search"`
+	Source          *lineSource       `tfsdk:"source"`
+	Maintenance     *lineMaintenance  `tfsdk:"maintenance"`
 }
 
 type lineRepository struct {
@@ -222,6 +223,11 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 	line.text("name", plan.Name)
 	line.text("role", plan.Role)
 	line.texts("runners", plan.Runners, &diags)
+	if plan.WorkingCopies != nil {
+		workingCopies := lineWritten{}
+		workingCopies.text("store", plan.WorkingCopies.Store)
+		line["workingCopies"] = map[string]any(workingCopies)
+	}
 	line.count("warmSandboxes", plan.WarmSandboxes)
 	line.text("defaultAssignee", plan.DefaultAssignee)
 
@@ -589,6 +595,10 @@ func lineAnswered(answer client.Line) LineResourceModel {
 			GateTasks:            found.countOr("gateTasks", lineSearchGateTasks),
 			GateWaitDays:         found.countOr("gateWaitDays", lineSearchGateWaitDays),
 		}
+	}
+
+	if found, ok := line.object("workingCopies"); ok {
+		model.WorkingCopies = &workingCopyStore{Store: found.text("store")}
 	}
 
 	if found, ok := line.object("source"); ok {

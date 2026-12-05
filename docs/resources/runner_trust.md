@@ -19,6 +19,10 @@ resource "spotlight_runner_trust" "production_cluster" {
   issuer       = "https://oidc.eks.eu-west-1.amazonaws.com/id/EXAMPLE"
   subject      = "system:serviceaccount:spotlight:runner"
   labels       = ["gpu"]
+
+  working_copies = {
+    store = "pando-eu"
+  }
 }
 ```
 
@@ -36,12 +40,24 @@ resource "spotlight_runner_trust" "production_cluster" {
 
 - `audience` (String) The audience a token must be issued for.
 - `labels` (Set of String) What a line or station may name in `runners` to place its work on the runners claimed through here, as in `gpu`.
+- `working_copies` (Attributes) Where the hosts that claim through the trust keep the working copies of runs. Left out, Spotlight keeps them as archives in its own storage. Each host runs a working copy hook, the program that its `working-copy-hook` setting names, which opens each sandbox's workspace from the store and saves each archive as a snapshot. Spotlight sends a run through the trust only when the run's working copies live in this store, as a line's or the workspace's `working_copies` names it. (see [below for nested schema](#nestedatt--working_copies))
 
 ### Read-Only
 
 - `address` (String) Names the resource within its workspace, as in `production-cluster`.
 - `id` (String) Issued by Spotlight when the runner trust is created, and never changed.
 - `version` (Number) Rises with every change to the runner trust; each write sends it back so a change made since is not overwritten.
+
+<a id="nestedatt--working_copies"></a>
+### Nested Schema for `working_copies`
+
+Required:
+
+- `store` (String) The store that the working copy hook of each host keeps working copies in, such as `pando-eu`. Spotlight does not read it: any pool or trust with the same store restores the working copies that another one saved. The hook holds what the store needs to be reached; Spotlight never does.
+
+Optional:
+
+- `base` (String) The snapshot that a new working copy starts from, such as a workspace with its repositories cloned and set up. Left out, the hook starts a new working copy as it sees fit, such as an empty disk.
 
 ## Import
 
