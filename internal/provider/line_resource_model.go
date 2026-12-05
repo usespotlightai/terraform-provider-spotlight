@@ -67,6 +67,7 @@ type lineStation struct {
 type lineJudge struct {
 	Claims        types.List    `tfsdk:"claims"`
 	PassThreshold types.Float64 `tfsdk:"pass_threshold"`
+	MustHold      types.Set     `tfsdk:"must_hold"`
 }
 
 type lineAlert struct {
@@ -268,6 +269,7 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 			judge := lineWritten{}
 			judge.texts("claims", each.Judge.Claims, &diags)
 			judge.number("passThreshold", each.Judge.PassThreshold)
+			judge.texts("mustHold", each.Judge.MustHold, &diags)
 			station["judge"] = map[string]any(judge)
 		}
 
@@ -656,7 +658,7 @@ func lineStationOf(read lineRead) lineStation {
 	}
 
 	if judge, ok := read.object("judge"); ok {
-		station.Judge = &lineJudge{Claims: judge.claims(), PassThreshold: judge.number("passThreshold")}
+		station.Judge = &lineJudge{Claims: judge.claims(), PassThreshold: judge.number("passThreshold"), MustHold: judge.set("mustHold")}
 	}
 
 	if search, ok := read.object("search"); ok {

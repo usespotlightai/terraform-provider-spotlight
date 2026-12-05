@@ -470,6 +470,21 @@ func judged(station map[string]any, at int, errs *[]fieldError) {
 		*errs = append(*errs, fieldError{field + ".passThreshold", "is the share of claims a change must meet to pass, above 0 and at most 1"})
 	}
 
+	// As the control plane: each must-hold claim is one of the claims, once, and none are written back.
+	mustHold, _ := judge["mustHold"].([]any)
+	seen := map[string]bool{}
+	for _, held := range mustHold {
+		text := textOf(held)
+		if seen[text] || !slices.ContainsFunc(claims, func(claim any) bool { return textOf(claim) == text }) {
+			*errs = append(*errs, fieldError{field + ".mustHold", "must each be one of the claims, once"})
+			break
+		}
+		seen[text] = true
+	}
+	if len(mustHold) == 0 {
+		delete(judge, "mustHold")
+	}
+
 	station["judge"] = judge
 }
 

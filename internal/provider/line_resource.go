@@ -12,6 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -21,6 +22,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/float64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/setdefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -500,14 +502,25 @@ func lineSchema() schema.Schema {
 										listvalidator.SizeBetween(1, 20),
 										listvalidator.ValueStringsAre(stringvalidator.LengthBetween(1, 500)),
 									},
-									MarkdownDescription: "Checkable claims the judge answers yes or no about each replay, from 1 to 20, each at most 500 characters. A replay passes the claims when the share of claims met is at least `pass_threshold`.",
+									MarkdownDescription: "Checkable claims the judge answers yes or no about each replay, from 1 to 20, each at most 500 characters. A replay passes the claims when it meets every claim in `must_hold` and the share of the other claims met is at least `pass_threshold`.",
 								},
 								"pass_threshold": schema.Float64Attribute{
 									Optional:            true,
 									Computed:            true,
 									Validators:          []validator.Float64{lineAboveZero{most: lineAllClaims}},
 									Default:             float64default.StaticFloat64(lineAllClaims),
-									MarkdownDescription: "Share of claims a replay must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out.",
+									MarkdownDescription: "Share of claims a replay must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out. Read on the claims that are not in `must_hold`.",
+								},
+								"must_hold": schema.SetAttribute{
+									Optional:    true,
+									Computed:    true,
+									ElementType: types.StringType,
+									Default:     setdefault.StaticValue(stringSet(nil)),
+									Validators: []validator.Set{
+										setvalidator.SizeAtMost(20),
+										setvalidator.ValueStringsAre(stringvalidator.LengthBetween(1, 500)),
+									},
+									MarkdownDescription: "Claims a replay must meet whatever `pass_threshold` says, each written exactly as one of `claims`: a replay that fails one fails. Use it for a deal-breaker, such as what people send work back for. None when left out.",
 								},
 							},
 						},
