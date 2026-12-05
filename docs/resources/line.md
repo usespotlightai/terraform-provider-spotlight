@@ -55,8 +55,10 @@ resource "spotlight_line" "core_delivery" {
       claims = [
         "The change touches only the files the task names.",
         "Every new function has a test.",
+        "The change adds a CHANGELOG entry.",
       ]
       pass_threshold = 0.5
+      must_hold      = ["The change adds a CHANGELOG entry."]
     }
 
     alert {
@@ -349,8 +351,9 @@ Optional:
 
 Optional:
 
-- `claims` (List of String) Checkable claims the judge answers yes or no about each replay, from 1 to 20, each at most 500 characters. A replay passes the claims when the share of claims met is at least `pass_threshold`.
-- `pass_threshold` (Number) Share of claims a replay must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out.
+- `claims` (List of String) Checkable claims the judge answers yes or no about each replay, from 1 to 20, each at most 500 characters. A replay passes the claims when it meets every claim in `must_hold` and the share of the other claims met is at least `pass_threshold`.
+- `must_hold` (Set of String) Claims a replay must meet whatever `pass_threshold` says, each written exactly as one of `claims`: a replay that fails one fails. Use it for a deal-breaker, such as what people send work back for. None when left out.
+- `pass_threshold` (Number) Share of claims a replay must meet to pass, above 0 and at most 1. 1 means every claim. 1 when left out. Read on the claims that are not in `must_hold`.
 
 
 <a id="nestedblock--station--search"></a>

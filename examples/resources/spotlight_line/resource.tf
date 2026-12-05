@@ -40,8 +40,10 @@ resource "spotlight_line" "core_delivery" {
       claims = [
         "The change touches only the files the task names.",
         "Every new function has a test.",
+        "The change adds a CHANGELOG entry.",
       ]
       pass_threshold = 0.5
+      must_hold      = ["The change adds a CHANGELOG entry."]
     }
 
     alert {

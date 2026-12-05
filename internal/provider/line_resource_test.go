@@ -987,6 +987,7 @@ func TestLineStationsJudgeAndAlert(t *testing.T) {
 					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "judge"), knownvalue.ObjectExact(map[string]knownvalue.Check{
 						"claims":         knownvalue.ListExact([]knownvalue.Check{knownvalue.StringExact("The change touches only files the task names.")}),
 						"pass_threshold": knownvalue.Float64Exact(1),
+						"must_hold":      knownvalue.SetExact([]knownvalue.Check{}),
 					})),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "alert"), knownvalue.ListExact([]knownvalue.Check{
 						lineAlert("sent_back_rate", "rises_by", 0.2, 20),
@@ -1080,6 +1081,7 @@ func TestLineJudgeChecksClaims(t *testing.T) {
 							knownvalue.StringExact("Every new function has a test."),
 						}),
 						"pass_threshold": knownvalue.Float64Exact(1),
+						"must_hold":      knownvalue.SetExact([]knownvalue.Check{}),
 					})),
 				},
 			},
@@ -1115,6 +1117,91 @@ func TestLineJudgeChecksClaims(t *testing.T) {
 			{
 				Config:   claimed,
 				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func TestLineJudgeHoldsClaims(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	holding := lineJudged(`
+    judge {
+      claims = [
+        "The change touches only files the task names.",
+        "Every new function has a test.",
+        "The change adds a CHANGELOG entry.",
+      ]
+      pass_threshold = 0.5
+      must_hold = [
+        "The change adds a CHANGELOG entry.",
+        "Every new function has a test.",
+      ]
+    }
+`)
+	plain := lineJudged(`
+    judge {
+      claims = [
+        "The change touches only files the task names.",
+        "Every new function has a test.",
+        "The change adds a CHANGELOG entry.",
+      ]
+      pass_threshold = 0.5
+    }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: holding,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "judge").AtMapKey("must_hold"), knownvalue.SetExact([]knownvalue.Check{
+						knownvalue.StringExact("Every new function has a test."),
+						knownvalue.StringExact("The change adds a CHANGELOG entry."),
+					})),
+				},
+			},
+			{
+				Config:   holding,
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      lineAddress,
+				ImportState:       true,
+				ImportStateIdFunc: lineImportID,
+				ImportStateVerify: true,
+			},
+			{
+				Config: plain,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, lineStation(0, "judge").AtMapKey("must_hold"), knownvalue.SetExact([]knownvalue.Check{})),
+				},
+			},
+			{
+				Config:   plain,
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func TestLineJudgeHoldsOnlyItsClaims(t *testing.T) {
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fakeapi.New(t)),
+		Steps: []resource.TestStep{
+			{
+				Config: lineJudged(`
+    judge {
+      claims    = ["Every new function has a test."]
+      must_hold = ["The change adds a CHANGELOG entry."]
+    }
+`),
+				ExpectError: regexp.MustCompile(`(?s)must each be one of the claims,\s+once`),
 			},
 		},
 	})
