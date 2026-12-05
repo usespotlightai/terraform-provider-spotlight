@@ -721,6 +721,7 @@ func lineModel(answer client.Line, prior *LineResourceModel) LineResourceModel {
 			each.Diffs = lineOrAnsweredFlag(each.Diffs, found.Diffs)
 			each.Decisions = lineOrAnsweredFlag(each.Decisions, found.Decisions)
 			each.Memories = lineOrAnsweredFlag(each.Memories, found.Memories)
+			each.Judge = lineJudgeOrAnswered(each.Judge, found.Judge)
 		}
 		merged.Stations[at] = each
 	}
@@ -781,6 +782,18 @@ func lineKeptCanary(model *LineResourceModel, state LineResourceModel) {
 
 		HarmMargin: float64AsWritten(lineCanaryHarmMargin),
 	}
+}
+
+// lineJudgeOrAnswered fills must_hold that state from before it existed lacks with the answered one, none, so an unchanged judge plans no change.
+func lineJudgeOrAnswered(prior, answered *lineJudge) *lineJudge {
+	if prior == nil || answered == nil || !prior.MustHold.IsNull() {
+		return prior
+	}
+
+	judge := *prior
+	judge.MustHold = answered.MustHold
+
+	return &judge
 }
 
 func lineOrAnswered(planned, answered types.String) types.String {
