@@ -182,6 +182,7 @@ resource "spotlight_line" "core_delivery" {
     name      = "Code review"
     harness   = "claude-code"
     prompt    = "Review the change."
+    tools     = ["pull-request"]
     passes_to = ["implementation"]
     ends      = true
   }
