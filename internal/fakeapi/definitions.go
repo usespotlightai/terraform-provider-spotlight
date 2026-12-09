@@ -277,7 +277,6 @@ func line(body map[string]any) (map[string]any, []fieldError) {
 
 	if check, ok := definition["replayCheck"].(map[string]any); ok {
 		check = maps.Clone(check)
-		// Spotlight sizes a regression limit left out to the station's replay noise.
 		orDefault(check, "ceiling", float64(10))
 		orDefault(check, "currency", "USD")
 		orDefault(check, "minGain", 0.05)

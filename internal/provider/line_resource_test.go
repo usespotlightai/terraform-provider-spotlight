@@ -459,7 +459,6 @@ func TestLineLeavesAnUnwrittenRegressionLimitToSpotlight(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{statecheck.ExpectKnownValue(lineAddress, limit, knownvalue.Int64Exact(0))},
 			},
 			{Config: written, PlanOnly: true},
-			// A 0 that the old default left in state and on the line stays until a plan that removes it is applied.
 			{
 				RefreshState: true,
 				Check:        resource.TestCheckResourceAttr(lineAddress, "replay_check.max_regressions", "0"),
