@@ -764,13 +764,13 @@ func lineSchema() schema.Schema {
 				},
 			},
 			"maintenance": schema.SingleNestedBlock{
-				MarkdownDescription: "How Spotlight turns repeated corrections on the line's runs into maintenance tasks. A pattern of corrections surfaces for people to file as a task, or is filed on its own when `file` is `automatic`. When left out on a line with one work station, maintenance is on with the defaults, and tasks go to that station. When left out on a line with more than one work station, maintenance is off until this block names a `station`.",
+				MarkdownDescription: "How Spotlight turns repeated corrections on the line's runs into maintenance tasks. A pattern of corrections surfaces for people to file as a task, or is filed on its own when `file` is `automatic`. When left out, maintenance is on with the defaults at every work station, and a pattern of a station's config goes to a search of that station. `station` narrows where code fixes go as tasks.",
 				Attributes: map[string]schema.Attribute{
 					"enabled": lineFlag("Whether patterns of corrections surface on the line. `true` when left out.", true),
 					"station": schema.StringAttribute{
 						Optional:            true,
 						Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
-						MarkdownDescription: "The work station that takes maintenance tasks, by key. A line with more than one work station must name it, because the first one is often a planner or triage. The line's one work station when left out on a line with one.",
+						MarkdownDescription: "The work station that takes maintenance tasks, by key. The line's one work station when left out on a line with one. On a line with more than one, code fixes wait for a person to file them at a station until this names one, because the first is often a planner or triage.",
 					},
 					"max_open": schema.Int64Attribute{
 						Optional:            true,
@@ -876,8 +876,7 @@ func (r *LineResource) Configure(_ context.Context, req resource.ConfigureReques
 	r.client = clientOf(req.ProviderData, &resp.Diagnostics)
 }
 
-// ValidateConfig checks that maintenance names a work station of the line,
-// and that a line with more than one work station names one.
+// ValidateConfig checks that maintenance names a work station of the line, when it names one.
 func (r *LineResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var maintenance types.Object
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("maintenance"), &maintenance)...)
@@ -886,8 +885,7 @@ func (r *LineResource) ValidateConfig(ctx context.Context, req resource.Validate
 	}
 
 	named, _ := maintenance.Attributes()["station"].(types.String)
-	enabled, _ := maintenance.Attributes()["enabled"].(types.Bool)
-	if named.IsUnknown() || enabled.IsUnknown() {
+	if named.IsUnknown() || named.IsNull() {
 		return
 	}
 
@@ -915,23 +913,9 @@ func (r *LineResource) ValidateConfig(ctx context.Context, req resource.Validate
 		}
 	}
 
-	at := path.Root("maintenance").AtName("station")
-	if !named.IsNull() {
-		if !slices.Contains(working, named.ValueString()) {
-			resp.Diagnostics.AddAttributeError(at, "Maintenance Station Is Not A Work Station",
-				fmt.Sprintf("station: names %s, which is not a work station of the line. Name one of: %s.", named.ValueString(), strings.Join(working, ", ")))
-		}
-
-		return
-	}
-
-	if !enabled.ValueBool() && !enabled.IsNull() {
-		return
-	}
-
-	if len(working) > 1 {
-		resp.Diagnostics.AddAttributeError(at, "Maintenance Station Not Named",
-			fmt.Sprintf("station: is the work station that takes maintenance tasks, and a line with more than one work station must name it. Name one of: %s.", strings.Join(working, ", ")))
+	if !slices.Contains(working, named.ValueString()) {
+		resp.Diagnostics.AddAttributeError(path.Root("maintenance").AtName("station"), "Maintenance Station Is Not A Work Station",
+			fmt.Sprintf("station: names %s, which is not a work station of the line. Name one of: %s.", named.ValueString(), strings.Join(working, ", ")))
 	}
 }
 

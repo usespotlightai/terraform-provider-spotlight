@@ -1698,10 +1698,30 @@ func lineMaintenanceInvalid(t *testing.T, config string, want *regexp.Regexp) {
 	})
 }
 
-func TestLineMaintenanceNamesItsStationOnALineWithManyWorkStations(t *testing.T) {
-	lineMaintenanceInvalid(t, lineMaintained(lineTwoWorkStations, `
+// Maintenance is on at every station of a line with several work stations, without a station named.
+func TestLineMaintenanceOnWithoutAStationOnALineWithManyWorkStations(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	on := lineMaintained(lineTwoWorkStations, `
   maintenance {}
-`), regexp.MustCompile(`(?s)Maintenance Station Not Named.*Name one of: triage, implementation`))
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: on,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("maintenance"), lineMaintenanceOf(true, knownvalue.Null(), 2, "automatic")),
+				},
+			},
+			{
+				Config:   on,
+				PlanOnly: true,
+			},
+		},
+	})
 }
 
 func TestLineMaintenanceStationIsAWorkStation(t *testing.T) {
