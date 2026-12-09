@@ -510,12 +510,8 @@ func maintained(definition map[string]any, worked map[string]bool, errs *[]field
 	}
 	canaried(maintenance, errs)
 
-	station, named := maintenance["station"].(string)
-	switch {
-	case named && !worked[station]:
+	if station, named := maintenance["station"].(string); named && !worked[station] {
 		*errs = append(*errs, fieldError{"maintenance.station", fmt.Sprintf("names %s, which is not a work station of the line", station)})
-	case !named && maintenance["enabled"] == true && len(worked) > 1:
-		*errs = append(*errs, fieldError{"maintenance.station", "must name the station for maintenance tasks on a line with more than one work station"})
 	}
 
 	definition["maintenance"] = maintenance
