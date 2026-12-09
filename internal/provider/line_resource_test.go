@@ -294,9 +294,9 @@ func lineAlert(measure, threshold string, value float64, over int64) knownvalue.
 	return knownvalue.ObjectExact(checks)
 }
 
-func lineReplayCheck(maxRegressions int64, ceiling float64, currency string, minGain float64) knownvalue.Check {
+func lineReplayCheck(maxRegressions knownvalue.Check, ceiling float64, currency string, minGain float64) knownvalue.Check {
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
-		"max_regressions": knownvalue.Int64Exact(maxRegressions),
+		"max_regressions": maxRegressions,
 		"ceiling":         knownvalue.Float64Exact(ceiling),
 		"currency":        knownvalue.StringExact(currency),
 		"min_gain":        knownvalue.Float64Exact(minGain),
@@ -340,7 +340,7 @@ func TestLineExportedShapeRoundTrips(t *testing.T) {
 					})),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(2, "judge"), knownvalue.Null()),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(2, "alert"), knownvalue.ListSizeExact(0)),
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(1, 12.5, "USD", 0.05)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(knownvalue.Int64Exact(1), 12.5, "USD", 0.05)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("source"), lineSource("acme/platform", "teams/core/delivery.tf")),
 				},
 			},
@@ -402,6 +402,79 @@ func TestLineFillsWhatItLeavesOutWithoutDrift(t *testing.T) {
 				Config:   acctest.Workspace + lineGrown,
 				PlanOnly: true,
 			},
+		},
+	})
+}
+
+// lineSentRegressions checks the regression limit the last write of the line sent, or that it sent none.
+func lineSentRegressions(fake *fakeapi.Server, want any) func(*terraform.State) error {
+	return func(*terraform.State) error {
+		var check map[string]any
+		for _, each := range fake.Requests() {
+			if strings.Contains(each.Path, "/lines") && each.Method != "GET" && each.Method != "DELETE" {
+				check, _ = each.Body["replayCheck"].(map[string]any)
+			}
+		}
+		if check == nil {
+			return fmt.Errorf("no write of the line sent a replayCheck")
+		}
+		if got, sent := check["maxRegressions"]; sent != (want != nil) || (sent && got != want) {
+			return fmt.Errorf("sent maxRegressions %v (sent: %t), want %v", got, sent, want)
+		}
+
+		return nil
+	}
+}
+
+func TestLineLeavesAnUnwrittenRegressionLimitToSpotlight(t *testing.T) {
+	fake := fakeapi.New(t)
+	unwritten := lineChecked(`
+  replay_check {
+    ceiling = 12.5
+  }
+`)
+	written := lineChecked(`
+  replay_check {
+    max_regressions = 0
+    ceiling         = 12.5
+  }
+`)
+	limit := tfjsonpath.New("replay_check").AtMapKey("max_regressions")
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		Steps: []resource.TestStep{
+			{
+				Config:            unwritten,
+				Check:             lineSentRegressions(fake, nil),
+				ConfigStateChecks: []statecheck.StateCheck{statecheck.ExpectKnownValue(lineAddress, limit, knownvalue.Null())},
+			},
+			{Config: unwritten, PlanOnly: true},
+			{
+				Config: written,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
+				},
+				Check:             lineSentRegressions(fake, float64(0)),
+				ConfigStateChecks: []statecheck.StateCheck{statecheck.ExpectKnownValue(lineAddress, limit, knownvalue.Int64Exact(0))},
+			},
+			{Config: written, PlanOnly: true},
+			{
+				RefreshState: true,
+				Check:        resource.TestCheckResourceAttr(lineAddress, "replay_check.max_regressions", "0"),
+			},
+			{
+				Config: unwritten,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate),
+						plancheck.ExpectKnownValue(lineAddress, limit, knownvalue.Null()),
+					},
+				},
+				Check:             lineSentRegressions(fake, nil),
+				ConfigStateChecks: []statecheck.StateCheck{statecheck.ExpectKnownValue(lineAddress, limit, knownvalue.Null())},
+			},
+			{Config: unwritten, PlanOnly: true},
 		},
 	})
 }
@@ -1961,7 +2034,7 @@ func TestLineReplayCheckAndSource(t *testing.T) {
 			{
 				Config: defaulted,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(0, 10, "USD", 0.05)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(knownvalue.Null(), 10, "USD", 0.05)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("source"), lineSource("acme/infra", "spotlight/web.tf")),
 				},
 			},
@@ -1981,7 +2054,7 @@ func TestLineReplayCheckAndSource(t *testing.T) {
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
 				},
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(2, 0.75, "EUR", 0.1)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(knownvalue.Int64Exact(2), 0.75, "EUR", 0.1)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("source"), lineSource("acme/platform", "teams/core/delivery.tf")),
 				},
 			},
@@ -2191,7 +2264,7 @@ func TestAccLineReplayCheckAndSource(t *testing.T) {
 			{
 				Config: defaulted,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("replay_check"), lineReplayCheck(0, 10, "USD", 0.05)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("replay_check"), lineReplayCheck(knownvalue.Null(), 10, "USD", 0.05)),
 					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("source"), lineSource("acme/infra", "spotlight/web.tf")),
 				},
 			},
@@ -2211,7 +2284,7 @@ func TestAccLineReplayCheckAndSource(t *testing.T) {
 					plancheck.ExpectResourceAction("spotlight_line.delivery", plancheck.ResourceActionUpdate),
 				}},
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("replay_check"), lineReplayCheck(2, 12.5, "EUR", 0.1)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("replay_check"), lineReplayCheck(knownvalue.Int64Exact(2), 12.5, "EUR", 0.1)),
 					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("source"), knownvalue.Null()),
 				},
 			},
