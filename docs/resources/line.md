@@ -86,7 +86,6 @@ resource "spotlight_line" "core_delivery" {
     }
 
     search {
-      ceiling    = 20
       iterations = 4
       objective  = "cost"
 
@@ -120,33 +119,7 @@ resource "spotlight_line" "core_delivery" {
   }
 
   maintenance {
-    station  = "implementation"
-    max_open = 2
-    file     = "ask"
-    search   = "automatic"
-
-    canary {
-      share   = 0.3
-      window  = "14d"
-      on_pass = "suggest"
-    }
-  }
-
-  replay_check {
-    max_regressions = 0
-    ceiling         = 10
-    currency        = "USD"
-    min_gain        = 0.05
-  }
-
-  search {
-    monthly_ceiling  = 100
-    currency         = "USD"
-    ceiling          = 10
-    period           = "7d"
-    on_alert         = true
-    cooldown         = "3d"
-    requests_per_day = 3
+    station = "implementation"
   }
 
   source {
@@ -170,7 +143,7 @@ resource "spotlight_line" "core_delivery" {
 - `default_assignee` (String) The email of the team member who gets a task that opens on this line without a person, such as a task an integration opens. Spotlight assigns the person the event names first. With no such member, the task opens with no assignee.
 - `maintenance` (Block, Optional) How Spotlight turns repeated corrections on the line's runs into maintenance tasks. A pattern of corrections surfaces for people to file as a task, or is filed on its own when `file` is `automatic`. When left out, maintenance is on with the defaults at every work station, and a pattern of a station's config goes to a search of that station. `station` narrows where code fixes go as tasks. (see [below for nested schema](#nestedblock--maintenance))
 - `reaction` (Block Set) Moves a task when something happens, as when a pull request's checks fail. (see [below for nested schema](#nestedblock--reaction))
-- `replay_check` (Block, Optional) When a planned change to the line passes `spotlight replay check`, which replays the changed station's replay set under the change and compares it with the live config. `spotlight replay check` checks no change to a line without one. (see [below for nested schema](#nestedblock--replay_check))
+- `replay_check` (Block, Optional) When a planned change to the line passes `spotlight replay check`, which replays the changed station's replay set under the change and compares it with the live config. When left out, the line uses the defaults below. (see [below for nested schema](#nestedblock--replay_check))
 - `repository` (Block Set) A repository the line works on. Spotlight stores them sorted by name, so they are a set. The repositories of a line name at most one `image`. (see [below for nested schema](#nestedblock--repository))
 - `reviews` (Block, Optional) Which pull requests the line reviews, for a line whose role is `review`. (see [below for nested schema](#nestedblock--reviews))
 - `role` (String) The role the line plays for its team, as in `delivery` or `review`. A role names one line.

@@ -200,23 +200,7 @@ resource "spotlight_line" "core_delivery" {
   }
 
   maintenance {
-    station  = "implementation"
-    max_open = 2
-    file     = "ask"
-    search   = "automatic"
-
-    canary {
-      share   = 0.3
-      window  = "14d"
-      on_pass = "suggest"
-    }
-  }
-
-  replay_check {
-    max_regressions = 0
-    ceiling         = 10
-    currency        = "USD"
-    min_gain        = 0.05
+    station = "implementation"
   }
 
   source {
