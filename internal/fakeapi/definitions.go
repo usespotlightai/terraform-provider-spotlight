@@ -352,11 +352,8 @@ func lineSearched(definition map[string]any, errs *[]fieldError) {
 	if !monthlyWritten {
 		monthly = 150
 	}
-	// Spotlight sizes a search ceiling left out from each search's plan, and checks it as 10 until then.
+	// Spotlight sizes a search ceiling left out from each search's plan, within the month.
 	ceiling, ceilingWritten := search["ceiling"].(float64)
-	if !ceilingWritten {
-		ceiling = 10
-	}
 	canary, canaryWritten := search["canaryMonthlyCeiling"].(float64)
 	if canaryWritten && canary <= 0 {
 		*errs = append(*errs, fieldError{"search.canaryMonthlyCeiling", "must be above 0"})
@@ -364,12 +361,14 @@ func lineSearched(definition map[string]any, errs *[]fieldError) {
 	if monthly <= 0 {
 		*errs = append(*errs, fieldError{"search.monthlyCeiling", "must be above 0"})
 	}
-	if ceiling <= 0 || ceiling > 1000 {
-		*errs = append(*errs, fieldError{"search.ceiling", "must be above 0 and at most 1,000"})
-	} else if ceiling > monthly {
-		*errs = append(*errs, fieldError{"search.ceiling", fmt.Sprintf("must be at most the monthly ceiling, %g", monthly)})
-	} else if canaryWritten && ceiling > canary {
-		*errs = append(*errs, fieldError{"search.ceiling", fmt.Sprintf("must be at most the canary monthly ceiling, %g", canary)})
+	if ceilingWritten {
+		if ceiling <= 0 || ceiling > 1000 {
+			*errs = append(*errs, fieldError{"search.ceiling", "must be above 0 and at most 1,000"})
+		} else if ceiling > monthly {
+			*errs = append(*errs, fieldError{"search.ceiling", fmt.Sprintf("must be at most the monthly ceiling, %g", monthly)})
+		} else if canaryWritten && ceiling > canary {
+			*errs = append(*errs, fieldError{"search.ceiling", fmt.Sprintf("must be at most the canary monthly ceiling, %g", canary)})
+		}
 	}
 	for _, field := range []string{"period", "cooldown"} {
 		if !isDuration(search[field]) {

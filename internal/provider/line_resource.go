@@ -94,7 +94,6 @@ const (
 )
 
 const (
-	lineSearchCeiling = 10
 	// The least monthly ceiling Spotlight sizes for a line that leaves it out.
 	lineSearchSizedMonthlyCeiling = 150
 	// A canary ceiling left out holds this many searches at the line's search ceiling.
@@ -332,30 +331,29 @@ func (lineSearchLimits) ValidateObject(_ context.Context, req validator.ObjectRe
 		return
 	}
 
-	perSearch, perMonth := float64(lineSearchCeiling), float64(lineSearchSizedMonthlyCeiling)
+	// A ceiling left out is sized within the month, so only a written one must fit it.
 	if !ceiling.IsNull() {
-		perSearch = ceiling.ValueFloat64()
-	}
-	if !monthly.IsNull() {
-		perMonth = monthly.ValueFloat64()
-	}
-
-	if perSearch > perMonth {
-		most := fmt.Sprintf("`monthly_ceiling`, %g", perMonth)
-		if monthly.IsNull() {
-			most = fmt.Sprintf("%g, the least `monthly_ceiling` Spotlight sizes", perMonth)
+		perSearch, perMonth := ceiling.ValueFloat64(), float64(lineSearchSizedMonthlyCeiling)
+		if !monthly.IsNull() {
+			perMonth = monthly.ValueFloat64()
 		}
-		resp.Diagnostics.AddAttributeError(
-			req.Path.AtName("ceiling"),
-			"Search Ceiling Above The Monthly Ceiling",
-			fmt.Sprintf("The ceiling of one search, %g, must be at most %s.", perSearch, most),
-		)
-	} else if !canary.IsNull() && perSearch > canary.ValueFloat64() {
-		resp.Diagnostics.AddAttributeError(
-			req.Path.AtName("ceiling"),
-			"Search Ceiling Above The Canary Monthly Ceiling",
-			fmt.Sprintf("The ceiling of one search, %g, must be at most `canary_monthly_ceiling`, %g.", perSearch, canary.ValueFloat64()),
-		)
+		if perSearch > perMonth {
+			most := fmt.Sprintf("`monthly_ceiling`, %g", perMonth)
+			if monthly.IsNull() {
+				most = fmt.Sprintf("%g, the least `monthly_ceiling` Spotlight sizes", perMonth)
+			}
+			resp.Diagnostics.AddAttributeError(
+				req.Path.AtName("ceiling"),
+				"Search Ceiling Above The Monthly Ceiling",
+				fmt.Sprintf("The ceiling of one search, %g, must be at most %s.", perSearch, most),
+			)
+		} else if !canary.IsNull() && perSearch > canary.ValueFloat64() {
+			resp.Diagnostics.AddAttributeError(
+				req.Path.AtName("ceiling"),
+				"Search Ceiling Above The Canary Monthly Ceiling",
+				fmt.Sprintf("The ceiling of one search, %g, must be at most `canary_monthly_ceiling`, %g.", perSearch, canary.ValueFloat64()),
+			)
+		}
 	}
 
 	period := lineWrittenOr(attributes["period"], lineSearchPeriod)

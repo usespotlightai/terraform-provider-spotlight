@@ -2453,8 +2453,37 @@ func TestLineSearchCeilingIsAtMostTheMonthlyCeiling(t *testing.T) {
 	lineSearchInvalid(t, "", `
   search {
     monthly_ceiling = 5
+    ceiling         = 6
   }
 `, regexp.MustCompile(`(?s)Search Ceiling Above The Monthly Ceiling.*monthly_ceiling`))
+}
+
+func TestLineSearchLeavesTheCeilingOutUnderASmallMonth(t *testing.T) {
+	fake := fakeapi.New(t)
+	small := lineSearchedAt("", `
+  search {
+    monthly_ceiling        = 5
+    canary_monthly_ceiling = 8
+  }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{
+				Config: small,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search").AtMapKey("ceiling"), knownvalue.Null()),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search").AtMapKey("monthly_ceiling"), knownvalue.Float64Exact(5)),
+				},
+			},
+			{
+				Config:   small,
+				PlanOnly: true,
+			},
+		},
+	})
 }
 
 func TestLineStationSearchCeilingIsAtMostTheLinesMonthlyCeiling(t *testing.T) {
