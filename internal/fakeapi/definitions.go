@@ -278,11 +278,11 @@ func line(body map[string]any) (map[string]any, []fieldError) {
 	if check, ok := definition["replayCheck"].(map[string]any); ok {
 		check = maps.Clone(check)
 		orDefault(check, "maxRegressions", float64(0))
-		orDefault(check, "ceiling", float64(10))
 		orDefault(check, "currency", "USD")
 		orDefault(check, "minGain", 0.05)
 		check["currency"] = strings.ToUpper(strings.TrimSpace(textOf(check["currency"])))
-		if ceiling, _ := check["ceiling"].(float64); ceiling <= 0 || ceiling > 1000 {
+		// Spotlight sizes a ceiling left out from each check's and calibration's plan.
+		if ceiling, written := check["ceiling"].(float64); written && (ceiling <= 0 || ceiling > 1000) {
 			errs = append(errs, fieldError{"replayCheck.ceiling", "is the most one check’s replay may spend, above 0 and at most 1,000"})
 		}
 		if gain, _ := check["minGain"].(float64); gain <= 0 || gain > 1 {
@@ -314,7 +314,6 @@ var (
 	searchDefaults  = map[string]any{
 		"enabled":        true,
 		"currency":       "USD",
-		"ceiling":        float64(10),
 		"period":         "7d",
 		"onAlert":        true,
 		"cooldown":       "3d",
@@ -353,7 +352,11 @@ func lineSearched(definition map[string]any, errs *[]fieldError) {
 	if !monthlyWritten {
 		monthly = 150
 	}
-	ceiling, _ := search["ceiling"].(float64)
+	// Spotlight sizes a search ceiling left out from each search's plan, and checks it as 10 until then.
+	ceiling, ceilingWritten := search["ceiling"].(float64)
+	if !ceilingWritten {
+		ceiling = 10
+	}
 	canary, canaryWritten := search["canaryMonthlyCeiling"].(float64)
 	if canaryWritten && canary <= 0 {
 		*errs = append(*errs, fieldError{"search.canaryMonthlyCeiling", "must be above 0"})

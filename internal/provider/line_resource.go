@@ -680,10 +680,8 @@ func lineSchema() schema.Schema {
 					},
 					"ceiling": schema.Float64Attribute{
 						Optional:            true,
-						Computed:            true,
-						Default:             float64default.StaticFloat64(10),
 						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
-						MarkdownDescription: "The most one check's replay may spend, in `currency`, above 0 and at most 1,000. 10 when left out.",
+						MarkdownDescription: "The most one check's or calibration's replay may spend, in `currency`, counting what judging its runs costs, above 0 and at most 1,000. When left out, Spotlight sizes each one from what its plan prices at the live config's run and judge prices.",
 					},
 					"currency": schema.StringAttribute{
 						Optional:            true,
@@ -714,7 +712,7 @@ func lineSchema() schema.Schema {
 					"canary_monthly_ceiling": schema.Float64Attribute{
 						Optional:            true,
 						Validators:          []validator.Float64{float64validator.AtLeast(0), float64validator.NoneOf(0)},
-						MarkdownDescription: "The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling` when left out.",
+						MarkdownDescription: "The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling`, or 40 while Spotlight sizes it, when left out.",
 					},
 					"currency": schema.StringAttribute{
 						Optional:            true,
@@ -725,10 +723,8 @@ func lineSchema() schema.Schema {
 					},
 					"ceiling": schema.Float64Attribute{
 						Optional:            true,
-						Computed:            true,
-						Default:             float64default.StaticFloat64(lineSearchCeiling),
 						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
-						MarkdownDescription: "The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. 10 when left out.",
+						MarkdownDescription: "The most one search may spend, in `currency`, counting what judging its runs costs, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. When left out, Spotlight sizes each search's from what its plan prices at the live config's run and judge prices, within the month.",
 					},
 					"period":   lineDurationAttribute("The longest time between two scheduled searches of a station, as in `12h` or `7d`, from 1h to 365d. `7d` when left out.", lineSearchPeriod),
 					"on_alert": lineFlag("Whether an alert that goes off on a station starts a search. `true` when left out.", true),

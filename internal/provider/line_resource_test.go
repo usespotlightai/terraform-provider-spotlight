@@ -294,10 +294,16 @@ func lineAlert(measure, threshold string, value float64, over int64) knownvalue.
 	return knownvalue.ObjectExact(checks)
 }
 
+// A ceiling of 0 is one the line leaves out, which Spotlight sizes.
 func lineReplayCheck(maxRegressions int64, ceiling float64, currency string, minGain float64) knownvalue.Check {
+	var written knownvalue.Check = knownvalue.Null()
+	if ceiling > 0 {
+		written = knownvalue.Float64Exact(ceiling)
+	}
+
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
 		"max_regressions": knownvalue.Int64Exact(maxRegressions),
-		"ceiling":         knownvalue.Float64Exact(ceiling),
+		"ceiling":         written,
 		"currency":        knownvalue.StringExact(currency),
 		"min_gain":        knownvalue.Float64Exact(minGain),
 	})
@@ -1961,7 +1967,7 @@ func TestLineReplayCheckAndSource(t *testing.T) {
 			{
 				Config: defaulted,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(0, 10, "USD", 0.05)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), lineReplayCheck(0, 0, "USD", 0.05)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("source"), lineSource("acme/infra", "spotlight/web.tf")),
 				},
 			},
@@ -2191,7 +2197,7 @@ func TestAccLineReplayCheckAndSource(t *testing.T) {
 			{
 				Config: defaulted,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("replay_check"), lineReplayCheck(0, 10, "USD", 0.05)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("replay_check"), lineReplayCheck(0, 0, "USD", 0.05)),
 					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("source"), lineSource("acme/infra", "spotlight/web.tf")),
 				},
 			},
@@ -2280,13 +2286,17 @@ func lineSearchGated(enabled bool, monthlyCeiling float64, currency string, ceil
 	if monthlyCeiling > 0 {
 		monthly = knownvalue.Float64Exact(monthlyCeiling)
 	}
+	var perSearch knownvalue.Check = knownvalue.Null()
+	if ceiling > 0 {
+		perSearch = knownvalue.Float64Exact(ceiling)
+	}
 
 	return knownvalue.ObjectExact(map[string]knownvalue.Check{
 		"enabled":                knownvalue.Bool(enabled),
 		"monthly_ceiling":        monthly,
 		"canary_monthly_ceiling": knownvalue.Null(),
 		"currency":               knownvalue.StringExact(currency),
-		"ceiling":                knownvalue.Float64Exact(ceiling),
+		"ceiling":                perSearch,
 		"period":                 knownvalue.StringExact(period),
 		"on_alert":               knownvalue.Bool(onAlert),
 		"cooldown":               knownvalue.StringExact(cooldown),
@@ -2342,7 +2352,7 @@ func TestLineSearchPolicy(t *testing.T) {
 			{
 				Config: defaulted,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search"), lineSearch(true, 0, "USD", 10, "7d", true, "3d", 3)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("search"), lineSearch(true, 0, "USD", 0, "7d", true, "3d", 3)),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "search"), knownvalue.Null()),
 				},
 			},
@@ -2642,7 +2652,7 @@ func TestAccLineSearchPolicy(t *testing.T) {
 			{
 				Config: written,
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("search"), lineSearch(true, 0, "USD", 10, "7d", true, "3d", 3)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("search"), lineSearch(true, 0, "USD", 0, "7d", true, "3d", 3)),
 				},
 			},
 			{
@@ -2661,7 +2671,7 @@ func TestAccLineSearchPolicy(t *testing.T) {
 					plancheck.ExpectResourceAction("spotlight_line.delivery", plancheck.ResourceActionUpdate),
 				}},
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("search"), lineSearch(true, 120, "EUR", 10, "36h", false, "1d", 3)),
+					statecheck.ExpectKnownValue("spotlight_line.delivery", tfjsonpath.New("search"), lineSearch(true, 120, "EUR", 0, "36h", false, "1d", 3)),
 				},
 			},
 			{
