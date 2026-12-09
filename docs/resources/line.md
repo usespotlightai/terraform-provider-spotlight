@@ -205,7 +205,7 @@ Optional:
 
 Optional:
 
-- `ceiling` (Number) The most one check's replay may spend, in `currency`, above 0 and at most 1,000. 10 when left out.
+- `ceiling` (Number) The most one check's or calibration's replay may spend, judging included, in `currency`, above 0 and at most 1,000. Sized from each one's plan when left out.
 - `currency` (String) The three-letter currency the ceiling is counted in, in upper case, as in `EUR`. `USD` when left out.
 - `max_regressions` (Number) How many tasks a planned change may regress on and still pass, a whole number from 0. When left out, Spotlight allows as many as the station's replay noise would flag.
 - `min_gain` (Number) The smallest change in success rate worth acting on, above 0 and at most 1. Gains smaller than this, or inside the replays' confidence interval, read as within noise. 0.05 when left out.
@@ -250,9 +250,9 @@ Optional:
 
 Optional:
 
-- `canary_monthly_ceiling` (Number) The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling` when left out.
+- `canary_monthly_ceiling` (Number) The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling`, or 40 while Spotlight sizes it, when left out.
 - `catastrophe_margin` (Number) The most a searched candidate's success may plausibly drop on the station's control tasks before Spotlight declines it, as a share of tasks, above 0 and at most 1. 0.25 when left out.
-- `ceiling` (Number) The most one search may spend, in `currency`, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. 10 when left out.
+- `ceiling` (Number) The most one search may spend, judging included, in `currency`, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. Sized from each search's plan, within the month, when left out.
 - `cooldown` (String) The shortest time between two automatic searches of a station, as in `12h` or `3d`, from 1h to 365d, and at most `period`. `3d` when left out.
 - `currency` (String) The three-letter currency the ceilings are counted in, in upper case, as in `EUR`. `USD` when left out.
 - `enabled` (Boolean) Whether Spotlight searches the line's work stations on its own. `true` when left out.
