@@ -6266,7 +6266,7 @@
                         "type": "string",
                         "nullable": true,
                         "example": "spotlight",
-                        "description": "The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects, or that use the Spotlight API, do not go to the pool"
+                        "description": "The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects do not go to the pool"
                       },
                       "egressTraffic": {
                         "type": "string",
@@ -6726,7 +6726,7 @@
                         "type": "string",
                         "nullable": true,
                         "example": "spotlight",
-                        "description": "The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects, or that use the Spotlight API, do not go to the pool"
+                        "description": "The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects do not go to the pool"
                       },
                       "egressTraffic": {
                         "type": "string",
@@ -8009,7 +8009,7 @@
                   "workingCopies": {
                     "type": "object",
                     "nullable": true,
-                    "description": "Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage",
+                    "description": "Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage",
                     "properties": {
                       "store": {
                         "type": "string",
@@ -8407,7 +8407,7 @@
                   "workingCopies": {
                     "type": "object",
                     "nullable": true,
-                    "description": "Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage",
+                    "description": "Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage",
                     "properties": {
                       "store": {
                         "type": "string",
@@ -13715,7 +13715,7 @@
           },
           "workingCopies": {
             "nullable": true,
-            "description": "Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. With null, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store",
+            "description": "Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names. Such work goes only to a pool or trust that keeps working copies in this store. With null, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store",
             "type": "object",
             "allOf": [
               {
