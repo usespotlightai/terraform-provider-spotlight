@@ -677,7 +677,7 @@ func lineSchema() schema.Schema {
 					"ceiling": schema.Float64Attribute{
 						Optional:            true,
 						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
-						MarkdownDescription: "The most one check's or calibration's replay may spend, in `currency`, counting what judging its runs costs, above 0 and at most 1,000. When left out, Spotlight sizes each one from what its plan prices at the live config's run and judge prices.",
+						MarkdownDescription: "The most one check's or calibration's replay may spend, judging included, in `currency`, above 0 and at most 1,000. Sized from each one's plan when left out.",
 					},
 					"currency": schema.StringAttribute{
 						Optional:            true,
@@ -720,7 +720,7 @@ func lineSchema() schema.Schema {
 					"ceiling": schema.Float64Attribute{
 						Optional:            true,
 						Validators:          []validator.Float64{lineAboveZero{most: lineMostCeiling}},
-						MarkdownDescription: "The most one search may spend, in `currency`, counting what judging its runs costs, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. When left out, Spotlight sizes each search's from what its plan prices at the live config's run and judge prices, within the month.",
+						MarkdownDescription: "The most one search may spend, judging included, in `currency`, above 0 and at most `monthly_ceiling` (150 while Spotlight sizes it) and 1,000. Sized from each search's plan, within the month, when left out.",
 					},
 					"period":   lineDurationAttribute("The longest time between two scheduled searches of a station, as in `12h` or `7d`, from 1h to 365d. `7d` when left out.", lineSearchPeriod),
 					"on_alert": lineFlag("Whether an alert that goes off on a station starts a search. `true` when left out.", true),

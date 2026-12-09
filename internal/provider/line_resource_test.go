@@ -2559,6 +2559,58 @@ func TestLineSearchLeavesTheCeilingOutUnderASmallMonth(t *testing.T) {
 	})
 }
 
+// A line that holds the old default of 10 keeps it on refresh, and leaving it out plans one update to a sized ceiling.
+func TestLineKeepsAnOldDefaultCeilingUntilItIsLeftOut(t *testing.T) {
+	fake := fakeapi.New(t)
+	held := lineChecked(`
+  replay_check {
+    ceiling = 10
+  }
+
+  source {
+    repository = "acme/infra"
+    path       = "spotlight/web.tf"
+  }
+`)
+	leftOut := lineChecked(`
+  replay_check {}
+
+  source {
+    repository = "acme/infra"
+    path       = "spotlight/web.tf"
+  }
+`)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		CheckDestroy:             acctest.NoneLeft(fake, "line", "team", "workspace"),
+		Steps: []resource.TestStep{
+			{Config: held},
+			{
+				RefreshState: true,
+				Check:        resource.TestCheckResourceAttr(lineAddress, "replay_check.ceiling", "10"),
+			},
+			{
+				Config:   held,
+				PlanOnly: true,
+			},
+			{
+				Config: leftOut,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
+				},
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check").AtMapKey("ceiling"), knownvalue.Null()),
+				},
+			},
+			{
+				Config:   leftOut,
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
 func TestLineStationSearchCeilingIsAtMostTheLinesMonthlyCeiling(t *testing.T) {
 	lineSearchInvalid(t, `
     search {
