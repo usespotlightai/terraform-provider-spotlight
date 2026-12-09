@@ -1698,7 +1698,6 @@ func lineMaintenanceInvalid(t *testing.T, config string, want *regexp.Regexp) {
 	})
 }
 
-// Maintenance is on at every station of a line with several work stations, without a station named.
 func TestLineMaintenanceOnWithoutAStationOnALineWithManyWorkStations(t *testing.T) {
 	fake := fakeapi.New(t)
 

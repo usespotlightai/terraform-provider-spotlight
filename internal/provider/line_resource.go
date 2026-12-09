@@ -770,7 +770,7 @@ func lineSchema() schema.Schema {
 					"station": schema.StringAttribute{
 						Optional:            true,
 						Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
-						MarkdownDescription: "The work station that takes maintenance tasks, by key. The line's one work station when left out on a line with one. On a line with more than one, code fixes wait for a person to file them at a station until this names one, because the first is often a planner or triage.",
+						MarkdownDescription: "The work station that takes maintenance tasks, by key. The line's one work station when left out on a line with one. On a line with more than one, code fixes aren't filed until this names one, because the first is often a planner or triage.",
 					},
 					"max_open": schema.Int64Attribute{
 						Optional:            true,

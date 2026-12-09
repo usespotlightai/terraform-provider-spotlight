@@ -198,7 +198,7 @@ Optional:
 - `max_open` (Number) How many maintenance tasks may be open on the line at one time, a whole number from 1 to 20. When all are open, the next patterns wait. Station searches have their own count, `search_max_open`. 2 when left out.
 - `search` (String) How a pattern about a station's config goes to a station search when `file` is `automatic`: `automatic`, when Spotlight asks for the search itself, or `ask`, when a person does. `automatic` when left out.
 - `search_max_open` (Number) How many station searches the line may have asked for on its own at one time, a whole number from 1 to 20. 1 when left out.
-- `station` (String) The work station that takes maintenance tasks, by key. The line's one work station when left out on a line with one. On a line with more than one, code fixes wait for a person to file them at a station until this names one, because the first is often a planner or triage.
+- `station` (String) The work station that takes maintenance tasks, by key. The line's one work station when left out on a line with one. On a line with more than one, code fixes aren't filed until this names one, because the first is often a planner or triage.
 
 <a id="nestedblock--maintenance--canary"></a>
 ### Nested Schema for `maintenance.canary`

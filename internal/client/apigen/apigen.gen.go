@@ -2673,7 +2673,7 @@ type WorkspaceRunnersResourceResponseDto struct {
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
 
-	// WorkingCopies Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. With null, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store
+	// WorkingCopies Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names. Such work goes only to a pool or trust that keeps working copies in this store. With null, Spotlight keeps them as archives in its own storage, and such work goes only to a pool or trust that names no store
 	WorkingCopies *WorkspaceWorkingCopiesResponseDto `json:"workingCopies"`
 
 	// WorkspaceId The workspace it belongs to
@@ -3064,7 +3064,7 @@ type UpdateRunnerPoolJSONBody struct {
 
 	// Provision Makes the pool push: Spotlight calls url with each run it is to serve, and the pool has no token. Immutable
 	Provision *struct {
-		// Egress The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects, or that use the Spotlight API, do not go to the pool
+		// Egress The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects do not go to the pool
 		Egress *string `json:"egress,omitempty"`
 
 		// EgressTraffic Which traffic of a run goes through the egress. all: every connection, so egress records every host and its allow-list applies to all of them. bound: only the traffic to hosts that a secret of the run is bound to; other traffic goes directly. Only with egress
@@ -3485,7 +3485,7 @@ type UpdateWorkspaceRunnersJSONBody struct {
 	Runners *[]string `json:"runners,omitempty"`
 	Trusts  *[]string `json:"trusts,omitempty"`
 
-	// WorkingCopies Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage
+	// WorkingCopies Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage
 	WorkingCopies *struct {
 		Store string `json:"store"`
 	} `json:"workingCopies,omitempty"`
@@ -3847,7 +3847,7 @@ type CreateRunnerPoolJSONBody struct {
 
 	// Provision Makes the pool push: Spotlight calls url with each run it is to serve, and the pool has no token. Immutable
 	Provision *struct {
-		// Egress The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects, or that use the Spotlight API, do not go to the pool
+		// Egress The egress the pool’s runners send their traffic through: spotlight for the platform egress, or the id of an egress in the workspace. Left out, the runners have no egress, and runs whose secrets egress injects do not go to the pool
 		Egress *string `json:"egress,omitempty"`
 
 		// EgressTraffic Which traffic of a run goes through the egress. all: every connection, so egress records every host and its allow-list applies to all of them. bound: only the traffic to hosts that a secret of the run is bound to; other traffic goes directly. Only with egress
@@ -4133,7 +4133,7 @@ type CreateWorkspaceRunnersJSONBody struct {
 	Runners *[]string `json:"runners,omitempty"`
 	Trusts  *[]string `json:"trusts,omitempty"`
 
-	// WorkingCopies Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names or a team’s setup chat. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage
+	// WorkingCopies Where the working copies live of every line that names no store, and of work on no line, such as a chat whose repositories no line names. Such work goes only to a pool or trust that keeps working copies in this store. Leave it out for Spotlight to keep them as archives in its own storage
 	WorkingCopies *struct {
 		Store string `json:"store"`
 	} `json:"workingCopies,omitempty"`
