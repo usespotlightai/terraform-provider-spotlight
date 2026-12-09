@@ -207,7 +207,7 @@ Optional:
 
 - `ceiling` (Number) The most one check's or calibration's replay may spend, in `currency`, counting what judging its runs costs, above 0 and at most 1,000. When left out, Spotlight sizes each one from what its plan prices at the live config's run and judge prices.
 - `currency` (String) The three-letter currency the ceiling is counted in, in upper case, as in `EUR`. `USD` when left out.
-- `max_regressions` (Number) How many tasks a planned change may regress on and still pass, a whole number from 0. 0 when left out.
+- `max_regressions` (Number) How many tasks a planned change may regress on and still pass, a whole number from 0. When left out, Spotlight allows as many as the station's replay noise would flag.
 - `min_gain` (Number) The smallest change in success rate worth acting on, above 0 and at most 1. Gains smaller than this, or inside the replays' confidence interval, read as within noise. 0.05 when left out.
 
 

@@ -277,7 +277,6 @@ func line(body map[string]any) (map[string]any, []fieldError) {
 
 	if check, ok := definition["replayCheck"].(map[string]any); ok {
 		check = maps.Clone(check)
-		orDefault(check, "maxRegressions", float64(0))
 		orDefault(check, "currency", "USD")
 		orDefault(check, "minGain", 0.05)
 		check["currency"] = strings.ToUpper(strings.TrimSpace(textOf(check["currency"])))
