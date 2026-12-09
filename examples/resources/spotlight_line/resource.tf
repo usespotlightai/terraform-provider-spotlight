@@ -71,7 +71,6 @@ resource "spotlight_line" "core_delivery" {
     }
 
     search {
-      ceiling    = 20
       iterations = 4
       objective  = "cost"
 
@@ -104,34 +103,10 @@ resource "spotlight_line" "core_delivery" {
     to        = "implementation"
   }
 
+  # Maintenance, searches and replay checks are on with their defaults; the
+  # station only says where code fixes go as tasks.
   maintenance {
-    station  = "implementation"
-    max_open = 2
-    file     = "ask"
-    search   = "automatic"
-
-    canary {
-      share   = 0.3
-      window  = "14d"
-      on_pass = "suggest"
-    }
-  }
-
-  replay_check {
-    max_regressions = 0
-    ceiling         = 10
-    currency        = "USD"
-    min_gain        = 0.05
-  }
-
-  search {
-    monthly_ceiling  = 100
-    currency         = "USD"
-    ceiling          = 10
-    period           = "7d"
-    on_alert         = true
-    cooldown         = "3d"
-    requests_per_day = 3
+    station = "implementation"
   }
 
   source {
