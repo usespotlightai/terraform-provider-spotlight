@@ -673,10 +673,8 @@ func lineSchema() schema.Schema {
 				Attributes: map[string]schema.Attribute{
 					"max_regressions": schema.Int64Attribute{
 						Optional:            true,
-						Computed:            true,
-						Default:             int64default.StaticInt64(0),
 						Validators:          []validator.Int64{int64validator.AtLeast(0)},
-						MarkdownDescription: "How many tasks a planned change may regress on and still pass, a whole number from 0. 0 when left out.",
+						MarkdownDescription: "How many tasks a planned change may regress on and still pass, a whole number from 0. When left out, Spotlight allows as many as the station's replay noise would flag.",
 					},
 					"ceiling": schema.Float64Attribute{
 						Optional:            true,
