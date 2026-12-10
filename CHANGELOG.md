@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.0-rc.15](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.14...v0.1.0-rc.15) (2026-12-10)
+
+
+### Features
+
+* **line:** a search or replay_check ceiling left out is sized by Spotlight, not 10 ([#108](https://github.com/usespotlightai/terraform-provider-spotlight/issues/108)) ([6fedca3](https://github.com/usespotlightai/terraform-provider-spotlight/commit/6fedca3cc87320058403d99fe85464be20db262c))
+* maintenance is on at every station of a line, without naming a station (R11 F13) ([#105](https://github.com/usespotlightai/terraform-provider-spotlight/issues/105)) ([0782942](https://github.com/usespotlightai/terraform-provider-spotlight/commit/07829427fb4a40ce516522e9c0d146ed7499547c))
+
+
+### Bug Fixes
+
+* **line:** a canary_monthly_ceiling left out is sized by Spotlight, not four times the search ceiling ([#110](https://github.com/usespotlightai/terraform-provider-spotlight/issues/110)) ([20bdc17](https://github.com/usespotlightai/terraform-provider-spotlight/commit/20bdc17ec3df04a06ecc5bd960274df3788827bb))
+* **line:** a replay_check max_regressions left out sends nothing, so Spotlight sizes it to replay noise ([#109](https://github.com/usespotlightai/terraform-provider-spotlight/issues/109)) ([a59d4b9](https://github.com/usespotlightai/terraform-provider-spotlight/commit/a59d4b92383d0d2a24cb4fe11a2a246036b7ccd7))
+
 ## [0.1.0-rc.14](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.13...v0.1.0-rc.14) (2026-12-05)
 
 
