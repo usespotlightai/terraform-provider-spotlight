@@ -708,7 +708,7 @@ func lineSchema() schema.Schema {
 					"canary_monthly_ceiling": schema.Float64Attribute{
 						Optional:            true,
 						Validators:          []validator.Float64{float64validator.AtLeast(0), float64validator.NoneOf(0)},
-						MarkdownDescription: "The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. Four times `ceiling`, or 40 while Spotlight sizes it, when left out.",
+						MarkdownDescription: "The most the line may spend in one calendar month, in `currency`, above 0, on changes proposed for a canary when no replay can prove a fix, and on what its canaries cost over the live config. It is apart from `monthly_ceiling`, so a spent month of searches still lets canaries be proposed. When left out, Spotlight sizes it to what the line's canary proposals and canaries need, up to the line's monthly search ceiling.",
 					},
 					"currency": schema.StringAttribute{
 						Optional:            true,
