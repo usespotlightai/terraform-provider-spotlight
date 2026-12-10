@@ -83,6 +83,39 @@ type SkillInput struct {
 	Files map[string]string `json:"files"`
 }
 
+// MemorySet is a memory set resource: the memories of a team, of a line or of
+// a station of a line, one markdown file each.
+type MemorySet struct {
+	Meta
+	TeamID   string
+	Writable bool
+	MemorySetInput
+}
+
+// MemorySetInput is the input to write or check a memory set. Line and
+// Station are keys. Nil Line means the whole team, and nil Station means the
+// whole line.
+type MemorySetInput struct {
+	Line    *string           `json:"line"`
+	Station *string           `json:"station"`
+	Source  *MemorySetSource  `json:"source"`
+	Files   map[string]string `json:"files"`
+}
+
+// MemorySetSource is the folder in a repository that the files of a memory set
+// come from.
+type MemorySetSource struct {
+	Repository string `json:"repository"`
+	Path       string `json:"path"`
+}
+
+// MemorySetCheck is what an apply of a memory set refuses and what it warns
+// about.
+type MemorySetCheck struct {
+	Problems []FieldError
+	Warnings []FieldError
+}
+
 // Integration is an integration resource. Tools maps the name of each tool
 // in the integration to the name that stations and hooks use, for example
 // grafana.search. A tool can be hand-written or come from the API spec of the

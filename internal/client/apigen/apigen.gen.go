@@ -687,6 +687,51 @@ func (e UpdateLineParamsSpotlightApiVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeleteMemorySetParamsSpotlightApiVersion.
+const (
+	DeleteMemorySetParamsSpotlightApiVersionN20260923 DeleteMemorySetParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the DeleteMemorySetParamsSpotlightApiVersion enum.
+func (e DeleteMemorySetParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case DeleteMemorySetParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadMemorySetParamsSpotlightApiVersion.
+const (
+	ReadMemorySetParamsSpotlightApiVersionN20260923 ReadMemorySetParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ReadMemorySetParamsSpotlightApiVersion enum.
+func (e ReadMemorySetParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ReadMemorySetParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateMemorySetParamsSpotlightApiVersion.
+const (
+	UpdateMemorySetParamsSpotlightApiVersionN20260923 UpdateMemorySetParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the UpdateMemorySetParamsSpotlightApiVersion enum.
+func (e UpdateMemorySetParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case UpdateMemorySetParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeleteOidcTrustParamsSpotlightApiVersion.
 const (
 	DeleteOidcTrustParamsSpotlightApiVersionN20260923 DeleteOidcTrustParamsSpotlightApiVersion = "2026-09-23"
@@ -1101,6 +1146,36 @@ func (e CreateLineParamsSpotlightApiVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateMemorySetParamsSpotlightApiVersion.
+const (
+	CreateMemorySetParamsSpotlightApiVersionN20260923 CreateMemorySetParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the CreateMemorySetParamsSpotlightApiVersion enum.
+func (e CreateMemorySetParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case CreateMemorySetParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckMemorySetParamsSpotlightApiVersion.
+const (
+	CheckMemorySetParamsSpotlightApiVersionN20260923 CheckMemorySetParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the CheckMemorySetParamsSpotlightApiVersion enum.
+func (e CheckMemorySetParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case CheckMemorySetParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateSkillParamsSpotlightApiVersion.
 const (
 	CreateSkillParamsSpotlightApiVersionN20260923 CreateSkillParamsSpotlightApiVersion = "2026-09-23"
@@ -1410,6 +1485,36 @@ const (
 func (e ImportLineParamsSpotlightApiVersion) Valid() bool {
 	switch e {
 	case ImportLineParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListMemorySetsParamsSpotlightApiVersion.
+const (
+	ListMemorySetsParamsSpotlightApiVersionN20260923 ListMemorySetsParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ListMemorySetsParamsSpotlightApiVersion enum.
+func (e ListMemorySetsParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ListMemorySetsParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportMemorySetParamsSpotlightApiVersion.
+const (
+	ImportMemorySetParamsSpotlightApiVersionN20260923 ImportMemorySetParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ImportMemorySetParamsSpotlightApiVersion enum.
+func (e ImportMemorySetParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ImportMemorySetParamsSpotlightApiVersionN20260923:
 		return true
 	default:
 		return false
@@ -1787,13 +1892,13 @@ func (e CreateWorkspaceRunnersParamsSpotlightApiVersion) Valid() bool {
 
 // Defines values for ImportWorkspaceRunnersParamsSpotlightApiVersion.
 const (
-	ImportWorkspaceRunnersParamsSpotlightApiVersionN20260923 ImportWorkspaceRunnersParamsSpotlightApiVersion = "2026-09-23"
+	N20260923 ImportWorkspaceRunnersParamsSpotlightApiVersion = "2026-09-23"
 )
 
 // Valid indicates whether the value is a known member of the ImportWorkspaceRunnersParamsSpotlightApiVersion enum.
 func (e ImportWorkspaceRunnersParamsSpotlightApiVersion) Valid() bool {
 	switch e {
-	case ImportWorkspaceRunnersParamsSpotlightApiVersionN20260923:
+	case N20260923:
 		return true
 	default:
 		return false
@@ -2276,6 +2381,63 @@ type McpServerResponseDto struct {
 	// Env Environment for the server. A value is plain text, stored and shown as written, or a reference to a workspace secret, as in secret.LINEAR_API_KEY: the reference must name a secret the workspace has, and the server gets only a stand-in, since egress injects the value into its requests to the hosts the secret is bound to.
 	Env  map[string]string `json:"env"`
 	Name string            `json:"name"`
+}
+
+// MemorySetCheckResponseDto defines model for MemorySetCheckResponseDto.
+type MemorySetCheckResponseDto struct {
+	// Problems What an apply would refuse
+	Problems []FieldErrorResponseDto `json:"problems"`
+
+	// Warnings What an apply would take, but warn about
+	Warnings []FieldErrorResponseDto `json:"warnings"`
+}
+
+// MemorySetResourceListResponseDto defines model for MemorySetResourceListResponseDto.
+type MemorySetResourceListResponseDto struct {
+	// Items Every one there is, each as a read returns it, in address order
+	Items []MemorySetResourceResponseDto `json:"items"`
+}
+
+// MemorySetResourceResponseDto defines model for MemorySetResourceResponseDto.
+type MemorySetResourceResponseDto struct {
+	// Address Names the resource within its workspace; terraform import takes it
+	Address string `json:"address"`
+
+	// Files Each memory file by its name: optional frontmatter that names a repository and paths, then the memory
+	Files map[string]string `json:"files"`
+
+	// Id Issued by Spotlight when the resource is created, and never changed
+	Id string `json:"id"`
+
+	// Line The key of the line its memories apply to; null for the whole team. Immutable: changing it means replacing the memory set
+	Line *string `json:"line"`
+
+	// Source The folder the files are sent from. When it holds exactly these files at the head of its default branch, Spotlight proposes new memories there in pull requests
+	Source *MemorySetSourceResponseDto `json:"source"`
+
+	// Station The key of the station of that line its memories apply to; null for the whole line. Immutable
+	Station *string `json:"station"`
+
+	// TeamId The team it belongs to
+	TeamId string `json:"teamId"`
+
+	// Version Rises with every change; the ETag carries it, and a write sends it back as If-Match
+	Version float32 `json:"version"`
+
+	// Warnings What would work better, though nothing stops it working; not settable
+	Warnings []FieldErrorResponseDto `json:"warnings"`
+
+	// Writable Whether the source folder matches the files byte for byte, so Spotlight can propose memories there; not settable
+	Writable bool `json:"writable"`
+}
+
+// MemorySetSourceResponseDto defines model for MemorySetSourceResponseDto.
+type MemorySetSourceResponseDto struct {
+	// Path The folder in it that holds the files, from the repository root
+	Path string `json:"path"`
+
+	// Repository The repository the files come from, as owner/name
+	Repository string `json:"repository"`
 }
 
 // OidcTrustResourceListResponseDto defines model for OidcTrustResourceListResponseDto.
@@ -2970,6 +3132,59 @@ type UpdateLineParams struct {
 // UpdateLineParamsSpotlightApiVersion defines parameters for UpdateLine.
 type UpdateLineParamsSpotlightApiVersion string
 
+// DeleteMemorySetParams defines parameters for DeleteMemorySet.
+type DeleteMemorySetParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *DeleteMemorySetParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IfMatch The ETag of the version this write was based on; a write to any other version fails with 409
+	IfMatch string `json:"If-Match"`
+}
+
+// DeleteMemorySetParamsSpotlightApiVersion defines parameters for DeleteMemorySet.
+type DeleteMemorySetParamsSpotlightApiVersion string
+
+// ReadMemorySetParams defines parameters for ReadMemorySet.
+type ReadMemorySetParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ReadMemorySetParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ReadMemorySetParamsSpotlightApiVersion defines parameters for ReadMemorySet.
+type ReadMemorySetParamsSpotlightApiVersion string
+
+// UpdateMemorySetJSONBody defines parameters for UpdateMemorySet.
+type UpdateMemorySetJSONBody struct {
+	Files  map[string]string `json:"files"`
+	Line   *string           `json:"line,omitempty"`
+	Source *struct {
+		Path       string `json:"path"`
+		Repository string `json:"repository"`
+	} `json:"source,omitempty"`
+	Station *string `json:"station,omitempty"`
+}
+
+// UpdateMemorySetParams defines parameters for UpdateMemorySet.
+type UpdateMemorySetParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *UpdateMemorySetParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IfMatch The ETag of the version this write was based on; a write to any other version fails with 409
+	IfMatch string `json:"If-Match"`
+}
+
+// UpdateMemorySetParamsSpotlightApiVersion defines parameters for UpdateMemorySet.
+type UpdateMemorySetParamsSpotlightApiVersion string
+
 // DeleteOidcTrustParams defines parameters for DeleteOidcTrust.
 type DeleteOidcTrustParams struct {
 	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
@@ -3431,6 +3646,55 @@ type CreateLineParams struct {
 // CreateLineParamsSpotlightApiVersion defines parameters for CreateLine.
 type CreateLineParamsSpotlightApiVersion string
 
+// CreateMemorySetJSONBody defines parameters for CreateMemorySet.
+type CreateMemorySetJSONBody struct {
+	Files  map[string]string `json:"files"`
+	Line   *string           `json:"line,omitempty"`
+	Source *struct {
+		Path       string `json:"path"`
+		Repository string `json:"repository"`
+	} `json:"source,omitempty"`
+	Station *string `json:"station,omitempty"`
+}
+
+// CreateMemorySetParams defines parameters for CreateMemorySet.
+type CreateMemorySetParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *CreateMemorySetParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IdempotencyKey Unique per create; a retry with the same key and body returns the resource that the first attempt created, and creates nothing more
+	IdempotencyKey string `json:"Idempotency-Key"`
+}
+
+// CreateMemorySetParamsSpotlightApiVersion defines parameters for CreateMemorySet.
+type CreateMemorySetParamsSpotlightApiVersion string
+
+// CheckMemorySetJSONBody defines parameters for CheckMemorySet.
+type CheckMemorySetJSONBody struct {
+	Files  map[string]string `json:"files"`
+	Line   *string           `json:"line,omitempty"`
+	Source *struct {
+		Path       string `json:"path"`
+		Repository string `json:"repository"`
+	} `json:"source,omitempty"`
+	Station *string `json:"station,omitempty"`
+}
+
+// CheckMemorySetParams defines parameters for CheckMemorySet.
+type CheckMemorySetParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *CheckMemorySetParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// CheckMemorySetParamsSpotlightApiVersion defines parameters for CheckMemorySet.
+type CheckMemorySetParamsSpotlightApiVersion string
+
 // CreateSkillJSONBody defines parameters for CreateSkill.
 type CreateSkillJSONBody struct {
 	Files map[string]string `json:"files"`
@@ -3767,6 +4031,33 @@ type ImportLineParams struct {
 
 // ImportLineParamsSpotlightApiVersion defines parameters for ImportLine.
 type ImportLineParamsSpotlightApiVersion string
+
+// ListMemorySetsParams defines parameters for ListMemorySets.
+type ListMemorySetsParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ListMemorySetsParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ListMemorySetsParamsSpotlightApiVersion defines parameters for ListMemorySets.
+type ListMemorySetsParamsSpotlightApiVersion string
+
+// ImportMemorySetParams defines parameters for ImportMemorySet.
+type ImportMemorySetParams struct {
+	// Address The memory-set's address within the workspace
+	Address interface{} `form:"address" json:"address"`
+
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ImportMemorySetParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ImportMemorySetParamsSpotlightApiVersion defines parameters for ImportMemorySet.
+type ImportMemorySetParamsSpotlightApiVersion string
 
 // ListOidcTrustsParams defines parameters for ListOidcTrusts.
 type ListOidcTrustsParams struct {
@@ -4187,6 +4478,9 @@ type UpdateIntegrationJSONRequestBody UpdateIntegrationJSONBody
 // UpdateLineJSONRequestBody defines body for UpdateLine for application/json ContentType.
 type UpdateLineJSONRequestBody UpdateLineJSONBody
 
+// UpdateMemorySetJSONRequestBody defines body for UpdateMemorySet for application/json ContentType.
+type UpdateMemorySetJSONRequestBody UpdateMemorySetJSONBody
+
 // UpdateOidcTrustJSONRequestBody defines body for UpdateOidcTrust for application/json ContentType.
 type UpdateOidcTrustJSONRequestBody UpdateOidcTrustJSONBody
 
@@ -4216,6 +4510,12 @@ type CreateIntegrationJSONRequestBody CreateIntegrationJSONBody
 
 // CreateLineJSONRequestBody defines body for CreateLine for application/json ContentType.
 type CreateLineJSONRequestBody CreateLineJSONBody
+
+// CreateMemorySetJSONRequestBody defines body for CreateMemorySet for application/json ContentType.
+type CreateMemorySetJSONRequestBody CreateMemorySetJSONBody
+
+// CheckMemorySetJSONRequestBody defines body for CheckMemorySet for application/json ContentType.
+type CheckMemorySetJSONRequestBody CheckMemorySetJSONBody
 
 // CreateSkillJSONRequestBody defines body for CreateSkill for application/json ContentType.
 type CreateSkillJSONRequestBody CreateSkillJSONBody
@@ -4529,6 +4829,17 @@ type ClientInterface interface {
 
 	UpdateLine(ctx context.Context, id string, params *UpdateLineParams, body UpdateLineJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteMemorySet request
+	DeleteMemorySet(ctx context.Context, id string, params *DeleteMemorySetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadMemorySet request
+	ReadMemorySet(ctx context.Context, id string, params *ReadMemorySetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateMemorySetWithBody request with any body
+	UpdateMemorySetWithBody(ctx context.Context, id string, params *UpdateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateMemorySet(ctx context.Context, id string, params *UpdateMemorySetParams, body UpdateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteOidcTrust request
 	DeleteOidcTrust(ctx context.Context, id string, params *DeleteOidcTrustParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -4615,6 +4926,16 @@ type ClientInterface interface {
 
 	CreateLine(ctx context.Context, teamId string, params *CreateLineParams, body CreateLineJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateMemorySetWithBody request with any body
+	CreateMemorySetWithBody(ctx context.Context, teamId string, params *CreateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateMemorySet(ctx context.Context, teamId string, params *CreateMemorySetParams, body CreateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CheckMemorySetWithBody request with any body
+	CheckMemorySetWithBody(ctx context.Context, teamId string, params *CheckMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CheckMemorySet(ctx context.Context, teamId string, params *CheckMemorySetParams, body CheckMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CreateSkillWithBody request with any body
 	CreateSkillWithBody(ctx context.Context, teamId string, params *CreateSkillParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -4687,6 +5008,12 @@ type ClientInterface interface {
 
 	// ImportLine request
 	ImportLine(ctx context.Context, workspaceId string, params *ImportLineParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListMemorySets request
+	ListMemorySets(ctx context.Context, workspaceId string, params *ListMemorySetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ImportMemorySet request
+	ImportMemorySet(ctx context.Context, workspaceId string, params *ImportMemorySetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOidcTrusts request
 	ListOidcTrusts(ctx context.Context, workspaceId string, params *ListOidcTrustsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5032,6 +5359,54 @@ func (c *Client) UpdateLineWithBody(ctx context.Context, id string, params *Upda
 
 func (c *Client) UpdateLine(ctx context.Context, id string, params *UpdateLineParams, body UpdateLineJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateLineRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteMemorySet(ctx context.Context, id string, params *DeleteMemorySetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMemorySetRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ReadMemorySet(ctx context.Context, id string, params *ReadMemorySetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadMemorySetRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateMemorySetWithBody(ctx context.Context, id string, params *UpdateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMemorySetRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateMemorySet(ctx context.Context, id string, params *UpdateMemorySetParams, body UpdateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMemorySetRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5426,6 +5801,54 @@ func (c *Client) CreateLine(ctx context.Context, teamId string, params *CreateLi
 	return c.Client.Do(req)
 }
 
+func (c *Client) CreateMemorySetWithBody(ctx context.Context, teamId string, params *CreateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMemorySetRequestWithBody(c.Server, teamId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateMemorySet(ctx context.Context, teamId string, params *CreateMemorySetParams, body CreateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMemorySetRequest(c.Server, teamId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CheckMemorySetWithBody(ctx context.Context, teamId string, params *CheckMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCheckMemorySetRequestWithBody(c.Server, teamId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CheckMemorySet(ctx context.Context, teamId string, params *CheckMemorySetParams, body CheckMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCheckMemorySetRequest(c.Server, teamId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) CreateSkillWithBody(ctx context.Context, teamId string, params *CreateSkillParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateSkillRequestWithBody(c.Server, teamId, params, contentType, body)
 	if err != nil {
@@ -5728,6 +6151,30 @@ func (c *Client) ListLines(ctx context.Context, workspaceId string, params *List
 
 func (c *Client) ImportLine(ctx context.Context, workspaceId string, params *ImportLineParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewImportLineRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListMemorySets(ctx context.Context, workspaceId string, params *ListMemorySetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMemorySetsRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ImportMemorySet(ctx context.Context, workspaceId string, params *ImportMemorySetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportMemorySetRequest(c.Server, workspaceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7253,6 +7700,217 @@ func NewUpdateLineRequestWithBody(server string, id string, params *UpdateLinePa
 		}
 
 		req.Header.Set("If-Match", headerParam3)
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteMemorySetRequest generates requests for DeleteMemorySet
+func NewDeleteMemorySetRequest(server string, id string, params *DeleteMemorySetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/memory-sets/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "If-Match", params.IfMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("If-Match", headerParam2)
+
+	}
+
+	return req, nil
+}
+
+// NewReadMemorySetRequest generates requests for ReadMemorySet
+func NewReadMemorySetRequest(server string, id string, params *ReadMemorySetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/memory-sets/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateMemorySetRequest calls the generic UpdateMemorySet builder with application/json body
+func NewUpdateMemorySetRequest(server string, id string, params *UpdateMemorySetParams, body UpdateMemorySetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateMemorySetRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewUpdateMemorySetRequestWithBody generates requests for UpdateMemorySet with any type of body
+func NewUpdateMemorySetRequestWithBody(server string, id string, params *UpdateMemorySetParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/memory-sets/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "If-Match", params.IfMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("If-Match", headerParam2)
 
 	}
 
@@ -8864,6 +9522,161 @@ func NewCreateLineRequestWithBody(server string, teamId string, params *CreateLi
 	return req, nil
 }
 
+// NewCreateMemorySetRequest calls the generic CreateMemorySet builder with application/json body
+func NewCreateMemorySetRequest(server string, teamId string, params *CreateMemorySetParams, body CreateMemorySetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateMemorySetRequestWithBody(server, teamId, params, "application/json", bodyReader)
+}
+
+// NewCreateMemorySetRequestWithBody generates requests for CreateMemorySet with any type of body
+func NewCreateMemorySetRequestWithBody(server string, teamId string, params *CreateMemorySetParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/teams/%s/memory-sets", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam2)
+
+	}
+
+	return req, nil
+}
+
+// NewCheckMemorySetRequest calls the generic CheckMemorySet builder with application/json body
+func NewCheckMemorySetRequest(server string, teamId string, params *CheckMemorySetParams, body CheckMemorySetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCheckMemorySetRequestWithBody(server, teamId, params, "application/json", bodyReader)
+}
+
+// NewCheckMemorySetRequestWithBody generates requests for CheckMemorySet with any type of body
+func NewCheckMemorySetRequestWithBody(server string, teamId string, params *CheckMemorySetParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/teams/%s/memory-sets/check", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCreateSkillRequest calls the generic CreateSkill builder with application/json body
 func NewCreateSkillRequest(server string, teamId string, params *CreateSkillParams, body CreateSkillJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -10303,6 +11116,149 @@ func NewImportLineRequest(server string, workspaceId string, params *ImportLineP
 	}
 
 	operationPath := fmt.Sprintf("/v1/resources/workspaces/%s/lines/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "address", params.Address, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListMemorySetsRequest generates requests for ListMemorySets
+func NewListMemorySetsRequest(server string, workspaceId string, params *ListMemorySetsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/workspaces/%s/memory-sets", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewImportMemorySetRequest generates requests for ImportMemorySet
+func NewImportMemorySetRequest(server string, workspaceId string, params *ImportMemorySetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/workspaces/%s/memory-sets/import", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12008,6 +12964,17 @@ type ClientWithResponsesInterface interface {
 
 	UpdateLineWithResponse(ctx context.Context, id string, params *UpdateLineParams, body UpdateLineJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateLineResponse, error)
 
+	// DeleteMemorySetWithResponse request
+	DeleteMemorySetWithResponse(ctx context.Context, id string, params *DeleteMemorySetParams, reqEditors ...RequestEditorFn) (*DeleteMemorySetResponse, error)
+
+	// ReadMemorySetWithResponse request
+	ReadMemorySetWithResponse(ctx context.Context, id string, params *ReadMemorySetParams, reqEditors ...RequestEditorFn) (*ReadMemorySetResponse, error)
+
+	// UpdateMemorySetWithBodyWithResponse request with any body
+	UpdateMemorySetWithBodyWithResponse(ctx context.Context, id string, params *UpdateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemorySetResponse, error)
+
+	UpdateMemorySetWithResponse(ctx context.Context, id string, params *UpdateMemorySetParams, body UpdateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMemorySetResponse, error)
+
 	// DeleteOidcTrustWithResponse request
 	DeleteOidcTrustWithResponse(ctx context.Context, id string, params *DeleteOidcTrustParams, reqEditors ...RequestEditorFn) (*DeleteOidcTrustResponse, error)
 
@@ -12094,6 +13061,16 @@ type ClientWithResponsesInterface interface {
 
 	CreateLineWithResponse(ctx context.Context, teamId string, params *CreateLineParams, body CreateLineJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateLineResponse, error)
 
+	// CreateMemorySetWithBodyWithResponse request with any body
+	CreateMemorySetWithBodyWithResponse(ctx context.Context, teamId string, params *CreateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMemorySetResponse, error)
+
+	CreateMemorySetWithResponse(ctx context.Context, teamId string, params *CreateMemorySetParams, body CreateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMemorySetResponse, error)
+
+	// CheckMemorySetWithBodyWithResponse request with any body
+	CheckMemorySetWithBodyWithResponse(ctx context.Context, teamId string, params *CheckMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CheckMemorySetResponse, error)
+
+	CheckMemorySetWithResponse(ctx context.Context, teamId string, params *CheckMemorySetParams, body CheckMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*CheckMemorySetResponse, error)
+
 	// CreateSkillWithBodyWithResponse request with any body
 	CreateSkillWithBodyWithResponse(ctx context.Context, teamId string, params *CreateSkillParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSkillResponse, error)
 
@@ -12166,6 +13143,12 @@ type ClientWithResponsesInterface interface {
 
 	// ImportLineWithResponse request
 	ImportLineWithResponse(ctx context.Context, workspaceId string, params *ImportLineParams, reqEditors ...RequestEditorFn) (*ImportLineResponse, error)
+
+	// ListMemorySetsWithResponse request
+	ListMemorySetsWithResponse(ctx context.Context, workspaceId string, params *ListMemorySetsParams, reqEditors ...RequestEditorFn) (*ListMemorySetsResponse, error)
+
+	// ImportMemorySetWithResponse request
+	ImportMemorySetWithResponse(ctx context.Context, workspaceId string, params *ImportMemorySetParams, reqEditors ...RequestEditorFn) (*ImportMemorySetResponse, error)
 
 	// ListOidcTrustsWithResponse request
 	ListOidcTrustsWithResponse(ctx context.Context, workspaceId string, params *ListOidcTrustsParams, reqEditors ...RequestEditorFn) (*ListOidcTrustsResponse, error)
@@ -12830,6 +13813,111 @@ func (r UpdateLineResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateLineResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteMemorySetResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON403 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+	ApplicationproblemJSON409 *ProblemResponseDto
+	ApplicationproblemJSON428 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMemorySetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMemorySetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMemorySetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadMemorySetResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *MemorySetResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadMemorySetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadMemorySetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadMemorySetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateMemorySetResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *MemorySetResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON403 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+	ApplicationproblemJSON409 *ProblemResponseDto
+	ApplicationproblemJSON422 *ProblemResponseDto
+	ApplicationproblemJSON428 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateMemorySetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateMemorySetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateMemorySetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -13610,6 +14698,75 @@ func (r CreateLineResponse) ContentType() string {
 	return ""
 }
 
+type CreateMemorySetResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON201                   *MemorySetResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON403 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+	ApplicationproblemJSON409 *ProblemResponseDto
+	ApplicationproblemJSON422 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateMemorySetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateMemorySetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateMemorySetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CheckMemorySetResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *MemorySetCheckResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r CheckMemorySetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CheckMemorySetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CheckMemorySetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type CreateSkillResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -14317,6 +15474,72 @@ func (r ImportLineResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ImportLineResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListMemorySetsResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *MemorySetResourceListResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMemorySetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMemorySetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMemorySetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ImportMemorySetResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *MemorySetResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r ImportMemorySetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ImportMemorySetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ImportMemorySetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -15232,6 +16455,41 @@ func (c *ClientWithResponses) UpdateLineWithResponse(ctx context.Context, id str
 	return ParseUpdateLineResponse(rsp)
 }
 
+// DeleteMemorySetWithResponse request returning *DeleteMemorySetResponse
+func (c *ClientWithResponses) DeleteMemorySetWithResponse(ctx context.Context, id string, params *DeleteMemorySetParams, reqEditors ...RequestEditorFn) (*DeleteMemorySetResponse, error) {
+	rsp, err := c.DeleteMemorySet(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMemorySetResponse(rsp)
+}
+
+// ReadMemorySetWithResponse request returning *ReadMemorySetResponse
+func (c *ClientWithResponses) ReadMemorySetWithResponse(ctx context.Context, id string, params *ReadMemorySetParams, reqEditors ...RequestEditorFn) (*ReadMemorySetResponse, error) {
+	rsp, err := c.ReadMemorySet(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadMemorySetResponse(rsp)
+}
+
+// UpdateMemorySetWithBodyWithResponse request with arbitrary body returning *UpdateMemorySetResponse
+func (c *ClientWithResponses) UpdateMemorySetWithBodyWithResponse(ctx context.Context, id string, params *UpdateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemorySetResponse, error) {
+	rsp, err := c.UpdateMemorySetWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMemorySetResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateMemorySetWithResponse(ctx context.Context, id string, params *UpdateMemorySetParams, body UpdateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMemorySetResponse, error) {
+	rsp, err := c.UpdateMemorySet(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateMemorySetResponse(rsp)
+}
+
 // DeleteOidcTrustWithResponse request returning *DeleteOidcTrustResponse
 func (c *ClientWithResponses) DeleteOidcTrustWithResponse(ctx context.Context, id string, params *DeleteOidcTrustParams, reqEditors ...RequestEditorFn) (*DeleteOidcTrustResponse, error) {
 	rsp, err := c.DeleteOidcTrust(ctx, id, params, reqEditors...)
@@ -15510,6 +16768,40 @@ func (c *ClientWithResponses) CreateLineWithResponse(ctx context.Context, teamId
 	return ParseCreateLineResponse(rsp)
 }
 
+// CreateMemorySetWithBodyWithResponse request with arbitrary body returning *CreateMemorySetResponse
+func (c *ClientWithResponses) CreateMemorySetWithBodyWithResponse(ctx context.Context, teamId string, params *CreateMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMemorySetResponse, error) {
+	rsp, err := c.CreateMemorySetWithBody(ctx, teamId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMemorySetResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateMemorySetWithResponse(ctx context.Context, teamId string, params *CreateMemorySetParams, body CreateMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMemorySetResponse, error) {
+	rsp, err := c.CreateMemorySet(ctx, teamId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMemorySetResponse(rsp)
+}
+
+// CheckMemorySetWithBodyWithResponse request with arbitrary body returning *CheckMemorySetResponse
+func (c *ClientWithResponses) CheckMemorySetWithBodyWithResponse(ctx context.Context, teamId string, params *CheckMemorySetParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CheckMemorySetResponse, error) {
+	rsp, err := c.CheckMemorySetWithBody(ctx, teamId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCheckMemorySetResponse(rsp)
+}
+
+func (c *ClientWithResponses) CheckMemorySetWithResponse(ctx context.Context, teamId string, params *CheckMemorySetParams, body CheckMemorySetJSONRequestBody, reqEditors ...RequestEditorFn) (*CheckMemorySetResponse, error) {
+	rsp, err := c.CheckMemorySet(ctx, teamId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCheckMemorySetResponse(rsp)
+}
+
 // CreateSkillWithBodyWithResponse request with arbitrary body returning *CreateSkillResponse
 func (c *ClientWithResponses) CreateSkillWithBodyWithResponse(ctx context.Context, teamId string, params *CreateSkillParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSkillResponse, error) {
 	rsp, err := c.CreateSkillWithBody(ctx, teamId, params, contentType, body, reqEditors...)
@@ -15737,6 +17029,24 @@ func (c *ClientWithResponses) ImportLineWithResponse(ctx context.Context, worksp
 		return nil, err
 	}
 	return ParseImportLineResponse(rsp)
+}
+
+// ListMemorySetsWithResponse request returning *ListMemorySetsResponse
+func (c *ClientWithResponses) ListMemorySetsWithResponse(ctx context.Context, workspaceId string, params *ListMemorySetsParams, reqEditors ...RequestEditorFn) (*ListMemorySetsResponse, error) {
+	rsp, err := c.ListMemorySets(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMemorySetsResponse(rsp)
+}
+
+// ImportMemorySetWithResponse request returning *ImportMemorySetResponse
+func (c *ClientWithResponses) ImportMemorySetWithResponse(ctx context.Context, workspaceId string, params *ImportMemorySetParams, reqEditors ...RequestEditorFn) (*ImportMemorySetResponse, error) {
+	rsp, err := c.ImportMemorySet(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseImportMemorySetResponse(rsp)
 }
 
 // ListOidcTrustsWithResponse request returning *ListOidcTrustsResponse
@@ -16934,6 +18244,189 @@ func ParseUpdateLineResponse(rsp *http.Response) (*UpdateLineResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest LineResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 428:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON428 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteMemorySetResponse parses an HTTP response from a DeleteMemorySetWithResponse call
+func ParseDeleteMemorySetResponse(rsp *http.Response) (*DeleteMemorySetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMemorySetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 428:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON428 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadMemorySetResponse parses an HTTP response from a ReadMemorySetWithResponse call
+func ParseReadMemorySetResponse(rsp *http.Response) (*ReadMemorySetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadMemorySetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemorySetResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateMemorySetResponse parses an HTTP response from a UpdateMemorySetWithResponse call
+func ParseUpdateMemorySetResponse(rsp *http.Response) (*UpdateMemorySetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateMemorySetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemorySetResourceResponseDto
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -18363,6 +19856,121 @@ func ParseCreateLineResponse(rsp *http.Response) (*CreateLineResponse, error) {
 	return response, nil
 }
 
+// ParseCreateMemorySetResponse parses an HTTP response from a CreateMemorySetWithResponse call
+func ParseCreateMemorySetResponse(rsp *http.Response) (*CreateMemorySetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateMemorySetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest MemorySetResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCheckMemorySetResponse parses an HTTP response from a CheckMemorySetWithResponse call
+func ParseCheckMemorySetResponse(rsp *http.Response) (*CheckMemorySetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CheckMemorySetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemorySetCheckResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCreateSkillResponse parses an HTTP response from a CreateSkillWithResponse call
 func ParseCreateSkillResponse(rsp *http.Response) (*CreateSkillResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19459,6 +21067,100 @@ func ParseImportLineResponse(rsp *http.Response) (*ImportLineResponse, error) {
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest LineResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListMemorySetsResponse parses an HTTP response from a ListMemorySetsWithResponse call
+func ParseListMemorySetsResponse(rsp *http.Response) (*ListMemorySetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMemorySetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemorySetResourceListResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseImportMemorySetResponse parses an HTTP response from a ImportMemorySetWithResponse call
+func ParseImportMemorySetResponse(rsp *http.Response) (*ImportMemorySetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ImportMemorySetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemorySetResourceResponseDto
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

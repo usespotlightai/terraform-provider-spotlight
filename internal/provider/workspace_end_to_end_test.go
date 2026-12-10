@@ -106,6 +106,22 @@ resource "spotlight_line" "delivery" {
     to        = "implementation"
   }
 }
+
+resource "spotlight_memories" "implementation" {
+  team_id = spotlight_team.acc.id
+  line    = spotlight_line.delivery.key
+  station = "implementation"
+  files = {
+    upload-retries = <<-EOT
+      ---
+      repository: acme/api
+      paths:
+        - src/uploads
+      ---
+      Uploads retry in the request, not from a queue.
+    EOT
+  }
+}
 `, k.Team, k.Skill, k.Integration, k.Line)
 }
 
@@ -136,6 +152,8 @@ func TestAccWorkspaceConfiguredEndToEnd(t *testing.T) {
 					resource.TestCheckResourceAttr("spotlight_line.delivery", "address", k.Team+"/"+k.Line),
 					resource.TestCheckResourceAttr("spotlight_skill.grafana", "description", "Look up dashboards"),
 					resource.TestCheckResourceAttr("spotlight_integration.linear", "integration", k.Integration),
+					resource.TestCheckResourceAttr("spotlight_memories.implementation", "address", k.Team+"/"+k.Line+"/implementation"),
+					resource.TestCheckResourceAttr("spotlight_memories.implementation", "writable", "false"),
 				),
 			},
 			{
@@ -166,6 +184,12 @@ func TestAccWorkspaceConfiguredEndToEnd(t *testing.T) {
 				ResourceName:      "spotlight_skill.grafana",
 				ImportState:       true,
 				ImportStateId:     acctest.ImportID(id, k.Team+"/"+k.Skill),
+				ImportStateVerify: true,
+			},
+			{
+				ResourceName:      "spotlight_memories.implementation",
+				ImportState:       true,
+				ImportStateId:     acctest.ImportID(id, k.Team+"/"+k.Line+"/implementation"),
 				ImportStateVerify: true,
 			},
 			{

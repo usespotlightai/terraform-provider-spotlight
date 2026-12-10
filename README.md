@@ -10,6 +10,7 @@ Manages a Spotlight workspace as code. Full reference: [`docs/`](docs/index.md).
 | `spotlight_team` | `configure` | `<workspace id>/<key>` |
 | `spotlight_line` | `configure` | `<workspace id>/<team key>/<key>` |
 | `spotlight_skill` | `configure` | `<workspace id>/<team key>/<key>` |
+| `spotlight_memories` | `configure` | `<workspace id>/<team key>[/<line key>[/<station key>]]` |
 | `spotlight_integration` | `configure` | `<workspace id>/<team key>/<source>` |
 | `spotlight_harness_profile` | `configure` | `<workspace id>/<team key>/<key>` |
 | `spotlight_hook` | `configure` | `<workspace id>/<team key>/<key>` |

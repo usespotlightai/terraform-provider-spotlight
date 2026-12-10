@@ -1,12 +1,12 @@
 ---
 page_title: "Spotlight Provider"
 description: |-
-  Configure a Spotlight workspace as code: its teams, lines, skills, integrations and harness profiles, its secrets, and its runner pools, egresses and trusts.
+  Configure a Spotlight workspace as code: its teams, lines, skills, memories, integrations and harness profiles, its secrets, and its runner pools, egresses and trusts.
 ---
 
 # Spotlight Provider
 
-Configure a [Spotlight](https://github.com/usespotlightai) workspace as code: its teams, the lines their tasks move along, the skills and harness profiles their agents are given, the integrations that connect them to other tools, the secrets that Spotlight injects into the requests of those integrations, and the runner pools, egresses and trusts the work runs through.
+Configure a [Spotlight](https://github.com/usespotlightai) workspace as code: its teams, the lines their tasks move along, the skills, memories and harness profiles their agents are given, the integrations that connect them to other tools, the secrets that Spotlight injects into the requests of those integrations, and the runner pools, egresses and trusts the work runs through.
 
 `terraform query -generate-config-out=generated.tf` gives you a workspace you already have as configuration for this provider, with an `import` block for each resource (see [Reading and listing](#reading-and-listing)). A first `terraform apply` adopts what is there and plans no change.
 
@@ -52,7 +52,7 @@ A workspace token, stored or minted, acts only inside the workspace it was creat
 
 | Scope | Lets the token write |
 | --- | --- |
-| `configure` | the workspace, teams, lines, skills, integrations and harness profiles |
+| `configure` | the workspace, teams, lines, skills, memories, integrations and harness profiles |
 | `secrets` | `spotlight_secret` |
 | `runners` | `spotlight_runner_pool`, `spotlight_egress`, `spotlight_runner_trust` and `spotlight_workspace_runners` |
 | `trusts` | `spotlight_oidc_trust` |
