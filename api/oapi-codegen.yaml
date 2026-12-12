@@ -29,6 +29,13 @@ output-options:
     - deleteSkill
     - importSkill
     - listSkills
+    - createMemorySet
+    - readMemorySet
+    - updateMemorySet
+    - deleteMemorySet
+    - importMemorySet
+    - listMemorySets
+    - checkMemorySet
     - createIntegration
     - readIntegration
     - updateIntegration

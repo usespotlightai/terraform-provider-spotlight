@@ -208,3 +208,19 @@ resource "spotlight_line" "core_delivery" {
     path       = "teams/core/delivery.tf"
   }
 }
+
+resource "spotlight_memories" "core_delivery_implementation" {
+  team_id = spotlight_team.core.id
+  line    = spotlight_line.core_delivery.key
+  station = "implementation"
+
+  source = {
+    repository = "acme/platform"
+    path       = "memory/core/delivery/implementation"
+  }
+
+  files = {
+    for name in fileset("${path.module}/memory/core/delivery/implementation", "*.md") :
+    trimsuffix(name, ".md") => file("${path.module}/memory/core/delivery/implementation/${name}")
+  }
+}

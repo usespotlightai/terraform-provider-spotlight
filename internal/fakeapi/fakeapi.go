@@ -71,6 +71,7 @@ type Server struct {
 	used       map[usedToken]struct{}
 	issued     map[string]string
 	issuedFor  time.Duration
+	folders    map[string]map[string]string
 }
 
 type resource struct {
@@ -91,6 +92,7 @@ func New(t interface{ Cleanup(func()) }) *Server {
 		used:       map[usedToken]struct{}{},
 		issued:     map[string]string{},
 		issuedFor:  15 * time.Minute,
+		folders:    map[string]map[string]string{},
 	}
 	s.Grant("configure", "secrets", "runners", "trusts")
 
@@ -105,6 +107,7 @@ func New(t interface{ Cleanup(func()) }) *Server {
 	mux.HandleFunc("GET /api/v1/resources/workspaces/{workspace}/{kinds}", s.listByKind)
 	mux.HandleFunc("GET /api/v1/resources/workspaces/{workspace}/{kinds}/import", s.importByKind)
 	mux.HandleFunc("POST /api/v1/resources/teams/{owner}/{kinds}", s.createByKind("team"))
+	mux.HandleFunc("POST /api/v1/resources/teams/{owner}/memory-sets/check", s.checkMemorySet)
 	mux.HandleFunc("GET /api/v1/resources/{kinds}/{id}", s.readByKind)
 	mux.HandleFunc("PUT /api/v1/resources/{kinds}/{id}", s.updateByKind)
 	mux.HandleFunc("DELETE /api/v1/resources/{kinds}/{id}", s.removeByKind)
@@ -329,11 +332,12 @@ var kinds = map[string]string{
 	"workspace-runners": "workspace-runners",
 	"oidc-trusts":       "oidc-trust",
 	"hooks":             "hook",
+	"memory-sets":       "memory-set",
 }
 
 func ownerKind(kind string) string {
 	switch kind {
-	case "line", "skill", "integration", "harness-profile", "hook":
+	case "line", "skill", "integration", "harness-profile", "hook", "memory-set":
 		return "team"
 	default:
 		return "workspace"
@@ -827,6 +831,7 @@ var fixedFields = map[string][]string{
 	"egress":          {"key"},
 	"oidc-trust":      {"key"},
 	"hook":            {"key"},
+	"memory-set":      {"line", "station"},
 }
 
 func hasToken(kind string, fields map[string]any) bool {
@@ -856,6 +861,8 @@ func (s *Server) addressOf(stored *resource) string {
 		return s.slugOf(stored.owner)
 	case "integration":
 		return s.teamKeyOf(stored) + "/" + textOf(stored.fields["integration"])
+	case "memory-set":
+		return memorySetAddress(s.teamKeyOf(stored), stored.fields)
 	default:
 		return s.teamKeyOf(stored) + "/" + textOf(stored.fields["key"])
 	}
@@ -922,6 +929,10 @@ func (s *Server) bodyOf(stored *resource) map[string]any {
 
 	if stored.kind == "egress" && strings.HasPrefix(textOf(stored.fields["url"]), "http:") {
 		body["warnings"] = []any{warned("url", "is not https. Runners send their proxy credential to it. A production deployment does not provision runners that use it")}
+	}
+
+	if stored.kind == "memory-set" {
+		body["writable"], body["warnings"] = s.writableIn(stored.fields)
 	}
 
 	if stored.kind == "integration" {

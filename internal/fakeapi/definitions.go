@@ -62,6 +62,8 @@ func normalized(kind string, body map[string]any) (map[string]any, []fieldError)
 		return workspaceRunners(body)
 	case "hook":
 		return hook(body)
+	case "memory-set":
+		return memorySet(body)
 	default:
 		return integration(body)
 	}

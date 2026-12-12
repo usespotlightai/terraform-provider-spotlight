@@ -31,6 +31,10 @@ var sweepers = []*resource.Sweeper{
 		F:            sweeper((*client.Client).ListSkills, (*client.Client).DeleteSkill, func(s client.Skill) client.Meta { return s.Meta }, acctest.KeyPrefix),
 	},
 	{
+		Name: "spotlight_memories",
+		F:    sweeper((*client.Client).ListMemorySets, (*client.Client).DeleteMemorySet, func(s client.MemorySet) client.Meta { return s.Meta }, acctest.KeyPrefix),
+	},
+	{
 		Name: "spotlight_hook",
 		F:    sweeper((*client.Client).ListHooks, (*client.Client).DeleteHook, func(h client.Hook) client.Meta { return h.Meta }, acctest.KeyPrefix),
 	},
@@ -46,7 +50,7 @@ var sweepers = []*resource.Sweeper{
 	},
 	{
 		Name:         "spotlight_team",
-		Dependencies: []string{"spotlight_line", "spotlight_skill", "spotlight_integration", "spotlight_harness_profile", "spotlight_hook"},
+		Dependencies: []string{"spotlight_line", "spotlight_skill", "spotlight_memories", "spotlight_integration", "spotlight_harness_profile", "spotlight_hook"},
 		F:            sweeper((*client.Client).ListTeams, (*client.Client).DeleteTeam, func(t client.Team) client.Meta { return t.Meta }, acctest.KeyPrefix),
 	},
 	{
@@ -140,6 +144,8 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 		acctest.Must(t, err)
 		_, err = api.CreateSkill(ctx, team.ID, client.SkillInput{Key: "grafana", Files: map[string]string{"SKILL.md": "---\nname: grafana\n---\n"}})
 		acctest.Must(t, err)
+		_, err = api.CreateMemorySet(ctx, team.ID, client.MemorySetInput{Files: map[string]string{"upload-retries": "Uploads retry in the request.\n"}})
+		acctest.Must(t, err)
 		_, err = api.CreateIntegration(ctx, team.ID, client.Definition{"integration": "linear"})
 		acctest.Must(t, err)
 		_, err = api.CreateHarnessProfile(ctx, team.ID, client.HarnessProfileInput{Key: "careful"})
@@ -197,7 +203,7 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 	}
 
 	for kind, want := range map[string]int{
-		"team": 3, "line": 1, "skill": 1, "integration": 1, "harness-profile": 1, "hook": 1,
+		"team": 3, "line": 1, "skill": 1, "memory-set": 1, "integration": 1, "harness-profile": 1, "hook": 1,
 		"secret": 1, "runner-trust": 1, "runner-pool": 1, "egress": 1, "oidc-trust": 1, "workspace": 2,
 	} {
 		if got := fake.Count(kind); got != want {
