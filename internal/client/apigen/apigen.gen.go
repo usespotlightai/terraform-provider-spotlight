@@ -2931,7 +2931,7 @@ type TeamJudgeResourceResponseDto struct {
 	// Id Issued by Spotlight when the resource is created, and never changed
 	Id string `json:"id"`
 
-	// Model The model the harness judges with, as in opus
+	// Model The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused
 	Model string `json:"model"`
 
 	// Profile The team's harness profile, by key, that judging sessions run with, as in careful. It cannot be deleted while the judge names it
@@ -3748,7 +3748,7 @@ type UpdateTeamJudgeJSONBody struct {
 	// Harness The harness every judging session of the team runs on, as in claude-code, whatever harness the judged run used
 	Harness string `json:"harness"`
 
-	// Model The model the harness judges with, as in opus
+	// Model The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused
 	Model string `json:"model"`
 
 	// Profile The team's harness profile, by key, that judging sessions run with, as in careful. It cannot be deleted while the judge names it
@@ -3992,7 +3992,7 @@ type CreateTeamJudgeJSONBody struct {
 	// Harness The harness every judging session of the team runs on, as in claude-code, whatever harness the judged run used
 	Harness string `json:"harness"`
 
-	// Model The model the harness judges with, as in opus
+	// Model The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused
 	Model string `json:"model"`
 
 	// Profile The team's harness profile, by key, that judging sessions run with, as in careful. It cannot be deleted while the judge names it

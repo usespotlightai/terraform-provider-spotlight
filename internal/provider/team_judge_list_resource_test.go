@@ -19,7 +19,7 @@ func seededTeamJudges(t *testing.T, seeded acctest.Seeded) (core, platform accte
 
 		_, err := seeded.Client.CreateHarnessProfile(t.Context(), team.ID, client.HarnessProfileInput{Key: profile})
 		acctest.Must(t, err)
-		judge, err := seeded.Client.CreateTeamJudge(t.Context(), team.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: profile, Model: "opus", Effort: "high"})
+		judge, err := seeded.Client.CreateTeamJudge(t.Context(), team.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: profile, Model: "claude-opus-5-5", Effort: "high"})
 		acctest.Must(t, err)
 
 		return acctest.ListedAs(judge.Meta)

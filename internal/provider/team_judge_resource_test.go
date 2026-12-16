@@ -37,7 +37,7 @@ resource "spotlight_team_judge" "core" {
   team_id = spotlight_team.core.id
   harness = "claude-code"
   profile = spotlight_harness_profile.core_careful.key
-  model   = "opus"
+  model   = "claude-opus-5-5"
   effort  = "high"
 }
 `
@@ -63,7 +63,7 @@ func TestTeamJudgeSetChangedAndImported(t *testing.T) {
 					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("address"), knownvalue.StringExact("core")),
 					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("harness"), knownvalue.StringExact("claude-code")),
 					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("profile"), knownvalue.StringExact("careful")),
-					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("model"), knownvalue.StringExact("opus")),
+					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("model"), knownvalue.StringExact("claude-opus-5-5")),
 					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("effort"), knownvalue.StringExact("high")),
 					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("version"), knownvalue.Int64Exact(1)),
 				},
@@ -80,14 +80,14 @@ func TestTeamJudgeSetChangedAndImported(t *testing.T) {
 			},
 			{
 				PreConfig: func() {
-					fake.Change(fake.IDOf("team-judge", "core"), func(fields map[string]any) { fields["model"] = "sonnet" })
+					fake.Change(fake.IDOf("team-judge", "core"), func(fields map[string]any) { fields["model"] = "claude-sonnet-4-5" })
 				},
 				Config: teamJudgeConfig(teamJudgeSet),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(teamJudgeAddress, plancheck.ResourceActionUpdate)},
 				},
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("model"), knownvalue.StringExact("opus")),
+					statecheck.ExpectKnownValue(teamJudgeAddress, tfjsonpath.New("model"), knownvalue.StringExact("claude-opus-5-5")),
 				},
 			},
 			{
@@ -204,7 +204,7 @@ func TestTeamJudgeHoldsItsProfile(t *testing.T) {
 
 	profile, err := api.CreateHarnessProfile(ctx, seeded.Core.ID, client.HarnessProfileInput{Key: "careful"})
 	acctest.Must(t, err)
-	judge, err := api.CreateTeamJudge(ctx, seeded.Core.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: "careful", Model: "opus", Effort: "high"})
+	judge, err := api.CreateTeamJudge(ctx, seeded.Core.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: "careful", Model: "claude-opus-5-5", Effort: "high"})
 	acctest.Must(t, err)
 
 	if err := api.DeleteHarnessProfile(ctx, profile.ID, profile.Version); err == nil || !strings.Contains(err.Error(), "the team's judge profile") {
@@ -270,7 +270,7 @@ resource "spotlight_team_judge" "acc" {
   team_id = spotlight_team.acc.id
   harness = "claude-code"
   profile = spotlight_harness_profile.careful.key
-  model   = "opus"
+  model   = "claude-opus-5-5"
   effort  = %[3]q
 }
 `, k.Team, k.Profile, effort)

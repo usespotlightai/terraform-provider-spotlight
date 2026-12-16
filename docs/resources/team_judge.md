@@ -17,7 +17,7 @@ resource "spotlight_team_judge" "core" {
   team_id = spotlight_team.core.id
   harness = "claude-code"
   profile = spotlight_harness_profile.core_careful.key
-  model   = "opus"
+  model   = "claude-opus-5-5"
   effort  = "high"
 }
 ```
@@ -29,7 +29,7 @@ resource "spotlight_team_judge" "core" {
 
 - `effort` (String) How hard the judge thinks: `low`, `medium`, `high`, `xhigh`, `max`.
 - `harness` (String) The agent harness that judges, as in `claude-code`.
-- `model` (String) The model the harness judges with, as in `opus`.
+- `model` (String) The model id the harness judges with, such as `claude-opus-5-5`; Spotlight refuses an alias such as `opus`.
 - `profile` (String) The harness profile of the same team that judging sessions run with, by key, as in `spotlight_harness_profile.core_careful.key`. The profile cannot be deleted while the judge names it.
 - `team_id` (String) The team the judge belongs to. Changing it replaces the judge.
 

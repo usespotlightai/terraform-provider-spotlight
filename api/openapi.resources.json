@@ -11587,8 +11587,8 @@
                   },
                   "model": {
                     "type": "string",
-                    "example": "opus",
-                    "description": "The model the harness judges with, as in opus"
+                    "example": "claude-opus-5-5",
+                    "description": "The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused"
                   },
                   "effort": {
                     "type": "string",
@@ -11885,8 +11885,8 @@
                   },
                   "model": {
                     "type": "string",
-                    "example": "opus",
-                    "description": "The model the harness judges with, as in opus"
+                    "example": "claude-opus-5-5",
+                    "description": "The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused"
                   },
                   "effort": {
                     "type": "string",
@@ -16051,8 +16051,8 @@
           },
           "model": {
             "type": "string",
-            "example": "opus",
-            "description": "The model the harness judges with, as in opus"
+            "example": "claude-opus-5-5",
+            "description": "The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused"
           },
           "effort": {
             "type": "string",

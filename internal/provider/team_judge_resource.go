@@ -73,7 +73,7 @@ func teamJudgeSchema() schema.Schema {
 			"team_id": ownerAttribute("team", "judge"),
 			"harness": teamJudgeRequired("The agent harness that judges, as in `claude-code`."),
 			"profile": teamJudgeRequired("The harness profile of the same team that judging sessions run with, by key, as in `spotlight_harness_profile.core_careful.key`. The profile cannot be deleted while the judge names it."),
-			"model":   teamJudgeRequired("The model the harness judges with, as in `opus`."),
+			"model":   teamJudgeRequired("The model id the harness judges with, such as `claude-opus-5-5`; Spotlight refuses an alias such as `opus`."),
 			"effort": schema.StringAttribute{
 				Required:            true,
 				Validators:          []validator.String{stringvalidator.OneOf(lineEfforts...)},

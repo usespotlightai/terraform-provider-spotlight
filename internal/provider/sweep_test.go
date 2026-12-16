@@ -154,7 +154,7 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 		acctest.Must(t, err)
 		_, err = api.CreateHarnessProfile(ctx, team.ID, client.HarnessProfileInput{Key: "careful"})
 		acctest.Must(t, err)
-		_, err = api.CreateTeamJudge(ctx, team.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: "careful", Model: "opus", Effort: "high"})
+		_, err = api.CreateTeamJudge(ctx, team.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: "careful", Model: "claude-opus-5-5", Effort: "high"})
 		acctest.Must(t, err)
 		_, err = api.CreateHook(ctx, team.ID, client.HookInput{
 			Key: "audit", On: "run.ended",
