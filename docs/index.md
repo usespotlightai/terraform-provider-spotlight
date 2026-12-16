@@ -52,7 +52,7 @@ A workspace token, stored or minted, acts only inside the workspace it was creat
 
 | Scope | Lets the token write |
 | --- | --- |
-| `configure` | the workspace, teams, lines, skills, memories, integrations and harness profiles |
+| `configure` | the workspace, teams, lines, skills, memories, integrations, harness profiles and team judges |
 | `secrets` | `spotlight_secret` |
 | `runners` | `spotlight_runner_pool`, `spotlight_egress`, `spotlight_runner_trust` and `spotlight_workspace_runners` |
 | `trusts` | `spotlight_oidc_trust` |

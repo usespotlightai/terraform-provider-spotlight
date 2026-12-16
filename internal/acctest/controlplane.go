@@ -241,6 +241,7 @@ func (cp ControlPlane) created(k Keys) []sweepable {
 		sweepableOf("memory set", api.ImportMemorySet, func(s client.MemorySet) client.Meta { return s.Meta }, api.DeleteMemorySet, id, inTeam(k.Line+"/implementation")),
 		sweepableOf("skill", api.ImportSkill, func(s client.Skill) client.Meta { return s.Meta }, api.DeleteSkill, id, inTeam(k.Skill)),
 		sweepableOf("integration", api.ImportIntegration, func(i client.Integration) client.Meta { return i.Meta }, api.DeleteIntegration, id, inTeam(k.Integration)),
+		sweepableOf("team judge", api.ImportTeamJudge, func(j client.TeamJudge) client.Meta { return j.Meta }, api.DeleteTeamJudge, id, k.Team),
 		sweepableOf("harness profile", api.ImportHarnessProfile, func(p client.HarnessProfile) client.Meta { return p.Meta }, api.DeleteHarnessProfile, id, inTeam(k.Profile)),
 		sweepableOf("team", api.ImportTeam, func(t client.Team) client.Meta { return t.Meta }, api.DeleteTeam, id, k.Team),
 		sweepableOf("secret", api.ImportSecret, func(s client.Secret) client.Meta { return s.Meta }, api.DeleteSecret, id, k.Secret),

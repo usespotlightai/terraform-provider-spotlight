@@ -116,6 +116,23 @@ type MemorySetCheck struct {
 	Warnings []FieldError
 }
 
+// TeamJudge is the replay judge of a team: the harness, profile, model and
+// effort that every judging session of the team runs on.
+type TeamJudge struct {
+	Meta
+	TeamID string
+	TeamJudgeInput
+}
+
+// TeamJudgeInput is the input to write a team judge. Profile is the key of a
+// harness profile of the same team.
+type TeamJudgeInput struct {
+	Harness string `json:"harness"`
+	Profile string `json:"profile"`
+	Model   string `json:"model"`
+	Effort  string `json:"effort"`
+}
+
 // Integration is an integration resource. Tools maps the name of each tool
 // in the integration to the name that stations and hooks use, for example
 // grafana.search. A tool can be hand-written or come from the API spec of the

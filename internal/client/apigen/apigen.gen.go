@@ -432,6 +432,33 @@ func (e SecretSandbox) Valid() bool {
 	}
 }
 
+// Defines values for TeamJudgeResourceResponseDtoEffort.
+const (
+	TeamJudgeResourceResponseDtoEffortHigh   TeamJudgeResourceResponseDtoEffort = "high"
+	TeamJudgeResourceResponseDtoEffortLow    TeamJudgeResourceResponseDtoEffort = "low"
+	TeamJudgeResourceResponseDtoEffortMax    TeamJudgeResourceResponseDtoEffort = "max"
+	TeamJudgeResourceResponseDtoEffortMedium TeamJudgeResourceResponseDtoEffort = "medium"
+	TeamJudgeResourceResponseDtoEffortXhigh  TeamJudgeResourceResponseDtoEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the TeamJudgeResourceResponseDtoEffort enum.
+func (e TeamJudgeResourceResponseDtoEffort) Valid() bool {
+	switch e {
+	case TeamJudgeResourceResponseDtoEffortHigh:
+		return true
+	case TeamJudgeResourceResponseDtoEffortLow:
+		return true
+	case TeamJudgeResourceResponseDtoEffortMax:
+		return true
+	case TeamJudgeResourceResponseDtoEffortMedium:
+		return true
+	case TeamJudgeResourceResponseDtoEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CheckExpressionParamsSpotlightApiVersion.
 const (
 	CheckExpressionParamsSpotlightApiVersionN20260923 CheckExpressionParamsSpotlightApiVersion = "2026-09-23"
@@ -1041,6 +1068,78 @@ func (e UpdateSkillParamsSpotlightApiVersion) Valid() bool {
 	}
 }
 
+// Defines values for DeleteTeamJudgeParamsSpotlightApiVersion.
+const (
+	DeleteTeamJudgeParamsSpotlightApiVersionN20260923 DeleteTeamJudgeParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the DeleteTeamJudgeParamsSpotlightApiVersion enum.
+func (e DeleteTeamJudgeParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case DeleteTeamJudgeParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadTeamJudgeParamsSpotlightApiVersion.
+const (
+	ReadTeamJudgeParamsSpotlightApiVersionN20260923 ReadTeamJudgeParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ReadTeamJudgeParamsSpotlightApiVersion enum.
+func (e ReadTeamJudgeParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ReadTeamJudgeParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateTeamJudgeParamsSpotlightApiVersion.
+const (
+	UpdateTeamJudgeParamsSpotlightApiVersionN20260923 UpdateTeamJudgeParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the UpdateTeamJudgeParamsSpotlightApiVersion enum.
+func (e UpdateTeamJudgeParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case UpdateTeamJudgeParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateTeamJudgeJSONBodyEffort.
+const (
+	UpdateTeamJudgeJSONBodyEffortHigh   UpdateTeamJudgeJSONBodyEffort = "high"
+	UpdateTeamJudgeJSONBodyEffortLow    UpdateTeamJudgeJSONBodyEffort = "low"
+	UpdateTeamJudgeJSONBodyEffortMax    UpdateTeamJudgeJSONBodyEffort = "max"
+	UpdateTeamJudgeJSONBodyEffortMedium UpdateTeamJudgeJSONBodyEffort = "medium"
+	UpdateTeamJudgeJSONBodyEffortXhigh  UpdateTeamJudgeJSONBodyEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the UpdateTeamJudgeJSONBodyEffort enum.
+func (e UpdateTeamJudgeJSONBodyEffort) Valid() bool {
+	switch e {
+	case UpdateTeamJudgeJSONBodyEffortHigh:
+		return true
+	case UpdateTeamJudgeJSONBodyEffortLow:
+		return true
+	case UpdateTeamJudgeJSONBodyEffortMax:
+		return true
+	case UpdateTeamJudgeJSONBodyEffortMedium:
+		return true
+	case UpdateTeamJudgeJSONBodyEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeleteTeamParamsSpotlightApiVersion.
 const (
 	DeleteTeamParamsSpotlightApiVersionN20260923 DeleteTeamParamsSpotlightApiVersion = "2026-09-23"
@@ -1185,6 +1284,48 @@ const (
 func (e CreateSkillParamsSpotlightApiVersion) Valid() bool {
 	switch e {
 	case CreateSkillParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateTeamJudgeParamsSpotlightApiVersion.
+const (
+	CreateTeamJudgeParamsSpotlightApiVersionN20260923 CreateTeamJudgeParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the CreateTeamJudgeParamsSpotlightApiVersion enum.
+func (e CreateTeamJudgeParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case CreateTeamJudgeParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateTeamJudgeJSONBodyEffort.
+const (
+	High   CreateTeamJudgeJSONBodyEffort = "high"
+	Low    CreateTeamJudgeJSONBodyEffort = "low"
+	Max    CreateTeamJudgeJSONBodyEffort = "max"
+	Medium CreateTeamJudgeJSONBodyEffort = "medium"
+	Xhigh  CreateTeamJudgeJSONBodyEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the CreateTeamJudgeJSONBodyEffort enum.
+func (e CreateTeamJudgeJSONBodyEffort) Valid() bool {
+	switch e {
+	case High:
+		return true
+	case Low:
+		return true
+	case Max:
+		return true
+	case Medium:
+		return true
+	case Xhigh:
 		return true
 	default:
 		return false
@@ -1809,6 +1950,36 @@ const (
 func (e ImportSkillParamsSpotlightApiVersion) Valid() bool {
 	switch e {
 	case ImportSkillParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTeamJudgesParamsSpotlightApiVersion.
+const (
+	ListTeamJudgesParamsSpotlightApiVersionN20260923 ListTeamJudgesParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ListTeamJudgesParamsSpotlightApiVersion enum.
+func (e ListTeamJudgesParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ListTeamJudgesParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportTeamJudgeParamsSpotlightApiVersion.
+const (
+	ImportTeamJudgeParamsSpotlightApiVersionN20260923 ImportTeamJudgeParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ImportTeamJudgeParamsSpotlightApiVersion enum.
+func (e ImportTeamJudgeParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ImportTeamJudgeParamsSpotlightApiVersionN20260923:
 		return true
 	default:
 		return false
@@ -2740,6 +2911,43 @@ type SkillSecretResponseDto struct {
 	Name        string `json:"name"`
 }
 
+// TeamJudgeResourceListResponseDto defines model for TeamJudgeResourceListResponseDto.
+type TeamJudgeResourceListResponseDto struct {
+	// Items Every one there is, each as a read returns it, in address order
+	Items []TeamJudgeResourceResponseDto `json:"items"`
+}
+
+// TeamJudgeResourceResponseDto defines model for TeamJudgeResourceResponseDto.
+type TeamJudgeResourceResponseDto struct {
+	// Address Names the resource within its workspace; terraform import takes it
+	Address string `json:"address"`
+
+	// Effort How hard the judge thinks: one of low, medium, high, xhigh, max
+	Effort TeamJudgeResourceResponseDtoEffort `json:"effort"`
+
+	// Harness The harness every judging session of the team runs on, as in claude-code, whatever harness the judged run used
+	Harness string `json:"harness"`
+
+	// Id Issued by Spotlight when the resource is created, and never changed
+	Id string `json:"id"`
+
+	// Model The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused
+	Model string `json:"model"`
+
+	// Profile The team's harness profile, by key, that judging sessions run with, as in careful. It cannot be deleted while the judge names it
+	Profile string `json:"profile"`
+	TeamId  string `json:"teamId"`
+
+	// Version Rises with every change; the ETag carries it, and a write sends it back as If-Match
+	Version float32 `json:"version"`
+
+	// Warnings What would work better, though nothing stops it working; not settable
+	Warnings []FieldErrorResponseDto `json:"warnings"`
+}
+
+// TeamJudgeResourceResponseDtoEffort How hard the judge thinks: one of low, medium, high, xhigh, max
+type TeamJudgeResourceResponseDtoEffort string
+
 // TeamResourceListResponseDto defines model for TeamResourceListResponseDto.
 type TeamResourceListResponseDto struct {
 	// Items Every one there is, each as a read returns it, in address order
@@ -3505,6 +3713,66 @@ type UpdateSkillParams struct {
 // UpdateSkillParamsSpotlightApiVersion defines parameters for UpdateSkill.
 type UpdateSkillParamsSpotlightApiVersion string
 
+// DeleteTeamJudgeParams defines parameters for DeleteTeamJudge.
+type DeleteTeamJudgeParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *DeleteTeamJudgeParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IfMatch The ETag of the version this write was based on; a write to any other version fails with 409
+	IfMatch string `json:"If-Match"`
+}
+
+// DeleteTeamJudgeParamsSpotlightApiVersion defines parameters for DeleteTeamJudge.
+type DeleteTeamJudgeParamsSpotlightApiVersion string
+
+// ReadTeamJudgeParams defines parameters for ReadTeamJudge.
+type ReadTeamJudgeParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ReadTeamJudgeParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ReadTeamJudgeParamsSpotlightApiVersion defines parameters for ReadTeamJudge.
+type ReadTeamJudgeParamsSpotlightApiVersion string
+
+// UpdateTeamJudgeJSONBody defines parameters for UpdateTeamJudge.
+type UpdateTeamJudgeJSONBody struct {
+	// Effort How hard the judge thinks: one of low, medium, high, xhigh, max
+	Effort UpdateTeamJudgeJSONBodyEffort `json:"effort"`
+
+	// Harness The harness every judging session of the team runs on, as in claude-code, whatever harness the judged run used
+	Harness string `json:"harness"`
+
+	// Model The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused
+	Model string `json:"model"`
+
+	// Profile The team's harness profile, by key, that judging sessions run with, as in careful. It cannot be deleted while the judge names it
+	Profile string `json:"profile"`
+}
+
+// UpdateTeamJudgeParams defines parameters for UpdateTeamJudge.
+type UpdateTeamJudgeParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *UpdateTeamJudgeParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IfMatch The ETag of the version this write was based on; a write to any other version fails with 409
+	IfMatch string `json:"If-Match"`
+}
+
+// UpdateTeamJudgeParamsSpotlightApiVersion defines parameters for UpdateTeamJudge.
+type UpdateTeamJudgeParamsSpotlightApiVersion string
+
+// UpdateTeamJudgeJSONBodyEffort defines parameters for UpdateTeamJudge.
+type UpdateTeamJudgeJSONBodyEffort string
+
 // DeleteTeamParams defines parameters for DeleteTeam.
 type DeleteTeamParams struct {
 	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
@@ -3715,6 +3983,39 @@ type CreateSkillParams struct {
 
 // CreateSkillParamsSpotlightApiVersion defines parameters for CreateSkill.
 type CreateSkillParamsSpotlightApiVersion string
+
+// CreateTeamJudgeJSONBody defines parameters for CreateTeamJudge.
+type CreateTeamJudgeJSONBody struct {
+	// Effort How hard the judge thinks: one of low, medium, high, xhigh, max
+	Effort CreateTeamJudgeJSONBodyEffort `json:"effort"`
+
+	// Harness The harness every judging session of the team runs on, as in claude-code, whatever harness the judged run used
+	Harness string `json:"harness"`
+
+	// Model The model id the harness judges with, such as claude-opus-5-5; an alias such as opus is refused
+	Model string `json:"model"`
+
+	// Profile The team's harness profile, by key, that judging sessions run with, as in careful. It cannot be deleted while the judge names it
+	Profile string `json:"profile"`
+}
+
+// CreateTeamJudgeParams defines parameters for CreateTeamJudge.
+type CreateTeamJudgeParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *CreateTeamJudgeParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IdempotencyKey Unique per create; a retry with the same key and body returns the resource that the first attempt created, and creates nothing more
+	IdempotencyKey string `json:"Idempotency-Key"`
+}
+
+// CreateTeamJudgeParamsSpotlightApiVersion defines parameters for CreateTeamJudge.
+type CreateTeamJudgeParamsSpotlightApiVersion string
+
+// CreateTeamJudgeJSONBodyEffort defines parameters for CreateTeamJudge.
+type CreateTeamJudgeJSONBodyEffort string
 
 // DeleteWorkspaceRunnersParams defines parameters for DeleteWorkspaceRunners.
 type DeleteWorkspaceRunnersParams struct {
@@ -4358,6 +4659,33 @@ type ImportSkillParams struct {
 // ImportSkillParamsSpotlightApiVersion defines parameters for ImportSkill.
 type ImportSkillParamsSpotlightApiVersion string
 
+// ListTeamJudgesParams defines parameters for ListTeamJudges.
+type ListTeamJudgesParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ListTeamJudgesParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ListTeamJudgesParamsSpotlightApiVersion defines parameters for ListTeamJudges.
+type ListTeamJudgesParamsSpotlightApiVersion string
+
+// ImportTeamJudgeParams defines parameters for ImportTeamJudge.
+type ImportTeamJudgeParams struct {
+	// Address The team-judge's address within the workspace
+	Address interface{} `form:"address" json:"address"`
+
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ImportTeamJudgeParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ImportTeamJudgeParamsSpotlightApiVersion defines parameters for ImportTeamJudge.
+type ImportTeamJudgeParamsSpotlightApiVersion string
+
 // ListTeamsParams defines parameters for ListTeams.
 type ListTeamsParams struct {
 	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
@@ -4496,6 +4824,9 @@ type UpdateSecretJSONRequestBody UpdateSecretJSONBody
 // UpdateSkillJSONRequestBody defines body for UpdateSkill for application/json ContentType.
 type UpdateSkillJSONRequestBody UpdateSkillJSONBody
 
+// UpdateTeamJudgeJSONRequestBody defines body for UpdateTeamJudge for application/json ContentType.
+type UpdateTeamJudgeJSONRequestBody UpdateTeamJudgeJSONBody
+
 // UpdateTeamJSONRequestBody defines body for UpdateTeam for application/json ContentType.
 type UpdateTeamJSONRequestBody UpdateTeamJSONBody
 
@@ -4519,6 +4850,9 @@ type CheckMemorySetJSONRequestBody CheckMemorySetJSONBody
 
 // CreateSkillJSONRequestBody defines body for CreateSkill for application/json ContentType.
 type CreateSkillJSONRequestBody CreateSkillJSONBody
+
+// CreateTeamJudgeJSONRequestBody defines body for CreateTeamJudge for application/json ContentType.
+type CreateTeamJudgeJSONRequestBody CreateTeamJudgeJSONBody
 
 // UpdateWorkspaceRunnersJSONRequestBody defines body for UpdateWorkspaceRunners for application/json ContentType.
 type UpdateWorkspaceRunnersJSONRequestBody UpdateWorkspaceRunnersJSONBody
@@ -4895,6 +5229,17 @@ type ClientInterface interface {
 
 	UpdateSkill(ctx context.Context, id string, params *UpdateSkillParams, body UpdateSkillJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteTeamJudge request
+	DeleteTeamJudge(ctx context.Context, id string, params *DeleteTeamJudgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadTeamJudge request
+	ReadTeamJudge(ctx context.Context, id string, params *ReadTeamJudgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTeamJudgeWithBody request with any body
+	UpdateTeamJudgeWithBody(ctx context.Context, id string, params *UpdateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateTeamJudge(ctx context.Context, id string, params *UpdateTeamJudgeParams, body UpdateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteTeam request
 	DeleteTeam(ctx context.Context, id string, params *DeleteTeamParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -4940,6 +5285,11 @@ type ClientInterface interface {
 	CreateSkillWithBody(ctx context.Context, teamId string, params *CreateSkillParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateSkill(ctx context.Context, teamId string, params *CreateSkillParams, body CreateSkillJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateTeamJudgeWithBody request with any body
+	CreateTeamJudgeWithBody(ctx context.Context, teamId string, params *CreateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateTeamJudge(ctx context.Context, teamId string, params *CreateTeamJudgeParams, body CreateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteWorkspaceRunners request
 	DeleteWorkspaceRunners(ctx context.Context, id string, params *DeleteWorkspaceRunnersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5064,6 +5414,12 @@ type ClientInterface interface {
 
 	// ImportSkill request
 	ImportSkill(ctx context.Context, workspaceId string, params *ImportSkillParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListTeamJudges request
+	ListTeamJudges(ctx context.Context, workspaceId string, params *ListTeamJudgesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ImportTeamJudge request
+	ImportTeamJudge(ctx context.Context, workspaceId string, params *ImportTeamJudgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListTeams request
 	ListTeams(ctx context.Context, workspaceId string, params *ListTeamsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5657,6 +6013,54 @@ func (c *Client) UpdateSkill(ctx context.Context, id string, params *UpdateSkill
 	return c.Client.Do(req)
 }
 
+func (c *Client) DeleteTeamJudge(ctx context.Context, id string, params *DeleteTeamJudgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteTeamJudgeRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ReadTeamJudge(ctx context.Context, id string, params *ReadTeamJudgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadTeamJudgeRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateTeamJudgeWithBody(ctx context.Context, id string, params *UpdateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTeamJudgeRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateTeamJudge(ctx context.Context, id string, params *UpdateTeamJudgeParams, body UpdateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTeamJudgeRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) DeleteTeam(ctx context.Context, id string, params *DeleteTeamParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteTeamRequest(c.Server, id, params)
 	if err != nil {
@@ -5863,6 +6267,30 @@ func (c *Client) CreateSkillWithBody(ctx context.Context, teamId string, params 
 
 func (c *Client) CreateSkill(ctx context.Context, teamId string, params *CreateSkillParams, body CreateSkillJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateSkillRequest(c.Server, teamId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateTeamJudgeWithBody(ctx context.Context, teamId string, params *CreateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTeamJudgeRequestWithBody(c.Server, teamId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateTeamJudge(ctx context.Context, teamId string, params *CreateTeamJudgeParams, body CreateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTeamJudgeRequest(c.Server, teamId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6391,6 +6819,30 @@ func (c *Client) ListSkills(ctx context.Context, workspaceId string, params *Lis
 
 func (c *Client) ImportSkill(ctx context.Context, workspaceId string, params *ImportSkillParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewImportSkillRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListTeamJudges(ctx context.Context, workspaceId string, params *ListTeamJudgesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTeamJudgesRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ImportTeamJudge(ctx context.Context, workspaceId string, params *ImportTeamJudgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportTeamJudgeRequest(c.Server, workspaceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8972,6 +9424,217 @@ func NewUpdateSkillRequestWithBody(server string, id string, params *UpdateSkill
 	return req, nil
 }
 
+// NewDeleteTeamJudgeRequest generates requests for DeleteTeamJudge
+func NewDeleteTeamJudgeRequest(server string, id string, params *DeleteTeamJudgeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/team-judges/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "If-Match", params.IfMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("If-Match", headerParam2)
+
+	}
+
+	return req, nil
+}
+
+// NewReadTeamJudgeRequest generates requests for ReadTeamJudge
+func NewReadTeamJudgeRequest(server string, id string, params *ReadTeamJudgeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/team-judges/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateTeamJudgeRequest calls the generic UpdateTeamJudge builder with application/json body
+func NewUpdateTeamJudgeRequest(server string, id string, params *UpdateTeamJudgeParams, body UpdateTeamJudgeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateTeamJudgeRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewUpdateTeamJudgeRequestWithBody generates requests for UpdateTeamJudge with any type of body
+func NewUpdateTeamJudgeRequestWithBody(server string, id string, params *UpdateTeamJudgeParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/team-judges/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "If-Match", params.IfMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("If-Match", headerParam2)
+
+	}
+
+	return req, nil
+}
+
 // NewDeleteTeamRequest generates requests for DeleteTeam
 func NewDeleteTeamRequest(server string, id string, params *DeleteTeamParams) (*http.Request, error) {
 	var err error
@@ -9705,6 +10368,88 @@ func NewCreateSkillRequestWithBody(server string, teamId string, params *CreateS
 	}
 
 	operationPath := fmt.Sprintf("/v1/resources/teams/%s/skills", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam2)
+
+	}
+
+	return req, nil
+}
+
+// NewCreateTeamJudgeRequest calls the generic CreateTeamJudge builder with application/json body
+func NewCreateTeamJudgeRequest(server string, teamId string, params *CreateTeamJudgeParams, body CreateTeamJudgeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateTeamJudgeRequestWithBody(server, teamId, params, "application/json", bodyReader)
+}
+
+// NewCreateTeamJudgeRequestWithBody generates requests for CreateTeamJudge with any type of body
+func NewCreateTeamJudgeRequestWithBody(server string, teamId string, params *CreateTeamJudgeParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/teams/%s/team-judges", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -12368,6 +13113,149 @@ func NewImportSkillRequest(server string, workspaceId string, params *ImportSkil
 	return req, nil
 }
 
+// NewListTeamJudgesRequest generates requests for ListTeamJudges
+func NewListTeamJudgesRequest(server string, workspaceId string, params *ListTeamJudgesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/workspaces/%s/team-judges", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewImportTeamJudgeRequest generates requests for ImportTeamJudge
+func NewImportTeamJudgeRequest(server string, workspaceId string, params *ImportTeamJudgeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/resources/workspaces/%s/team-judges/import", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "address", params.Address, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListTeamsRequest generates requests for ListTeams
 func NewListTeamsRequest(server string, workspaceId string, params *ListTeamsParams) (*http.Request, error) {
 	var err error
@@ -13030,6 +13918,17 @@ type ClientWithResponsesInterface interface {
 
 	UpdateSkillWithResponse(ctx context.Context, id string, params *UpdateSkillParams, body UpdateSkillJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSkillResponse, error)
 
+	// DeleteTeamJudgeWithResponse request
+	DeleteTeamJudgeWithResponse(ctx context.Context, id string, params *DeleteTeamJudgeParams, reqEditors ...RequestEditorFn) (*DeleteTeamJudgeResponse, error)
+
+	// ReadTeamJudgeWithResponse request
+	ReadTeamJudgeWithResponse(ctx context.Context, id string, params *ReadTeamJudgeParams, reqEditors ...RequestEditorFn) (*ReadTeamJudgeResponse, error)
+
+	// UpdateTeamJudgeWithBodyWithResponse request with any body
+	UpdateTeamJudgeWithBodyWithResponse(ctx context.Context, id string, params *UpdateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTeamJudgeResponse, error)
+
+	UpdateTeamJudgeWithResponse(ctx context.Context, id string, params *UpdateTeamJudgeParams, body UpdateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTeamJudgeResponse, error)
+
 	// DeleteTeamWithResponse request
 	DeleteTeamWithResponse(ctx context.Context, id string, params *DeleteTeamParams, reqEditors ...RequestEditorFn) (*DeleteTeamResponse, error)
 
@@ -13075,6 +13974,11 @@ type ClientWithResponsesInterface interface {
 	CreateSkillWithBodyWithResponse(ctx context.Context, teamId string, params *CreateSkillParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSkillResponse, error)
 
 	CreateSkillWithResponse(ctx context.Context, teamId string, params *CreateSkillParams, body CreateSkillJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSkillResponse, error)
+
+	// CreateTeamJudgeWithBodyWithResponse request with any body
+	CreateTeamJudgeWithBodyWithResponse(ctx context.Context, teamId string, params *CreateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTeamJudgeResponse, error)
+
+	CreateTeamJudgeWithResponse(ctx context.Context, teamId string, params *CreateTeamJudgeParams, body CreateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTeamJudgeResponse, error)
 
 	// DeleteWorkspaceRunnersWithResponse request
 	DeleteWorkspaceRunnersWithResponse(ctx context.Context, id string, params *DeleteWorkspaceRunnersParams, reqEditors ...RequestEditorFn) (*DeleteWorkspaceRunnersResponse, error)
@@ -13199,6 +14103,12 @@ type ClientWithResponsesInterface interface {
 
 	// ImportSkillWithResponse request
 	ImportSkillWithResponse(ctx context.Context, workspaceId string, params *ImportSkillParams, reqEditors ...RequestEditorFn) (*ImportSkillResponse, error)
+
+	// ListTeamJudgesWithResponse request
+	ListTeamJudgesWithResponse(ctx context.Context, workspaceId string, params *ListTeamJudgesParams, reqEditors ...RequestEditorFn) (*ListTeamJudgesResponse, error)
+
+	// ImportTeamJudgeWithResponse request
+	ImportTeamJudgeWithResponse(ctx context.Context, workspaceId string, params *ImportTeamJudgeParams, reqEditors ...RequestEditorFn) (*ImportTeamJudgeResponse, error)
 
 	// ListTeamsWithResponse request
 	ListTeamsWithResponse(ctx context.Context, workspaceId string, params *ListTeamsParams, reqEditors ...RequestEditorFn) (*ListTeamsResponse, error)
@@ -14449,6 +15359,111 @@ func (r UpdateSkillResponse) ContentType() string {
 	return ""
 }
 
+type DeleteTeamJudgeResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON403 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+	ApplicationproblemJSON409 *ProblemResponseDto
+	ApplicationproblemJSON428 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteTeamJudgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteTeamJudgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteTeamJudgeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadTeamJudgeResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *TeamJudgeResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadTeamJudgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadTeamJudgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadTeamJudgeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateTeamJudgeResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *TeamJudgeResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON403 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+	ApplicationproblemJSON409 *ProblemResponseDto
+	ApplicationproblemJSON422 *ProblemResponseDto
+	ApplicationproblemJSON428 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateTeamJudgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateTeamJudgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateTeamJudgeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteTeamResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -14797,6 +15812,42 @@ func (r CreateSkillResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateSkillResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateTeamJudgeResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON201                   *TeamJudgeResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON403 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+	ApplicationproblemJSON409 *ProblemResponseDto
+	ApplicationproblemJSON422 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateTeamJudgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateTeamJudgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateTeamJudgeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16020,6 +17071,72 @@ func (r ImportSkillResponse) ContentType() string {
 	return ""
 }
 
+type ListTeamJudgesResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *TeamJudgeResourceListResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTeamJudgesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTeamJudgesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTeamJudgesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ImportTeamJudgeResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *TeamJudgeResourceResponseDto
+	ApplicationproblemJSON400 *ProblemResponseDto
+	ApplicationproblemJSON401 *ProblemResponseDto
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// Status returns HTTPResponse.Status
+func (r ImportTeamJudgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ImportTeamJudgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ImportTeamJudgeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListTeamsResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -16665,6 +17782,41 @@ func (c *ClientWithResponses) UpdateSkillWithResponse(ctx context.Context, id st
 	return ParseUpdateSkillResponse(rsp)
 }
 
+// DeleteTeamJudgeWithResponse request returning *DeleteTeamJudgeResponse
+func (c *ClientWithResponses) DeleteTeamJudgeWithResponse(ctx context.Context, id string, params *DeleteTeamJudgeParams, reqEditors ...RequestEditorFn) (*DeleteTeamJudgeResponse, error) {
+	rsp, err := c.DeleteTeamJudge(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteTeamJudgeResponse(rsp)
+}
+
+// ReadTeamJudgeWithResponse request returning *ReadTeamJudgeResponse
+func (c *ClientWithResponses) ReadTeamJudgeWithResponse(ctx context.Context, id string, params *ReadTeamJudgeParams, reqEditors ...RequestEditorFn) (*ReadTeamJudgeResponse, error) {
+	rsp, err := c.ReadTeamJudge(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadTeamJudgeResponse(rsp)
+}
+
+// UpdateTeamJudgeWithBodyWithResponse request with arbitrary body returning *UpdateTeamJudgeResponse
+func (c *ClientWithResponses) UpdateTeamJudgeWithBodyWithResponse(ctx context.Context, id string, params *UpdateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTeamJudgeResponse, error) {
+	rsp, err := c.UpdateTeamJudgeWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTeamJudgeResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateTeamJudgeWithResponse(ctx context.Context, id string, params *UpdateTeamJudgeParams, body UpdateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTeamJudgeResponse, error) {
+	rsp, err := c.UpdateTeamJudge(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTeamJudgeResponse(rsp)
+}
+
 // DeleteTeamWithResponse request returning *DeleteTeamResponse
 func (c *ClientWithResponses) DeleteTeamWithResponse(ctx context.Context, id string, params *DeleteTeamParams, reqEditors ...RequestEditorFn) (*DeleteTeamResponse, error) {
 	rsp, err := c.DeleteTeam(ctx, id, params, reqEditors...)
@@ -16817,6 +17969,23 @@ func (c *ClientWithResponses) CreateSkillWithResponse(ctx context.Context, teamI
 		return nil, err
 	}
 	return ParseCreateSkillResponse(rsp)
+}
+
+// CreateTeamJudgeWithBodyWithResponse request with arbitrary body returning *CreateTeamJudgeResponse
+func (c *ClientWithResponses) CreateTeamJudgeWithBodyWithResponse(ctx context.Context, teamId string, params *CreateTeamJudgeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTeamJudgeResponse, error) {
+	rsp, err := c.CreateTeamJudgeWithBody(ctx, teamId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTeamJudgeResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateTeamJudgeWithResponse(ctx context.Context, teamId string, params *CreateTeamJudgeParams, body CreateTeamJudgeJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTeamJudgeResponse, error) {
+	rsp, err := c.CreateTeamJudge(ctx, teamId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTeamJudgeResponse(rsp)
 }
 
 // DeleteWorkspaceRunnersWithResponse request returning *DeleteWorkspaceRunnersResponse
@@ -17205,6 +18374,24 @@ func (c *ClientWithResponses) ImportSkillWithResponse(ctx context.Context, works
 		return nil, err
 	}
 	return ParseImportSkillResponse(rsp)
+}
+
+// ListTeamJudgesWithResponse request returning *ListTeamJudgesResponse
+func (c *ClientWithResponses) ListTeamJudgesWithResponse(ctx context.Context, workspaceId string, params *ListTeamJudgesParams, reqEditors ...RequestEditorFn) (*ListTeamJudgesResponse, error) {
+	rsp, err := c.ListTeamJudges(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTeamJudgesResponse(rsp)
+}
+
+// ImportTeamJudgeWithResponse request returning *ImportTeamJudgeResponse
+func (c *ClientWithResponses) ImportTeamJudgeWithResponse(ctx context.Context, workspaceId string, params *ImportTeamJudgeParams, reqEditors ...RequestEditorFn) (*ImportTeamJudgeResponse, error) {
+	rsp, err := c.ImportTeamJudge(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseImportTeamJudgeResponse(rsp)
 }
 
 // ListTeamsWithResponse request returning *ListTeamsResponse
@@ -19401,6 +20588,189 @@ func ParseUpdateSkillResponse(rsp *http.Response) (*UpdateSkillResponse, error) 
 	return response, nil
 }
 
+// ParseDeleteTeamJudgeResponse parses an HTTP response from a DeleteTeamJudgeWithResponse call
+func ParseDeleteTeamJudgeResponse(rsp *http.Response) (*DeleteTeamJudgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteTeamJudgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 428:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON428 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadTeamJudgeResponse parses an HTTP response from a ReadTeamJudgeWithResponse call
+func ParseReadTeamJudgeResponse(rsp *http.Response) (*ReadTeamJudgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadTeamJudgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamJudgeResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateTeamJudgeResponse parses an HTTP response from a UpdateTeamJudgeWithResponse call
+func ParseUpdateTeamJudgeResponse(rsp *http.Response) (*UpdateTeamJudgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateTeamJudgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamJudgeResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 428:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON428 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteTeamResponse parses an HTTP response from a DeleteTeamWithResponse call
 func ParseDeleteTeamResponse(rsp *http.Response) (*DeleteTeamResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -19987,6 +21357,74 @@ func ParseCreateSkillResponse(rsp *http.Response) (*CreateSkillResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest SkillResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateTeamJudgeResponse parses an HTTP response from a CreateTeamJudgeWithResponse call
+func ParseCreateTeamJudgeResponse(rsp *http.Response) (*CreateTeamJudgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateTeamJudgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TeamJudgeResourceResponseDto
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -21903,6 +23341,100 @@ func ParseImportSkillResponse(rsp *http.Response) (*ImportSkillResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SkillResourceResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListTeamJudgesResponse parses an HTTP response from a ListTeamJudgesWithResponse call
+func ParseListTeamJudgesResponse(rsp *http.Response) (*ListTeamJudgesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTeamJudgesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamJudgeResourceListResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseImportTeamJudgeResponse parses an HTTP response from a ImportTeamJudgeWithResponse call
+func ParseImportTeamJudgeResponse(rsp *http.Response) (*ImportTeamJudgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ImportTeamJudgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TeamJudgeResourceResponseDto
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

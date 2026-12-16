@@ -79,6 +79,12 @@ output-options:
     - deleteHarnessProfile
     - importHarnessProfile
     - listHarnessProfiles
+    - createTeamJudge
+    - readTeamJudge
+    - updateTeamJudge
+    - deleteTeamJudge
+    - importTeamJudge
+    - listTeamJudges
     - createHook
     - readHook
     - updateHook
