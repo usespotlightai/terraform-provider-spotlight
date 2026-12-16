@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0-rc.16](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.15...v0.1.0-rc.16) (2026-12-16)
+
+
+### Features
+
+* add the spotlight_memories resource, one per memory scope, with a plan-time check and a list resource ([#113](https://github.com/usespotlightai/terraform-provider-spotlight/issues/113)) ([6a89e04](https://github.com/usespotlightai/terraform-provider-spotlight/commit/6a89e04a22de6645579022f98421c527010818d0)), refs [#112](https://github.com/usespotlightai/terraform-provider-spotlight/issues/112)
+* add the spotlight_team_judge resource ([#115](https://github.com/usespotlightai/terraform-provider-spotlight/issues/115)) ([0c7d916](https://github.com/usespotlightai/terraform-provider-spotlight/commit/0c7d916dddba2a43ef944b5b27c4c67fc882bcc1))
+
 ## [0.1.0-rc.15](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.14...v0.1.0-rc.15) (2026-12-10)
 
 
