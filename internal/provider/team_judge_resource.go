@@ -64,7 +64,8 @@ func teamJudgeRequired(description string) schema.StringAttribute {
 func teamJudgeSchema() schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: "The team's replay judge, one per team. Every judging session of the team, for replays, calibrations and searches, runs on this harness, profile, model and effort, whatever harness the judged run used. " +
-			"Spotlight has no default, so a team without a judge has its judging held. Changing the judge makes the team's readings stale and asks for recalibration. " +
+			"Spotlight has no default, so a team without a judge has its judging held, and its calibrations and searches wait. " +
+			"A judge runs no tools: its profile should carry no MCP servers, secrets or native tool settings. Changing the judge makes the team's readings stale and asks for recalibration. " +
 			"Import it as `<workspace id>/<team key>`.",
 		Attributes: map[string]schema.Attribute{
 			"id":      idAttribute("judge"),
@@ -72,7 +73,7 @@ func teamJudgeSchema() schema.Schema {
 			"address": addressAttribute("core"),
 			"team_id": ownerAttribute("team", "judge"),
 			"harness": teamJudgeRequired("The agent harness that judges, as in `claude-code`."),
-			"profile": teamJudgeRequired("The harness profile of the same team that judging sessions run with, by key, as in `spotlight_harness_profile.core_careful.key`. The profile cannot be deleted while the judge names it."),
+			"profile": teamJudgeRequired("The harness profile of the same team that judging sessions run with, by key, as in `spotlight_harness_profile.core_judge.key`. The profile cannot be deleted while the judge names it."),
 			"model":   teamJudgeRequired("The model id the harness judges with, such as `claude-opus-5-5`; Spotlight refuses an alias such as `opus`."),
 			"effort": schema.StringAttribute{
 				Required:            true,
