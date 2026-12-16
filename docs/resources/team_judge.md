@@ -13,7 +13,6 @@ The team's replay judge, one per team. Every judging session of the team, for re
 ## Example Usage
 
 ```terraform
-# A judge runs no tools, so its profile carries no MCP servers, secrets or native tool settings.
 resource "spotlight_harness_profile" "core_judge" {
   team_id = spotlight_team.core.id
   key     = "judge"

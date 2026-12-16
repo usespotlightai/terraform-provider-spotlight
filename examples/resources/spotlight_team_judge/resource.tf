@@ -1,4 +1,3 @@
-# A judge runs no tools, so its profile carries no MCP servers, secrets or native tool settings.
 resource "spotlight_harness_profile" "core_judge" {
   team_id = spotlight_team.core.id
   key     = "judge"
