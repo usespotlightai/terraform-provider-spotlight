@@ -333,11 +333,12 @@ var kinds = map[string]string{
 	"oidc-trusts":       "oidc-trust",
 	"hooks":             "hook",
 	"memory-sets":       "memory-set",
+	"team-judges":       "team-judge",
 }
 
 func ownerKind(kind string) string {
 	switch kind {
-	case "line", "skill", "integration", "harness-profile", "hook", "memory-set":
+	case "line", "skill", "integration", "harness-profile", "hook", "memory-set", "team-judge":
 		return "team"
 	default:
 		return "workspace"
@@ -495,6 +496,7 @@ func (s *Server) create(kind string) http.HandlerFunc {
 
 		fields, errs := normalized(kind, body)
 		errs = append(errs, s.unknownEgress(kind, owner, fields)...)
+		errs = append(errs, s.unknownProfile(kind, owner, fields)...)
 		value, more := written(kind, nil, fields, body)
 		errs = append(errs, more...)
 		if len(errs) == 0 {
@@ -566,6 +568,7 @@ func (s *Server) update(kind string) http.HandlerFunc {
 		}
 
 		errs = append(errs, s.unknownEgress(kind, existing.owner, fields)...)
+		errs = append(errs, s.unknownProfile(kind, existing.owner, fields)...)
 		value, more := written(kind, existing, fields, body)
 		errs = append(errs, more...)
 		if len(errs) == 0 {
@@ -616,6 +619,12 @@ func (s *Server) remove(kind string) http.HandlerFunc {
 		if naming := s.poolsNaming(existing); len(naming) > 0 {
 			problem(w, http.StatusConflict, "in-use", "The "+kind+" is still in use",
 				fmt.Sprintf("Egress %s is in use. Runner pools that name it: %s. Please remove provision.egress from these pools first.", textOf(existing.fields["key"]), strings.Join(naming, ", ")), nil)
+			return
+		}
+
+		if s.judging(existing) {
+			problem(w, http.StatusConflict, "in-use", "The "+kind+" is still in use",
+				fmt.Sprintf("Harness profile %s is the team's judge profile.", textOf(existing.fields["key"])), nil)
 			return
 		}
 
@@ -859,6 +868,8 @@ func (s *Server) addressOf(stored *resource) string {
 		return textOf(stored.fields["name"])
 	case "workspace-runners":
 		return s.slugOf(stored.owner)
+	case "team-judge":
+		return s.teamKeyOf(stored)
 	case "integration":
 		return s.teamKeyOf(stored) + "/" + textOf(stored.fields["integration"])
 	case "memory-set":

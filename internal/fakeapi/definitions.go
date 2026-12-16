@@ -64,6 +64,8 @@ func normalized(kind string, body map[string]any) (map[string]any, []fieldError)
 		return hook(body)
 	case "memory-set":
 		return memorySet(body)
+	case "team-judge":
+		return teamJudge(body)
 	default:
 		return integration(body)
 	}

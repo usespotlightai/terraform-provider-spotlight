@@ -44,13 +44,17 @@ var sweepers = []*resource.Sweeper{
 		F:            sweeper((*client.Client).ListIntegrations, (*client.Client).DeleteIntegration, func(i client.Integration) client.Meta { return i.Meta }, acctest.KeyPrefix),
 	},
 	{
+		Name: "spotlight_team_judge",
+		F:    sweeper((*client.Client).ListTeamJudges, (*client.Client).DeleteTeamJudge, func(j client.TeamJudge) client.Meta { return j.Meta }, acctest.KeyPrefix),
+	},
+	{
 		Name:         "spotlight_harness_profile",
-		Dependencies: []string{"spotlight_line"},
+		Dependencies: []string{"spotlight_line", "spotlight_team_judge"},
 		F:            sweeper((*client.Client).ListHarnessProfiles, (*client.Client).DeleteHarnessProfile, func(p client.HarnessProfile) client.Meta { return p.Meta }, acctest.KeyPrefix),
 	},
 	{
 		Name:         "spotlight_team",
-		Dependencies: []string{"spotlight_line", "spotlight_skill", "spotlight_memories", "spotlight_integration", "spotlight_harness_profile", "spotlight_hook"},
+		Dependencies: []string{"spotlight_line", "spotlight_skill", "spotlight_memories", "spotlight_integration", "spotlight_harness_profile", "spotlight_team_judge", "spotlight_hook"},
 		F:            sweeper((*client.Client).ListTeams, (*client.Client).DeleteTeam, func(t client.Team) client.Meta { return t.Meta }, acctest.KeyPrefix),
 	},
 	{
@@ -150,6 +154,8 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 		acctest.Must(t, err)
 		_, err = api.CreateHarnessProfile(ctx, team.ID, client.HarnessProfileInput{Key: "careful"})
 		acctest.Must(t, err)
+		_, err = api.CreateTeamJudge(ctx, team.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: "careful", Model: "opus", Effort: "high"})
+		acctest.Must(t, err)
 		_, err = api.CreateHook(ctx, team.ID, client.HookInput{
 			Key: "audit", On: "run.ended",
 			Steps:   []any{map[string]any{"name": "audit", "request": map[string]any{"url": "https://audit.acme.dev"}}},
@@ -203,7 +209,7 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 	}
 
 	for kind, want := range map[string]int{
-		"team": 3, "line": 1, "skill": 1, "memory-set": 1, "integration": 1, "harness-profile": 1, "hook": 1,
+		"team": 3, "line": 1, "skill": 1, "memory-set": 1, "integration": 1, "harness-profile": 1, "team-judge": 1, "hook": 1,
 		"secret": 1, "runner-trust": 1, "runner-pool": 1, "egress": 1, "oidc-trust": 1, "workspace": 2,
 	} {
 		if got := fake.Count(kind); got != want {

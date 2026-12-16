@@ -13,6 +13,7 @@ Manages a Spotlight workspace as code. Full reference: [`docs/`](docs/index.md).
 | `spotlight_memories` | `configure` | `<workspace id>/<team key>[/<line key>[/<station key>]]` |
 | `spotlight_integration` | `configure` | `<workspace id>/<team key>/<source>` |
 | `spotlight_harness_profile` | `configure` | `<workspace id>/<team key>/<key>` |
+| `spotlight_team_judge` | `configure` | `<workspace id>/<team key>` |
 | `spotlight_hook` | `configure` | `<workspace id>/<team key>/<key>` |
 | `spotlight_secret` | `secrets` | `<workspace id>/<name>` |
 | `spotlight_runner_trust` | `runners` | `<workspace id>/<key>` |
