@@ -3,22 +3,27 @@
 page_title: "spotlight_team_judge Resource - spotlight"
 subcategory: ""
 description: |-
-  The team's replay judge, one per team. Every judging session of the team, for replays, calibrations and searches, runs on this harness, profile, model and effort, whatever harness the judged run used. Spotlight has no default, so a team without a judge has its judging held. Changing the judge makes the team's readings stale and asks for recalibration. Import it as <workspace id>/<team key>.
+  The team's replay judge, one per team. Every judging session of the team, for replays, calibrations and searches, runs on this harness, profile, model and effort, whatever harness the judged run used. Spotlight has no default, so a team without a judge has its judging held, and its calibrations and searches wait. A judge runs no tools: its profile should carry no MCP servers, secrets or native tool settings. Changing the judge makes the team's readings stale and asks for recalibration. Import it as <workspace id>/<team key>.
 ---
 
 # spotlight_team_judge (Resource)
 
-The team's replay judge, one per team. Every judging session of the team, for replays, calibrations and searches, runs on this harness, profile, model and effort, whatever harness the judged run used. Spotlight has no default, so a team without a judge has its judging held. Changing the judge makes the team's readings stale and asks for recalibration. Import it as `<workspace id>/<team key>`.
+The team's replay judge, one per team. Every judging session of the team, for replays, calibrations and searches, runs on this harness, profile, model and effort, whatever harness the judged run used. Spotlight has no default, so a team without a judge has its judging held, and its calibrations and searches wait. A judge runs no tools: its profile should carry no MCP servers, secrets or native tool settings. Changing the judge makes the team's readings stale and asks for recalibration. Import it as `<workspace id>/<team key>`.
 
 ## Example Usage
 
 ```terraform
+resource "spotlight_harness_profile" "core_judge" {
+  team_id = spotlight_team.core.id
+  key     = "judge"
+}
+
 resource "spotlight_team_judge" "core" {
   team_id = spotlight_team.core.id
   harness = "claude-code"
-  profile = spotlight_harness_profile.core_careful.key
+  profile = spotlight_harness_profile.core_judge.key
   model   = "claude-opus-5-5"
-  effort  = "high"
+  effort  = "medium"
 }
 ```
 
@@ -30,7 +35,7 @@ resource "spotlight_team_judge" "core" {
 - `effort` (String) How hard the judge thinks: `low`, `medium`, `high`, `xhigh`, `max`.
 - `harness` (String) The agent harness that judges, as in `claude-code`.
 - `model` (String) The model id the harness judges with, such as `claude-opus-5-5`; Spotlight refuses an alias such as `opus`.
-- `profile` (String) The harness profile of the same team that judging sessions run with, by key, as in `spotlight_harness_profile.core_careful.key`. The profile cannot be deleted while the judge names it.
+- `profile` (String) The harness profile of the same team that judging sessions run with, by key, as in `spotlight_harness_profile.core_judge.key`. The profile cannot be deleted while the judge names it.
 - `team_id` (String) The team the judge belongs to. Changing it replaces the judge.
 
 ### Read-Only
