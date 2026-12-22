@@ -191,6 +191,7 @@ resource "spotlight_hook" "migrations" {
         headers = { x-team = "core" }
         body    = "$${{ {'pr': event.title, 'files': event.changed.filter(path, path.startsWith(vars.migrations))} }}"
         from    = "network"
+        runners = ["vpc-internal"]
       }
     },
   ]
