@@ -16626,6 +16626,16 @@
             ],
             "example": "spotlight",
             "description": "spotlight sends it from Spotlight to an allowed host; network has a host of the workspace send it from inside its network, through egress"
+          },
+          "runners": {
+            "example": [
+              "vpc-internal"
+            ],
+            "description": "The labels of the pull pools and trusts whose hosts may send it, with from network. One matching label is enough. Left out: any host of the workspace",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [

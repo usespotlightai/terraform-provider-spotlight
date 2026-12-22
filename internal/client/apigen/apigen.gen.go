@@ -2346,6 +2346,9 @@ type HookRequestDto struct {
 	// Headers Headers to send besides the ones Spotlight signs with
 	Headers map[string]string `json:"headers"`
 
+	// Runners The labels of the pull pools and trusts whose hosts may send it, with from network. One matching label is enough. Left out: any host of the workspace
+	Runners *[]string `json:"runners,omitempty"`
+
 	// Url Where the request goes; may contain ${{ }} expressions
 	Url string `json:"url"`
 }
