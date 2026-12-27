@@ -309,6 +309,13 @@ func TestAccTeamJudge(t *testing.T) {
 				ImportStateId:     acctest.ImportID(cp.Workspace.ID, k.Team),
 				ImportStateVerify: true,
 			},
+			{
+				Config: acctest.ReleasedWorkspace(cp.Workspace) + teamJudgeAccConfig(k, "max"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{
+					acctest.ExpectForgotten("spotlight_workspace.acc"),
+					plancheck.ExpectResourceAction("spotlight_team_judge.acc", plancheck.ResourceActionNoop),
+				}},
+			},
 		},
 	})
 }
