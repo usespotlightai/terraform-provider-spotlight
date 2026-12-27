@@ -33,7 +33,7 @@ func agent(body map[string]any) (map[string]any, []fieldError) {
 	case !agentName.MatchString(name):
 		errs = append(errs, fieldError{"name", "must be one word of at most 24 characters that starts with a letter"})
 	case slices.Contains(agentReserved, strings.ToLower(name)):
-		errs = append(errs, fieldError{"name", "can’t be " + name + ". Please choose another name"})
+		errs = append(errs, fieldError{"name", "can’t be " + name + ". Choose another name"})
 	}
 	out["name"] = name
 
@@ -148,7 +148,7 @@ func (s *Server) settledAgent(kind, team string, existing *resource, fields map[
 	workspace := s.workspaceOf(&resource{kind: kind, owner: team})
 	for _, each := range s.stored {
 		if each.kind == kind && each != existing && s.workspaceOf(each) == workspace && strings.EqualFold(textOf(each.fields["name"]), textOf(fields["name"])) {
-			return []fieldError{{"name", textOf(fields["name"]) + " is the name of another agent in this workspace. Please choose another name"}}
+			return []fieldError{{"name", textOf(fields["name"]) + " is the name of another agent in this workspace. Choose another name"}}
 		}
 	}
 
