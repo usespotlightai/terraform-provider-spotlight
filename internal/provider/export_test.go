@@ -104,6 +104,7 @@ func TestAnExportAppliesFromScratchAndAdoptsWithNoDiff(t *testing.T) {
 					resource.TestCheckResourceAttr("spotlight_egress.shared", "token_version", "2"),
 					resource.TestCheckResourceAttrPair("spotlight_runner_pool.k8s-jobs", "provision.egress", "spotlight_egress.shared", "id"),
 					resource.TestCheckResourceAttr("spotlight_hook.core_linear-comments", "match.tools.0", "linear.comment"),
+					resource.TestCheckResourceAttr("spotlight_agent.core_juno", "routine.1.match.branch", "main"),
 					resource.TestCheckResourceAttr("spotlight_hook.core_merged", "signing.oidc.audience", "https://dba.acme.dev"),
 				),
 			},
@@ -136,7 +137,7 @@ func storesOneOfEach(fake *fakeapi.Server) resource.TestCheckFunc {
 	return func(*terraform.State) error {
 		for kind, want := range map[string]int{
 			"workspace": 1, "secret": 3, "oidc-trust": 2, "runner-trust": 1, "egress": 1, "runner-pool": 2, "workspace-runners": 1,
-			"team": 1, "line": 1, "skill": 1, "integration": 1, "harness-profile": 1, "hook": 2,
+			"team": 1, "line": 1, "skill": 1, "integration": 1, "harness-profile": 1, "hook": 2, "agent": 1,
 		} {
 			if got := fake.Count(kind); got != want {
 				return fmt.Errorf("Spotlight stores %d of %s, want %d", got, kind, want)
@@ -307,6 +308,16 @@ func seedExported(t *testing.T, cp acctest.ControlPlane, k acctest.Keys) (declar
 			map[string]any{"key": "completed", "name": "Completed", "kind": "completed"},
 		},
 		"reviews": map[string]any{"start": "opened", "skip": map[string]any{"authors": []any{"renovate[bot]", "dependabot[bot]"}}},
+	})
+	must(err)
+
+	_, err = cp.Client.CreateAgent(ctx, team.ID, client.AgentInput{
+		Key: k.Agent, Name: k.AgentName, Role: "Fixes flaky tests", Prompt: "Ask before you change the CI setup.\n",
+		Avatar:         &client.AgentAvatar{Shape: "clover", Color: "teal"},
+		Tools:          []string{k.Integration + ".comment"},
+		Tasks:          &client.AgentTasks{Lines: []string{k.Line}, File: "propose", MaxOpen: 3},
+		MonthlyCeiling: 50,
+		Routines:       []client.AgentRoutine{{Key: "morning", Cron: new("0 9 * * 1-5"), Timezone: new("Europe/Luxembourg"), Instruction: "Report the flaky tests of yesterday."}},
 	})
 	must(err)
 

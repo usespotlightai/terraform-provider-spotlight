@@ -39,8 +39,12 @@ var sweepers = []*resource.Sweeper{
 		F:    sweeper((*client.Client).ListHooks, (*client.Client).DeleteHook, func(h client.Hook) client.Meta { return h.Meta }, acctest.KeyPrefix),
 	},
 	{
+		Name: "spotlight_agent",
+		F:    sweeper((*client.Client).ListAgents, (*client.Client).DeleteAgent, func(a client.Agent) client.Meta { return a.Meta }, acctest.KeyPrefix),
+	},
+	{
 		Name:         "spotlight_integration",
-		Dependencies: []string{"spotlight_line", "spotlight_hook"},
+		Dependencies: []string{"spotlight_line", "spotlight_hook", "spotlight_agent"},
 		F:            sweeper((*client.Client).ListIntegrations, (*client.Client).DeleteIntegration, func(i client.Integration) client.Meta { return i.Meta }, acctest.KeyPrefix),
 	},
 	{
@@ -54,7 +58,7 @@ var sweepers = []*resource.Sweeper{
 	},
 	{
 		Name:         "spotlight_team",
-		Dependencies: []string{"spotlight_line", "spotlight_skill", "spotlight_memories", "spotlight_integration", "spotlight_harness_profile", "spotlight_team_judge", "spotlight_hook"},
+		Dependencies: []string{"spotlight_line", "spotlight_skill", "spotlight_memories", "spotlight_integration", "spotlight_harness_profile", "spotlight_team_judge", "spotlight_hook", "spotlight_agent"},
 		F:            sweeper((*client.Client).ListTeams, (*client.Client).DeleteTeam, func(t client.Team) client.Meta { return t.Meta }, acctest.KeyPrefix),
 	},
 	{
@@ -156,6 +160,8 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 		acctest.Must(t, err)
 		_, err = api.CreateTeamJudge(ctx, team.ID, client.TeamJudgeInput{Harness: "claude-code", Profile: "careful", Model: "claude-opus-5-5", Effort: "high"})
 		acctest.Must(t, err)
+		_, err = api.CreateAgent(ctx, team.ID, client.AgentInput{Key: "juno", Name: "Juno-" + team.Key, MonthlyCeiling: 50})
+		acctest.Must(t, err)
 		_, err = api.CreateHook(ctx, team.ID, client.HookInput{
 			Key: "audit", On: "run.ended",
 			Steps:   []any{map[string]any{"name": "audit", "request": map[string]any{"url": "https://audit.acme.dev"}}},
@@ -209,7 +215,7 @@ func TestSweepersDeleteOnlyWhatAcceptanceTestsCreate(t *testing.T) {
 	}
 
 	for kind, want := range map[string]int{
-		"team": 3, "line": 1, "skill": 1, "memory-set": 1, "integration": 1, "harness-profile": 1, "team-judge": 1, "hook": 1,
+		"team": 3, "line": 1, "skill": 1, "memory-set": 1, "integration": 1, "harness-profile": 1, "team-judge": 1, "agent": 1, "hook": 1,
 		"secret": 1, "runner-trust": 1, "runner-pool": 1, "egress": 1, "oidc-trust": 1, "workspace": 2,
 	} {
 		if got := fake.Count(kind); got != want {
