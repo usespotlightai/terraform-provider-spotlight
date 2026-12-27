@@ -85,6 +85,12 @@ output-options:
     - deleteTeamJudge
     - importTeamJudge
     - listTeamJudges
+    - createAgent
+    - readAgent
+    - updateAgent
+    - deleteAgent
+    - importAgent
+    - listAgents
     - createHook
     - readHook
     - updateHook

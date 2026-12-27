@@ -402,6 +402,57 @@ type MCPServer struct {
 	Env     map[string]string `json:"env"`
 }
 
+// Agent is a named agent of a team.
+type Agent struct {
+	Meta
+	TeamID string
+	// ManagedBy is app, or terraform after the first write through this API.
+	ManagedBy string
+	AgentInput
+}
+
+// AgentInput is the input to write an agent. An agent without an avatar or
+// a harness keeps the one it has, or gets one from Spotlight. An agent
+// without repositories can use all the repositories of its team.
+type AgentInput struct {
+	Key            string         `json:"key"`
+	Name           string         `json:"name"`
+	Role           string         `json:"role"`
+	Avatar         *AgentAvatar   `json:"avatar,omitempty"`
+	Prompt         string         `json:"prompt"`
+	Harness        *string        `json:"harness,omitempty"`
+	Model          *string        `json:"model,omitempty"`
+	Effort         *string        `json:"effort,omitempty"`
+	Repositories   *[]string      `json:"repositories,omitempty"`
+	Tools          []string       `json:"tools"`
+	Tasks          *AgentTasks    `json:"tasks,omitempty"`
+	MonthlyCeiling int64          `json:"monthlyCeiling"`
+	Routines       []AgentRoutine `json:"routines"`
+}
+
+// AgentAvatar is the shape and the color of the avatar of an agent.
+type AgentAvatar struct {
+	Shape string `json:"shape"`
+	Color string `json:"color"`
+}
+
+// AgentTasks tells on which lines an agent starts tasks by itself.
+type AgentTasks struct {
+	Lines   []string `json:"lines"`
+	File    string   `json:"file"`
+	MaxOpen int64    `json:"maxOpen"`
+}
+
+// AgentRoutine is work that an agent does on a schedule or after an event.
+type AgentRoutine struct {
+	Key         string            `json:"key"`
+	Cron        *string           `json:"cron,omitempty"`
+	Timezone    *string           `json:"timezone,omitempty"`
+	On          *string           `json:"on,omitempty"`
+	Match       map[string]string `json:"match,omitempty"`
+	Instruction string            `json:"instruction"`
+}
+
 // Position is a pattern that identifies where an expression can be, with
 // [*] for any index or key.
 type Position struct {
