@@ -217,6 +217,26 @@ resource "spotlight_line" "core_delivery" {
   }
 }
 
+resource "spotlight_agent" "core_juno" {
+  team_id = spotlight_team.core.id
+  key     = "juno"
+  name    = "Juno"
+  role    = "Fixes flaky tests"
+  prompt  = file("${path.module}/agents/core/juno.md")
+  tools   = [spotlight_integration.core_linear.integration]
+
+  tasks {
+    lines = [spotlight_line.core_delivery.key]
+  }
+
+  routine {
+    key         = "flaky-tests"
+    cron        = "0 8 * * 1-5"
+    timezone    = "Europe/Luxembourg"
+    instruction = "Find the tests that failed and then passed since yesterday. Fix one of them."
+  }
+}
+
 resource "spotlight_memories" "core_delivery_implementation" {
   team_id = spotlight_team.core.id
   line    = spotlight_line.core_delivery.key

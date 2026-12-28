@@ -16,6 +16,108 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// Defines values for AgentAvatarResponseDtoColor.
+const (
+	AgentAvatarResponseDtoColorAmber  AgentAvatarResponseDtoColor = "amber"
+	AgentAvatarResponseDtoColorBlue   AgentAvatarResponseDtoColor = "blue"
+	AgentAvatarResponseDtoColorBrown  AgentAvatarResponseDtoColor = "brown"
+	AgentAvatarResponseDtoColorGreen  AgentAvatarResponseDtoColor = "green"
+	AgentAvatarResponseDtoColorOrange AgentAvatarResponseDtoColor = "orange"
+	AgentAvatarResponseDtoColorPink   AgentAvatarResponseDtoColor = "pink"
+	AgentAvatarResponseDtoColorPurple AgentAvatarResponseDtoColor = "purple"
+	AgentAvatarResponseDtoColorRed    AgentAvatarResponseDtoColor = "red"
+	AgentAvatarResponseDtoColorTeal   AgentAvatarResponseDtoColor = "teal"
+)
+
+// Valid indicates whether the value is a known member of the AgentAvatarResponseDtoColor enum.
+func (e AgentAvatarResponseDtoColor) Valid() bool {
+	switch e {
+	case AgentAvatarResponseDtoColorAmber:
+		return true
+	case AgentAvatarResponseDtoColorBlue:
+		return true
+	case AgentAvatarResponseDtoColorBrown:
+		return true
+	case AgentAvatarResponseDtoColorGreen:
+		return true
+	case AgentAvatarResponseDtoColorOrange:
+		return true
+	case AgentAvatarResponseDtoColorPink:
+		return true
+	case AgentAvatarResponseDtoColorPurple:
+		return true
+	case AgentAvatarResponseDtoColorRed:
+		return true
+	case AgentAvatarResponseDtoColorTeal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentAvatarResponseDtoShape.
+const (
+	AgentAvatarResponseDtoShapeClover  AgentAvatarResponseDtoShape = "clover"
+	AgentAvatarResponseDtoShapeDiamond AgentAvatarResponseDtoShape = "diamond"
+	AgentAvatarResponseDtoShapeFlower  AgentAvatarResponseDtoShape = "flower"
+	AgentAvatarResponseDtoShapeSquare  AgentAvatarResponseDtoShape = "square"
+	AgentAvatarResponseDtoShapeStar    AgentAvatarResponseDtoShape = "star"
+)
+
+// Valid indicates whether the value is a known member of the AgentAvatarResponseDtoShape enum.
+func (e AgentAvatarResponseDtoShape) Valid() bool {
+	switch e {
+	case AgentAvatarResponseDtoShapeClover:
+		return true
+	case AgentAvatarResponseDtoShapeDiamond:
+		return true
+	case AgentAvatarResponseDtoShapeFlower:
+		return true
+	case AgentAvatarResponseDtoShapeSquare:
+		return true
+	case AgentAvatarResponseDtoShapeStar:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentResourceResponseDtoManagedBy.
+const (
+	App       AgentResourceResponseDtoManagedBy = "app"
+	Terraform AgentResourceResponseDtoManagedBy = "terraform"
+)
+
+// Valid indicates whether the value is a known member of the AgentResourceResponseDtoManagedBy enum.
+func (e AgentResourceResponseDtoManagedBy) Valid() bool {
+	switch e {
+	case App:
+		return true
+	case Terraform:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentTasksResponseDtoFile.
+const (
+	AgentTasksResponseDtoFileAutomatic AgentTasksResponseDtoFile = "automatic"
+	AgentTasksResponseDtoFilePropose   AgentTasksResponseDtoFile = "propose"
+)
+
+// Valid indicates whether the value is a known member of the AgentTasksResponseDtoFile enum.
+func (e AgentTasksResponseDtoFile) Valid() bool {
+	switch e {
+	case AgentTasksResponseDtoFileAutomatic:
+		return true
+	case AgentTasksResponseDtoFilePropose:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApiSpecResponseDtoKind.
 const (
 	Graphql ApiSpecResponseDtoKind = "graphql"
@@ -478,6 +580,162 @@ const (
 func (e ListExpressionPositionsParamsSpotlightApiVersion) Valid() bool {
 	switch e {
 	case ListExpressionPositionsParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DeleteAgentParamsSpotlightApiVersion.
+const (
+	DeleteAgentParamsSpotlightApiVersionN20260923 DeleteAgentParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the DeleteAgentParamsSpotlightApiVersion enum.
+func (e DeleteAgentParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case DeleteAgentParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadAgentParamsSpotlightApiVersion.
+const (
+	ReadAgentParamsSpotlightApiVersionN20260923 ReadAgentParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ReadAgentParamsSpotlightApiVersion enum.
+func (e ReadAgentParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ReadAgentParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentParamsSpotlightApiVersion.
+const (
+	UpdateAgentParamsSpotlightApiVersionN20260923 UpdateAgentParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentParamsSpotlightApiVersion enum.
+func (e UpdateAgentParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case UpdateAgentParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentJSONBodyAvatarColor.
+const (
+	UpdateAgentJSONBodyAvatarColorAmber  UpdateAgentJSONBodyAvatarColor = "amber"
+	UpdateAgentJSONBodyAvatarColorBlue   UpdateAgentJSONBodyAvatarColor = "blue"
+	UpdateAgentJSONBodyAvatarColorBrown  UpdateAgentJSONBodyAvatarColor = "brown"
+	UpdateAgentJSONBodyAvatarColorGreen  UpdateAgentJSONBodyAvatarColor = "green"
+	UpdateAgentJSONBodyAvatarColorOrange UpdateAgentJSONBodyAvatarColor = "orange"
+	UpdateAgentJSONBodyAvatarColorPink   UpdateAgentJSONBodyAvatarColor = "pink"
+	UpdateAgentJSONBodyAvatarColorPurple UpdateAgentJSONBodyAvatarColor = "purple"
+	UpdateAgentJSONBodyAvatarColorRed    UpdateAgentJSONBodyAvatarColor = "red"
+	UpdateAgentJSONBodyAvatarColorTeal   UpdateAgentJSONBodyAvatarColor = "teal"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentJSONBodyAvatarColor enum.
+func (e UpdateAgentJSONBodyAvatarColor) Valid() bool {
+	switch e {
+	case UpdateAgentJSONBodyAvatarColorAmber:
+		return true
+	case UpdateAgentJSONBodyAvatarColorBlue:
+		return true
+	case UpdateAgentJSONBodyAvatarColorBrown:
+		return true
+	case UpdateAgentJSONBodyAvatarColorGreen:
+		return true
+	case UpdateAgentJSONBodyAvatarColorOrange:
+		return true
+	case UpdateAgentJSONBodyAvatarColorPink:
+		return true
+	case UpdateAgentJSONBodyAvatarColorPurple:
+		return true
+	case UpdateAgentJSONBodyAvatarColorRed:
+		return true
+	case UpdateAgentJSONBodyAvatarColorTeal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentJSONBodyAvatarShape.
+const (
+	UpdateAgentJSONBodyAvatarShapeClover  UpdateAgentJSONBodyAvatarShape = "clover"
+	UpdateAgentJSONBodyAvatarShapeDiamond UpdateAgentJSONBodyAvatarShape = "diamond"
+	UpdateAgentJSONBodyAvatarShapeFlower  UpdateAgentJSONBodyAvatarShape = "flower"
+	UpdateAgentJSONBodyAvatarShapeSquare  UpdateAgentJSONBodyAvatarShape = "square"
+	UpdateAgentJSONBodyAvatarShapeStar    UpdateAgentJSONBodyAvatarShape = "star"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentJSONBodyAvatarShape enum.
+func (e UpdateAgentJSONBodyAvatarShape) Valid() bool {
+	switch e {
+	case UpdateAgentJSONBodyAvatarShapeClover:
+		return true
+	case UpdateAgentJSONBodyAvatarShapeDiamond:
+		return true
+	case UpdateAgentJSONBodyAvatarShapeFlower:
+		return true
+	case UpdateAgentJSONBodyAvatarShapeSquare:
+		return true
+	case UpdateAgentJSONBodyAvatarShapeStar:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentJSONBodyEffort.
+const (
+	UpdateAgentJSONBodyEffortHigh   UpdateAgentJSONBodyEffort = "high"
+	UpdateAgentJSONBodyEffortLow    UpdateAgentJSONBodyEffort = "low"
+	UpdateAgentJSONBodyEffortMax    UpdateAgentJSONBodyEffort = "max"
+	UpdateAgentJSONBodyEffortMedium UpdateAgentJSONBodyEffort = "medium"
+	UpdateAgentJSONBodyEffortXhigh  UpdateAgentJSONBodyEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentJSONBodyEffort enum.
+func (e UpdateAgentJSONBodyEffort) Valid() bool {
+	switch e {
+	case UpdateAgentJSONBodyEffortHigh:
+		return true
+	case UpdateAgentJSONBodyEffortLow:
+		return true
+	case UpdateAgentJSONBodyEffortMax:
+		return true
+	case UpdateAgentJSONBodyEffortMedium:
+		return true
+	case UpdateAgentJSONBodyEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateAgentJSONBodyTasksFile.
+const (
+	UpdateAgentJSONBodyTasksFileAutomatic UpdateAgentJSONBodyTasksFile = "automatic"
+	UpdateAgentJSONBodyTasksFilePropose   UpdateAgentJSONBodyTasksFile = "propose"
+)
+
+// Valid indicates whether the value is a known member of the UpdateAgentJSONBodyTasksFile enum.
+func (e UpdateAgentJSONBodyTasksFile) Valid() bool {
+	switch e {
+	case UpdateAgentJSONBodyTasksFileAutomatic:
+		return true
+	case UpdateAgentJSONBodyTasksFilePropose:
 		return true
 	default:
 		return false
@@ -1180,6 +1438,132 @@ func (e UpdateTeamParamsSpotlightApiVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateAgentParamsSpotlightApiVersion.
+const (
+	CreateAgentParamsSpotlightApiVersionN20260923 CreateAgentParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentParamsSpotlightApiVersion enum.
+func (e CreateAgentParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case CreateAgentParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentJSONBodyAvatarColor.
+const (
+	CreateAgentJSONBodyAvatarColorAmber  CreateAgentJSONBodyAvatarColor = "amber"
+	CreateAgentJSONBodyAvatarColorBlue   CreateAgentJSONBodyAvatarColor = "blue"
+	CreateAgentJSONBodyAvatarColorBrown  CreateAgentJSONBodyAvatarColor = "brown"
+	CreateAgentJSONBodyAvatarColorGreen  CreateAgentJSONBodyAvatarColor = "green"
+	CreateAgentJSONBodyAvatarColorOrange CreateAgentJSONBodyAvatarColor = "orange"
+	CreateAgentJSONBodyAvatarColorPink   CreateAgentJSONBodyAvatarColor = "pink"
+	CreateAgentJSONBodyAvatarColorPurple CreateAgentJSONBodyAvatarColor = "purple"
+	CreateAgentJSONBodyAvatarColorRed    CreateAgentJSONBodyAvatarColor = "red"
+	CreateAgentJSONBodyAvatarColorTeal   CreateAgentJSONBodyAvatarColor = "teal"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentJSONBodyAvatarColor enum.
+func (e CreateAgentJSONBodyAvatarColor) Valid() bool {
+	switch e {
+	case CreateAgentJSONBodyAvatarColorAmber:
+		return true
+	case CreateAgentJSONBodyAvatarColorBlue:
+		return true
+	case CreateAgentJSONBodyAvatarColorBrown:
+		return true
+	case CreateAgentJSONBodyAvatarColorGreen:
+		return true
+	case CreateAgentJSONBodyAvatarColorOrange:
+		return true
+	case CreateAgentJSONBodyAvatarColorPink:
+		return true
+	case CreateAgentJSONBodyAvatarColorPurple:
+		return true
+	case CreateAgentJSONBodyAvatarColorRed:
+		return true
+	case CreateAgentJSONBodyAvatarColorTeal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentJSONBodyAvatarShape.
+const (
+	CreateAgentJSONBodyAvatarShapeClover  CreateAgentJSONBodyAvatarShape = "clover"
+	CreateAgentJSONBodyAvatarShapeDiamond CreateAgentJSONBodyAvatarShape = "diamond"
+	CreateAgentJSONBodyAvatarShapeFlower  CreateAgentJSONBodyAvatarShape = "flower"
+	CreateAgentJSONBodyAvatarShapeSquare  CreateAgentJSONBodyAvatarShape = "square"
+	CreateAgentJSONBodyAvatarShapeStar    CreateAgentJSONBodyAvatarShape = "star"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentJSONBodyAvatarShape enum.
+func (e CreateAgentJSONBodyAvatarShape) Valid() bool {
+	switch e {
+	case CreateAgentJSONBodyAvatarShapeClover:
+		return true
+	case CreateAgentJSONBodyAvatarShapeDiamond:
+		return true
+	case CreateAgentJSONBodyAvatarShapeFlower:
+		return true
+	case CreateAgentJSONBodyAvatarShapeSquare:
+		return true
+	case CreateAgentJSONBodyAvatarShapeStar:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentJSONBodyEffort.
+const (
+	CreateAgentJSONBodyEffortHigh   CreateAgentJSONBodyEffort = "high"
+	CreateAgentJSONBodyEffortLow    CreateAgentJSONBodyEffort = "low"
+	CreateAgentJSONBodyEffortMax    CreateAgentJSONBodyEffort = "max"
+	CreateAgentJSONBodyEffortMedium CreateAgentJSONBodyEffort = "medium"
+	CreateAgentJSONBodyEffortXhigh  CreateAgentJSONBodyEffort = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentJSONBodyEffort enum.
+func (e CreateAgentJSONBodyEffort) Valid() bool {
+	switch e {
+	case CreateAgentJSONBodyEffortHigh:
+		return true
+	case CreateAgentJSONBodyEffortLow:
+		return true
+	case CreateAgentJSONBodyEffortMax:
+		return true
+	case CreateAgentJSONBodyEffortMedium:
+		return true
+	case CreateAgentJSONBodyEffortXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateAgentJSONBodyTasksFile.
+const (
+	CreateAgentJSONBodyTasksFileAutomatic CreateAgentJSONBodyTasksFile = "automatic"
+	CreateAgentJSONBodyTasksFilePropose   CreateAgentJSONBodyTasksFile = "propose"
+)
+
+// Valid indicates whether the value is a known member of the CreateAgentJSONBodyTasksFile enum.
+func (e CreateAgentJSONBodyTasksFile) Valid() bool {
+	switch e {
+	case CreateAgentJSONBodyTasksFileAutomatic:
+		return true
+	case CreateAgentJSONBodyTasksFilePropose:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateHarnessProfileParamsSpotlightApiVersion.
 const (
 	CreateHarnessProfileParamsSpotlightApiVersionN20260923 CreateHarnessProfileParamsSpotlightApiVersion = "2026-09-23"
@@ -1456,6 +1840,36 @@ const (
 func (e UpdateWorkspaceParamsSpotlightApiVersion) Valid() bool {
 	switch e {
 	case UpdateWorkspaceParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListAgentsParamsSpotlightApiVersion.
+const (
+	ListAgentsParamsSpotlightApiVersionN20260923 ListAgentsParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ListAgentsParamsSpotlightApiVersion enum.
+func (e ListAgentsParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ListAgentsParamsSpotlightApiVersionN20260923:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ImportAgentParamsSpotlightApiVersion.
+const (
+	ImportAgentParamsSpotlightApiVersionN20260923 ImportAgentParamsSpotlightApiVersion = "2026-09-23"
+)
+
+// Valid indicates whether the value is a known member of the ImportAgentParamsSpotlightApiVersion enum.
+func (e ImportAgentParamsSpotlightApiVersion) Valid() bool {
+	switch e {
+	case ImportAgentParamsSpotlightApiVersionN20260923:
 		return true
 	default:
 		return false
@@ -2071,6 +2485,164 @@ func (e ImportWorkspaceRunnersParamsSpotlightApiVersion) Valid() bool {
 	}
 }
 
+// AgentAvatarResponseDto defines model for AgentAvatarResponseDto.
+type AgentAvatarResponseDto struct {
+	// Color Example: amber
+	Color AgentAvatarResponseDtoColor `json:"color"`
+
+	// Shape Example: flower
+	Shape AgentAvatarResponseDtoShape `json:"shape"`
+}
+
+// AgentAvatarResponseDtoColor Example: amber
+type AgentAvatarResponseDtoColor string
+
+// AgentAvatarResponseDtoShape Example: flower
+type AgentAvatarResponseDtoShape string
+
+// AgentResourceListResponseDto defines model for AgentResourceListResponseDto.
+type AgentResourceListResponseDto struct {
+	// Items Every one there is, each as a read returns it, in address order
+	Items []AgentResourceResponseDto `json:"items"`
+}
+
+// AgentResourceResponseDto defines model for AgentResourceResponseDto.
+type AgentResourceResponseDto struct {
+	// Address Names the resource within its workspace; terraform import takes it
+	//
+	// Example: core/linear
+	Address string                 `json:"address"`
+	Avatar  AgentAvatarResponseDto `json:"avatar"`
+
+	// Effort Null for the default of the harness
+	//
+	// Example: high
+	Effort *string `json:"effort"`
+
+	// Harness What it runs on; null until a host connects that can run one
+	//
+	// Example: claude-code
+	Harness *string `json:"harness"`
+
+	// Id Issued by Spotlight when the resource is created, and never changed
+	//
+	// Example: 0d6f3c1e-8a52-4f7b-9c1d-5e2a7b3f9c40
+	Id string `json:"id"`
+
+	// Key What Terraform calls it. It never changes, also when the agent gets another name
+	//
+	// Example: juno
+	Key string `json:"key"`
+
+	// ManagedBy Where the team changes it. The app can only pause and resume one that Terraform manages
+	//
+	// Example: app
+	ManagedBy AgentResourceResponseDtoManagedBy `json:"managedBy"`
+
+	// Model Null for the default of the harness
+	//
+	// Example: claude-opus-5-5
+	Model *string `json:"model"`
+
+	// MonthlyCeiling What it may spend in a month on its own work, in whole US dollars
+	//
+	// Example: 50
+	MonthlyCeiling float32 `json:"monthlyCeiling"`
+
+	// Name Example: Juno
+	Name string `json:"name"`
+
+	// Prompt How it must work. Spotlight briefs it first, then adds this. May be empty
+	//
+	// Example: Ask before you change the CI setup.
+	Prompt string `json:"prompt"`
+
+	// Repositories The repositories it may use, as owner/name; null for every repository of its team
+	//
+	// Example: ["acme/api"]
+	Repositories *[]string `json:"repositories"`
+
+	// Role What it does, in a few words. May be empty
+	//
+	// Example: Fixes flaky tests
+	Role string `json:"role"`
+
+	// Routines The routines that Terraform declares
+	Routines []AgentRoutineResponseDto `json:"routines"`
+	Tasks    AgentTasksResponseDto     `json:"tasks"`
+
+	// TeamId Example: 9c2e6d5a-1f47-4c8b-9a3d-2b7e5f0c1d84
+	TeamId string `json:"teamId"`
+
+	// Tools The integrations it may use, with all their tools, or single tools
+	//
+	// Example: ["sentry","grafana.query"]
+	Tools []string `json:"tools"`
+
+	// Version Rises with every change; the ETag carries it, and a write sends it back as If-Match
+	//
+	// Example: 3
+	Version float32 `json:"version"`
+
+	// Warnings What would work better, though nothing stops it working; not settable
+	Warnings []FieldErrorResponseDto `json:"warnings"`
+}
+
+// AgentResourceResponseDtoManagedBy Where the team changes it. The app can only pause and resume one that Terraform manages
+//
+// Example: app
+type AgentResourceResponseDtoManagedBy string
+
+// AgentRoutineResponseDto defines model for AgentRoutineResponseDto.
+type AgentRoutineResponseDto struct {
+	// Cron When it starts; null for one that an event starts
+	//
+	// Example: 0 8 * * 1-5
+	Cron *string `json:"cron"`
+
+	// Instruction Example: Read the incidents that ended since last time.
+	Instruction string `json:"instruction"`
+
+	// Key Example: shared-causes
+	Key string `json:"key"`
+
+	// Match What the event must say, by field
+	//
+	// Example: {}
+	Match map[string]string `json:"match"`
+
+	// On The event that starts it, as in github.checks.failed; null for one with a schedule
+	On *string `json:"on"`
+
+	// Timezone The time zone of its schedule
+	//
+	// Example: Europe/Luxembourg
+	Timezone *string `json:"timezone"`
+}
+
+// AgentTasksResponseDto defines model for AgentTasksResponseDto.
+type AgentTasksResponseDto struct {
+	// File Whether it starts tasks on those lines by itself or proposes them. On other lines it always proposes them
+	//
+	// Example: automatic
+	File AgentTasksResponseDtoFile `json:"file"`
+
+	// Lines The keys of the lines it may start tasks on by itself
+	//
+	// Example: ["delivery"]
+	Lines []string `json:"lines"`
+
+	// MaxOpen How many tasks that it started may be open at once
+	//
+	// Example: 2
+	MaxOpen float32 `json:"maxOpen"`
+}
+
+// AgentTasksResponseDtoFile Whether it starts tasks on those lines by itself or proposes them. On other lines it always proposes them
+//
+// Example: automatic
+type AgentTasksResponseDtoFile string
+
 // ApiSpecResponseDto defines model for ApiSpecResponseDto.
 type ApiSpecResponseDto struct {
 	// Hash The sha256 of the spec that Spotlight last fetched. It does not change when a later fetch fails. It is null when Spotlight never fetched the spec
@@ -2385,7 +2957,9 @@ type HookDefinitionRequestDto struct {
 	// Vars Example: {"migrations":"db/migrations/"}
 	Vars *map[string]string `json:"vars,omitempty"`
 
-	// When Example: event.changed.exists(path, path.startsWith(vars.migrations))
+	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
+	//
+	// Example: event.changed.exists(path, path.startsWith(vars.migrations))
 	When *string `json:"when,omitempty"`
 }
 
@@ -2402,7 +2976,7 @@ type HookMatchDto struct {
 	// Example: ["delivery"]
 	Lines []string `json:"lines"`
 
-	// Paths Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged
+	// Paths Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged. db/ and db/** match db and everything in it. **/*.sql matches in every folder, also at the root. A file that moved counts under both its paths. The hook also fires when GitHub names so many files that some may be missing
 	//
 	// Example: ["db/migrations/**"]
 	Paths []string `json:"paths"`
@@ -2546,7 +3120,7 @@ type HookResourceResponseDto struct {
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
 
-	// When A CEL condition the event must meet, besides match
+	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
 	//
 	// Example: event.changed.size() > 0
 	When *string `json:"when,omitempty"`
@@ -2875,7 +3449,7 @@ type OidcTrustResourceResponseDto struct {
 	// Example: ["configure","secrets"]
 	Scopes []OidcTrustResourceResponseDtoScopes `json:"scopes"`
 
-	// Subject The subject the workload’s token must carry; * matches any run of characters
+	// Subject The subject the workload’s token must carry. * matches any run of characters, and one owner must stand in full before it, as in organization:acme:*
 	//
 	// Example: repo:acme/platform:ref:refs/heads/main
 	Subject string `json:"subject"`
@@ -2950,7 +3524,7 @@ type ProblemResponseDto struct {
 	// Example: 4
 	CurrentVersion *float32 `json:"currentVersion,omitempty"`
 
-	// Detail Example: The integration changed since you read it. Please send the current version as If-Match. Current version: 4
+	// Detail Example: This integration has changed. Reload it and set If-Match to the new ETag. Current version: 4
 	Detail string `json:"detail"`
 
 	// Errors Each field that is wrong, when the request was invalid
@@ -2964,10 +3538,12 @@ type ProblemResponseDto struct {
 	// Status Example: 409
 	Status float32 `json:"status"`
 
-	// Title Example: The integration changed since it was read
+	// Title Human-readable summary. The wording can change.
+	//
+	// Example: The integration changed since it was read
 	Title string `json:"title"`
 
-	// Type What kind of problem it is; stable, safe to branch on
+	// Type Stable problem identifier. Use this field for programmatic error handling.
 	//
 	// Example: urn:spotlight:problem:version-conflict
 	Type string `json:"type"`
@@ -3147,7 +3723,7 @@ type SecretResourceResponseDto struct {
 	// Example: core/linear
 	Address string `json:"address"`
 
-	// Bindings The only hosts the secret is ever sent to, and how; a request anywhere else goes without it
+	// Bindings The only hosts the secret is ever sent to, and how; a request anywhere else goes without it. Spotlight sends the secret only over https on port 443.
 	Bindings []SecretBindingResponseDto `json:"bindings"`
 
 	// Id Issued by Spotlight when the resource is created, and never changed
@@ -3484,6 +4060,132 @@ type ListExpressionPositionsParams struct {
 
 // ListExpressionPositionsParamsSpotlightApiVersion defines parameters for ListExpressionPositions.
 type ListExpressionPositionsParamsSpotlightApiVersion string
+
+// DeleteAgentParams defines parameters for DeleteAgent.
+type DeleteAgentParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *DeleteAgentParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IfMatch The ETag of the version this write was based on; a write to any other version fails with 409
+	IfMatch string `json:"If-Match"`
+}
+
+// DeleteAgentParamsSpotlightApiVersion defines parameters for DeleteAgent.
+type DeleteAgentParamsSpotlightApiVersion string
+
+// ReadAgentParams defines parameters for ReadAgent.
+type ReadAgentParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ReadAgentParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ReadAgentParamsSpotlightApiVersion defines parameters for ReadAgent.
+type ReadAgentParamsSpotlightApiVersion string
+
+// UpdateAgentJSONBody defines body for UpdateAgent for application/json ContentType.
+type UpdateAgentJSONBody struct {
+	// Avatar Left out, the agent keeps the one it has, or gets one that no other agent of the team has
+	Avatar *struct {
+		// Color Example: amber
+		Color UpdateAgentJSONBodyAvatarColor `json:"color"`
+
+		// Shape Example: flower
+		Shape UpdateAgentJSONBodyAvatarShape `json:"shape"`
+	} `json:"avatar"`
+
+	// Effort Example: high
+	Effort *UpdateAgentJSONBodyEffort `json:"effort"`
+
+	// Harness Left out, the agent keeps the one it has, or gets the first one that the team can use
+	//
+	// Example: claude-code
+	Harness *string `json:"harness"`
+
+	// Key Immutable: changing it means replacing the agent
+	//
+	// Example: juno
+	Key string `json:"key"`
+
+	// Model Example: claude-opus-5-5
+	Model          *string `json:"model"`
+	MonthlyCeiling *int    `json:"monthlyCeiling,omitempty"`
+
+	// Name One word that starts with a letter, of at most 24 characters. No other agent in the workspace may have it
+	//
+	// Example: Juno
+	Name string `json:"name"`
+
+	// Prompt Example: Ask before you change the CI setup.
+	Prompt *string `json:"prompt,omitempty"`
+
+	// Repositories Left out, it may use every repository of its team
+	//
+	// Example: ["acme/api"]
+	Repositories *[]string `json:"repositories"`
+
+	// Role Example: Fixes flaky tests
+	Role     *string `json:"role,omitempty"`
+	Routines *[]struct {
+		// Cron Example: 0 8 * * 1-5
+		Cron *string `json:"cron,omitempty"`
+
+		// Instruction Example: Read the incidents that ended since last time.
+		Instruction string `json:"instruction"`
+
+		// Key Example: shared-causes
+		Key   string             `json:"key"`
+		Match *map[string]string `json:"match,omitempty"`
+
+		// On Example: github.checks.failed
+		On       *string `json:"on,omitempty"`
+		Timezone *string `json:"timezone,omitempty"`
+	} `json:"routines,omitempty"`
+	Tasks *struct {
+		File *UpdateAgentJSONBodyTasksFile `json:"file,omitempty"`
+
+		// Lines Example: ["delivery"]
+		Lines   *[]string `json:"lines,omitempty"`
+		MaxOpen *int      `json:"maxOpen,omitempty"`
+	} `json:"tasks,omitempty"`
+
+	// Tools Integrations, with all their tools, or single tools. It may use no others
+	//
+	// Example: ["sentry.list-issues"]
+	Tools *[]string `json:"tools,omitempty"`
+}
+
+// UpdateAgentParams defines parameters for UpdateAgent.
+type UpdateAgentParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *UpdateAgentParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IfMatch The ETag of the version this write was based on; a write to any other version fails with 409
+	IfMatch string `json:"If-Match"`
+}
+
+// UpdateAgentParamsSpotlightApiVersion defines parameters for UpdateAgent.
+type UpdateAgentParamsSpotlightApiVersion string
+
+// UpdateAgentJSONBodyAvatarColor defines model for UpdateAgentJSONBody.Avatar.Color.
+type UpdateAgentJSONBodyAvatarColor string
+
+// UpdateAgentJSONBodyAvatarShape defines model for UpdateAgentJSONBody.Avatar.Shape.
+type UpdateAgentJSONBodyAvatarShape string
+
+// UpdateAgentJSONBodyEffort defines model for UpdateAgentJSONBody.Effort.
+type UpdateAgentJSONBodyEffort string
+
+// UpdateAgentJSONBodyTasksFile defines model for UpdateAgentJSONBody.Tasks.File.
+type UpdateAgentJSONBodyTasksFile string
 
 // DeleteEgressParams defines parameters for DeleteEgress.
 type DeleteEgressParams struct {
@@ -4306,6 +5008,105 @@ type UpdateTeamParams struct {
 // UpdateTeamParamsSpotlightApiVersion defines parameters for UpdateTeam.
 type UpdateTeamParamsSpotlightApiVersion string
 
+// CreateAgentJSONBody defines body for CreateAgent for application/json ContentType.
+type CreateAgentJSONBody struct {
+	// Avatar Left out, the agent keeps the one it has, or gets one that no other agent of the team has
+	Avatar *struct {
+		// Color Example: amber
+		Color CreateAgentJSONBodyAvatarColor `json:"color"`
+
+		// Shape Example: flower
+		Shape CreateAgentJSONBodyAvatarShape `json:"shape"`
+	} `json:"avatar"`
+
+	// Effort Example: high
+	Effort *CreateAgentJSONBodyEffort `json:"effort"`
+
+	// Harness Left out, the agent keeps the one it has, or gets the first one that the team can use
+	//
+	// Example: claude-code
+	Harness *string `json:"harness"`
+
+	// Key Immutable: changing it means replacing the agent
+	//
+	// Example: juno
+	Key string `json:"key"`
+
+	// Model Example: claude-opus-5-5
+	Model          *string `json:"model"`
+	MonthlyCeiling *int    `json:"monthlyCeiling,omitempty"`
+
+	// Name One word that starts with a letter, of at most 24 characters. No other agent in the workspace may have it
+	//
+	// Example: Juno
+	Name string `json:"name"`
+
+	// Prompt Example: Ask before you change the CI setup.
+	Prompt *string `json:"prompt,omitempty"`
+
+	// Repositories Left out, it may use every repository of its team
+	//
+	// Example: ["acme/api"]
+	Repositories *[]string `json:"repositories"`
+
+	// Role Example: Fixes flaky tests
+	Role     *string `json:"role,omitempty"`
+	Routines *[]struct {
+		// Cron Example: 0 8 * * 1-5
+		Cron *string `json:"cron,omitempty"`
+
+		// Instruction Example: Read the incidents that ended since last time.
+		Instruction string `json:"instruction"`
+
+		// Key Example: shared-causes
+		Key   string             `json:"key"`
+		Match *map[string]string `json:"match,omitempty"`
+
+		// On Example: github.checks.failed
+		On       *string `json:"on,omitempty"`
+		Timezone *string `json:"timezone,omitempty"`
+	} `json:"routines,omitempty"`
+	Tasks *struct {
+		File *CreateAgentJSONBodyTasksFile `json:"file,omitempty"`
+
+		// Lines Example: ["delivery"]
+		Lines   *[]string `json:"lines,omitempty"`
+		MaxOpen *int      `json:"maxOpen,omitempty"`
+	} `json:"tasks,omitempty"`
+
+	// Tools Integrations, with all their tools, or single tools. It may use no others
+	//
+	// Example: ["sentry.list-issues"]
+	Tools *[]string `json:"tools,omitempty"`
+}
+
+// CreateAgentParams defines parameters for CreateAgent.
+type CreateAgentParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *CreateAgentParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+
+	// IdempotencyKey Unique per create; a retry with the same key and body returns the resource that the first attempt created, and creates nothing more
+	IdempotencyKey string `json:"Idempotency-Key"`
+}
+
+// CreateAgentParamsSpotlightApiVersion defines parameters for CreateAgent.
+type CreateAgentParamsSpotlightApiVersion string
+
+// CreateAgentJSONBodyAvatarColor defines model for CreateAgentJSONBody.Avatar.Color.
+type CreateAgentJSONBodyAvatarColor string
+
+// CreateAgentJSONBodyAvatarShape defines model for CreateAgentJSONBody.Avatar.Shape.
+type CreateAgentJSONBodyAvatarShape string
+
+// CreateAgentJSONBodyEffort defines model for CreateAgentJSONBody.Effort.
+type CreateAgentJSONBodyEffort string
+
+// CreateAgentJSONBodyTasksFile defines model for CreateAgentJSONBody.Tasks.File.
+type CreateAgentJSONBodyTasksFile string
+
 // CreateHarnessProfileJSONBody defines body for CreateHarnessProfile for application/json ContentType.
 type CreateHarnessProfileJSONBody struct {
 	// Env Environment variables that the runs of this profile get, each the real value of a workspace secret, as in GITHUB_APP_PRIVATE_KEY = DEV_GITHUB_APP_KEY. The agent and every process in the sandbox can read the value, so name only secrets made for this. Each secret must have sandbox = "env". The runner sets PATH, HOME, USER, LOGNAME, SHELL, TERM, COLORTERM, the SPOTLIGHT_ variables, the proxy variables and the CA variables, so these are refused, in any case. A variable that a harness sets itself, such as ANTHROPIC_API_KEY, and TRACEPARENT, which the harness command sets on every run, are refused too.
@@ -4706,6 +5507,33 @@ type UpdateWorkspaceParams struct {
 
 // UpdateWorkspaceParamsSpotlightApiVersion defines parameters for UpdateWorkspace.
 type UpdateWorkspaceParamsSpotlightApiVersion string
+
+// ListAgentsParams defines parameters for ListAgents.
+type ListAgentsParams struct {
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ListAgentsParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ListAgentsParamsSpotlightApiVersion defines parameters for ListAgents.
+type ListAgentsParamsSpotlightApiVersion string
+
+// ImportAgentParams defines parameters for ImportAgent.
+type ImportAgentParams struct {
+	// Address The agent's address within the workspace
+	Address any `form:"address" json:"address"`
+
+	// SpotlightApiVersion The API version the client was written against; every response names the version that it uses
+	SpotlightApiVersion *ImportAgentParamsSpotlightApiVersion `json:"Spotlight-Api-Version,omitempty"`
+
+	// SpotlightClient Who is calling, recorded against every configuration change: terraform-provider/<version>, cli/<version> or web; anything else is recorded as unknown
+	SpotlightClient *string `json:"Spotlight-Client,omitempty"`
+}
+
+// ImportAgentParamsSpotlightApiVersion defines parameters for ImportAgent.
+type ImportAgentParamsSpotlightApiVersion string
 
 // ListEgressesParams defines parameters for ListEgresses.
 type ListEgressesParams struct {
@@ -5387,6 +6215,9 @@ type ImportWorkspaceRunnersParamsSpotlightApiVersion string
 // CheckExpressionJSONRequestBody defines body for CheckExpression for application/json ContentType.
 type CheckExpressionJSONRequestBody = CheckExpressionRequestDto
 
+// UpdateAgentJSONRequestBody defines body for UpdateAgent for application/json ContentType.
+type UpdateAgentJSONRequestBody UpdateAgentJSONBody
+
 // UpdateEgressJSONRequestBody defines body for UpdateEgress for application/json ContentType.
 type UpdateEgressJSONRequestBody UpdateEgressJSONBody
 
@@ -5425,6 +6256,9 @@ type UpdateTeamJudgeJSONRequestBody UpdateTeamJudgeJSONBody
 
 // UpdateTeamJSONRequestBody defines body for UpdateTeam for application/json ContentType.
 type UpdateTeamJSONRequestBody UpdateTeamJSONBody
+
+// CreateAgentJSONRequestBody defines body for CreateAgent for application/json ContentType.
+type CreateAgentJSONRequestBody CreateAgentJSONBody
 
 // CreateHarnessProfileJSONRequestBody defines body for CreateHarnessProfile for application/json ContentType.
 type CreateHarnessProfileJSONRequestBody CreateHarnessProfileJSONBody
@@ -5716,6 +6550,30 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/expressions/positions (the `ListExpressionPositions` operationId).
 	ListExpressionPositions(ctx context.Context, params *ListExpressionPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteAgent Delete an agent
+	//
+	// Corresponds with DELETE /v1/resources/agents/{id} (the `DeleteAgent` operationId).
+	DeleteAgent(ctx context.Context, id string, params *DeleteAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReadAgent Read an agent
+	//
+	// Corresponds with GET /v1/resources/agents/{id} (the `ReadAgent` operationId).
+	ReadAgent(ctx context.Context, id string, params *ReadAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAgentWithBody Replace an agent’s settings; Terraform manages one that was added in the app from then on
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+	UpdateAgentWithBody(ctx context.Context, id string, params *UpdateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAgent Replace an agent’s settings; Terraform manages one that was added in the app from then on
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+	UpdateAgent(ctx context.Context, id string, params *UpdateAgentParams, body UpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteEgress Delete an egress that no runner pool names
 	//
 	// Corresponds with DELETE /v1/resources/egresses/{id} (the `DeleteEgress` operationId).
@@ -5884,7 +6742,7 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/resources/oidc-trusts/{id} (the `UpdateOidcTrust` operationId).
 	UpdateOidcTrust(ctx context.Context, id string, params *UpdateOidcTrustParams, body UpdateOidcTrustJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteRunnerPool Delete a runner pool. Runs that its runners already have a lease on continue until they end
+	// DeleteRunnerPool Delete a runner pool. Runs that its runners already have a lease on continue until they end, except on its hosts: a host stops the runs on it, and each gets a next attempt if it has one left
 	//
 	// Corresponds with DELETE /v1/resources/runner-pools/{id} (the `DeleteRunnerPool` operationId).
 	DeleteRunnerPool(ctx context.Context, id string, params *DeleteRunnerPoolParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6027,6 +6885,20 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/resources/teams/{id} (the `UpdateTeam` operationId).
 	UpdateTeam(ctx context.Context, id string, params *UpdateTeamParams, body UpdateTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgentWithBody Create an agent of a team
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+	CreateAgentWithBody(ctx context.Context, teamId string, params *CreateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgent Create an agent of a team
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+	CreateAgent(ctx context.Context, teamId string, params *CreateAgentParams, body CreateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateHarnessProfileWithBody Create a harness profile for a team
 	//
@@ -6211,6 +7083,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/resources/workspaces/{id} (the `UpdateWorkspace` operationId).
 	UpdateWorkspace(ctx context.Context, id string, params *UpdateWorkspaceParams, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAgents List every agent in a workspace, across its teams
+	//
+	// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents (the `ListAgents` operationId).
+	ListAgents(ctx context.Context, workspaceId string, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ImportAgent Find the agent at an address in a workspace, to import it
+	//
+	// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents/import (the `ImportAgent` operationId).
+	ImportAgent(ctx context.Context, workspaceId string, params *ImportAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListEgresses List every egress in a workspace
 	//
@@ -6504,6 +7386,70 @@ func (c *Client) CheckExpression(ctx context.Context, params *CheckExpressionPar
 // Corresponds with GET /v1/expressions/positions (the `ListExpressionPositions` operationId).
 func (c *Client) ListExpressionPositions(ctx context.Context, params *ListExpressionPositionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListExpressionPositionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAgent Delete an agent
+//
+// Corresponds with DELETE /v1/resources/agents/{id} (the `DeleteAgent` operationId).
+func (c *Client) DeleteAgent(ctx context.Context, id string, params *DeleteAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAgentRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReadAgent Read an agent
+//
+// Corresponds with GET /v1/resources/agents/{id} (the `ReadAgent` operationId).
+func (c *Client) ReadAgent(ctx context.Context, id string, params *ReadAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadAgentRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAgentWithBody Replace an agent’s settings; Terraform manages one that was added in the app from then on
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+func (c *Client) UpdateAgentWithBody(ctx context.Context, id string, params *UpdateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAgentRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAgent Replace an agent’s settings; Terraform manages one that was added in the app from then on
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+func (c *Client) UpdateAgent(ctx context.Context, id string, params *UpdateAgentParams, body UpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAgentRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6962,7 +7908,7 @@ func (c *Client) UpdateOidcTrust(ctx context.Context, id string, params *UpdateO
 	return c.Client.Do(req)
 }
 
-// DeleteRunnerPool Delete a runner pool. Runs that its runners already have a lease on continue until they end
+// DeleteRunnerPool Delete a runner pool. Runs that its runners already have a lease on continue until they end, except on its hosts: a host stops the runs on it, and each gets a next attempt if it has one left
 //
 // Corresponds with DELETE /v1/resources/runner-pools/{id} (the `DeleteRunnerPool` operationId).
 func (c *Client) DeleteRunnerPool(ctx context.Context, id string, params *DeleteRunnerPoolParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7336,6 +8282,40 @@ func (c *Client) UpdateTeamWithBody(ctx context.Context, id string, params *Upda
 // Corresponds with PUT /v1/resources/teams/{id} (the `UpdateTeam` operationId).
 func (c *Client) UpdateTeam(ctx context.Context, id string, params *UpdateTeamParams, body UpdateTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateTeamRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgentWithBody Create an agent of a team
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+func (c *Client) CreateAgentWithBody(ctx context.Context, teamId string, params *CreateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentRequestWithBody(c.Server, teamId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgent Create an agent of a team
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+func (c *Client) CreateAgent(ctx context.Context, teamId string, params *CreateAgentParams, body CreateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentRequest(c.Server, teamId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7800,6 +8780,36 @@ func (c *Client) UpdateWorkspaceWithBody(ctx context.Context, id string, params 
 // Corresponds with PUT /v1/resources/workspaces/{id} (the `UpdateWorkspace` operationId).
 func (c *Client) UpdateWorkspace(ctx context.Context, id string, params *UpdateWorkspaceParams, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateWorkspaceRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAgents List every agent in a workspace, across its teams
+//
+// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents (the `ListAgents` operationId).
+func (c *Client) ListAgents(ctx context.Context, workspaceId string, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAgentsRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ImportAgent Find the agent at an address in a workspace, to import it
+//
+// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents/import (the `ImportAgent` operationId).
+func (c *Client) ImportAgent(ctx context.Context, workspaceId string, params *ImportAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewImportAgentRequest(c.Server, workspaceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8615,6 +9625,217 @@ func NewListExpressionPositionsRequest(server string, params *ListExpressionPosi
 
 			req.Header.Set("Spotlight-Client", headerParam1)
 		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteAgentRequest constructs an http.Request for the DeleteAgent method
+func NewDeleteAgentRequest(server string, id string, params *DeleteAgentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/resources/agents/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "If-Match", params.IfMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("If-Match", headerParam2)
+
+	}
+
+	return req, nil
+}
+
+// NewReadAgentRequest constructs an http.Request for the ReadAgent method
+func NewReadAgentRequest(server string, id string, params *ReadAgentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/resources/agents/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateAgentRequest calls the generic UpdateAgent builder with application/json body
+func NewUpdateAgentRequest(server string, id string, params *UpdateAgentParams, body UpdateAgentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAgentRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewUpdateAgentRequestWithBody constructs an http.Request for the UpdateAgent method, with any body, and a specified content type
+func NewUpdateAgentRequestWithBody(server string, id string, params *UpdateAgentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/resources/agents/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "If-Match", params.IfMatch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("If-Match", headerParam2)
 
 	}
 
@@ -11375,6 +12596,88 @@ func NewUpdateTeamRequestWithBody(server string, id string, params *UpdateTeamPa
 	return req, nil
 }
 
+// NewCreateAgentRequest calls the generic CreateAgent builder with application/json body
+func NewCreateAgentRequest(server string, teamId string, params *CreateAgentParams, body CreateAgentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAgentRequestWithBody(server, teamId, params, "application/json", bodyReader)
+}
+
+// NewCreateAgentRequestWithBody constructs an http.Request for the CreateAgent method, with any body, and a specified content type
+func NewCreateAgentRequestWithBody(server string, teamId string, params *CreateAgentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "teamId", teamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/resources/teams/" + pathParam0 + "/agents"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+		var headerParam2 string
+
+		headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Idempotency-Key", headerParam2)
+
+	}
+
+	return req, nil
+}
+
 // NewCreateHarnessProfileRequest calls the generic CreateHarnessProfile builder with application/json body
 func NewCreateHarnessProfileRequest(server string, teamId string, params *CreateHarnessProfileParams, body CreateHarnessProfileJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -12657,6 +13960,153 @@ func NewUpdateWorkspaceRequestWithBody(server string, id string, params *UpdateW
 		}
 
 		req.Header.Set("If-Match", headerParam2)
+
+	}
+
+	return req, nil
+}
+
+// NewListAgentsRequest constructs an http.Request for the ListAgents method
+func NewListAgentsRequest(server string, workspaceId string, params *ListAgentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/resources/workspaces/" + pathParam0 + "/agents"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewImportAgentRequest constructs an http.Request for the ImportAgent method
+func NewImportAgentRequest(server string, workspaceId string, params *ImportAgentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspaceId", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/v1/resources/workspaces/" + pathParam0 + "/agents/import"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Address != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "address", params.Address, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.SpotlightApiVersion != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Api-Version", *params.SpotlightApiVersion, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Api-Version", headerParam0)
+		}
+
+		if params.SpotlightClient != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Spotlight-Client", *params.SpotlightClient, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Spotlight-Client", headerParam1)
+		}
 
 	}
 
@@ -15400,6 +16850,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/expressions/positions (the `ListExpressionPositions` operationId).
 	ListExpressionPositionsWithResponse(ctx context.Context, params *ListExpressionPositionsParams, reqEditors ...RequestEditorFn) (*ListExpressionPositionsResponse, error)
 
+	// DeleteAgentWithResponse Delete an agent
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/resources/agents/{id} (the `DeleteAgent` operationId).
+	DeleteAgentWithResponse(ctx context.Context, id string, params *DeleteAgentParams, reqEditors ...RequestEditorFn) (*DeleteAgentResponse, error)
+
+	// ReadAgentWithResponse Read an agent
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/agents/{id} (the `ReadAgent` operationId).
+	ReadAgentWithResponse(ctx context.Context, id string, params *ReadAgentParams, reqEditors ...RequestEditorFn) (*ReadAgentResponse, error)
+
+	// UpdateAgentWithBodyWithResponse Replace an agent’s settings; Terraform manages one that was added in the app from then on
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+	UpdateAgentWithBodyWithResponse(ctx context.Context, id string, params *UpdateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentResponse, error)
+
+	// UpdateAgentWithResponse Replace an agent’s settings; Terraform manages one that was added in the app from then on
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+	UpdateAgentWithResponse(ctx context.Context, id string, params *UpdateAgentParams, body UpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAgentResponse, error)
+
 	// DeleteEgressWithResponse Delete an egress that no runner pool names
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -15596,7 +17074,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/resources/oidc-trusts/{id} (the `UpdateOidcTrust` operationId).
 	UpdateOidcTrustWithResponse(ctx context.Context, id string, params *UpdateOidcTrustParams, body UpdateOidcTrustJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateOidcTrustResponse, error)
 
-	// DeleteRunnerPoolWithResponse Delete a runner pool. Runs that its runners already have a lease on continue until they end
+	// DeleteRunnerPoolWithResponse Delete a runner pool. Runs that its runners already have a lease on continue until they end, except on its hosts: a host stops the runs on it, and each gets a next attempt if it has one left
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -15763,6 +17241,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/resources/teams/{id} (the `UpdateTeam` operationId).
 	UpdateTeamWithResponse(ctx context.Context, id string, params *UpdateTeamParams, body UpdateTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTeamResponse, error)
+
+	// CreateAgentWithBodyWithResponse Create an agent of a team
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+	CreateAgentWithBodyWithResponse(ctx context.Context, teamId string, params *CreateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentResponse, error)
+
+	// CreateAgentWithResponse Create an agent of a team
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+	CreateAgentWithResponse(ctx context.Context, teamId string, params *CreateAgentParams, body CreateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentResponse, error)
 
 	// CreateHarnessProfileWithBodyWithResponse Create a harness profile for a team
 	//
@@ -15959,6 +17451,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/resources/workspaces/{id} (the `UpdateWorkspace` operationId).
 	UpdateWorkspaceWithResponse(ctx context.Context, id string, params *UpdateWorkspaceParams, body UpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceResponse, error)
+
+	// ListAgentsWithResponse List every agent in a workspace, across its teams
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents (the `ListAgents` operationId).
+	ListAgentsWithResponse(ctx context.Context, workspaceId string, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error)
+
+	// ImportAgentWithResponse Find the agent at an address in a workspace, to import it
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents/import (the `ImportAgent` operationId).
+	ImportAgentWithResponse(ctx context.Context, workspaceId string, params *ImportAgentParams, reqEditors ...RequestEditorFn) (*ImportAgentResponse, error)
 
 	// ListEgressesWithResponse List every egress in a workspace
 	//
@@ -16387,6 +17893,248 @@ func (r ListExpressionPositionsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListExpressionPositionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ProblemResponseDto
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ProblemResponseDto
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ProblemResponseDto
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ProblemResponseDto
+	// ApplicationproblemJSON428 the response for an HTTP 428 `application/problem+json` response
+	ApplicationproblemJSON428 *ProblemResponseDto
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DeleteAgentResponse) GetApplicationproblemJSON400() *ProblemResponseDto {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteAgentResponse) GetApplicationproblemJSON401() *ProblemResponseDto {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteAgentResponse) GetApplicationproblemJSON403() *ProblemResponseDto {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteAgentResponse) GetApplicationproblemJSON404() *ProblemResponseDto {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteAgentResponse) GetApplicationproblemJSON409() *ProblemResponseDto {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON428 returns the response for an HTTP 428 `application/problem+json` response
+func (r DeleteAgentResponse) GetApplicationproblemJSON428() *ProblemResponseDto {
+	return r.ApplicationproblemJSON428
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ReadAgentResponse200Headers the declared response headers of an HTTP 200 response for ReadAgent
+type ReadAgentResponse200Headers struct {
+	ETag *string
+}
+
+type ReadAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentResourceResponseDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ProblemResponseDto
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ProblemResponseDto
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ReadAgentResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadAgentResponse) GetJSON200() *AgentResourceResponseDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ReadAgentResponse) GetApplicationproblemJSON400() *ProblemResponseDto {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ReadAgentResponse) GetApplicationproblemJSON401() *ProblemResponseDto {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ReadAgentResponse) GetApplicationproblemJSON404() *ProblemResponseDto {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// UpdateAgentResponse200Headers the declared response headers of an HTTP 200 response for UpdateAgent
+type UpdateAgentResponse200Headers struct {
+	ETag *string
+}
+
+type UpdateAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentResourceResponseDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ProblemResponseDto
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ProblemResponseDto
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ProblemResponseDto
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ProblemResponseDto
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *ProblemResponseDto
+	// ApplicationproblemJSON428 the response for an HTTP 428 `application/problem+json` response
+	ApplicationproblemJSON428 *ProblemResponseDto
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *UpdateAgentResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAgentResponse) GetJSON200() *AgentResourceResponseDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON400() *ProblemResponseDto {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON401() *ProblemResponseDto {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON403() *ProblemResponseDto {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON404() *ProblemResponseDto {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON409() *ProblemResponseDto {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON422() *ProblemResponseDto {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON428 returns the response for an HTTP 428 `application/problem+json` response
+func (r UpdateAgentResponse) GetApplicationproblemJSON428() *ProblemResponseDto {
+	return r.ApplicationproblemJSON428
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAgentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -19539,6 +21287,97 @@ func (r UpdateTeamResponse) ContentType() string {
 	return ""
 }
 
+// CreateAgentResponse201Headers the declared response headers of an HTTP 201 response for CreateAgent
+type CreateAgentResponse201Headers struct {
+	ETag               *string
+	IdempotentReplayed *string
+}
+
+type CreateAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AgentResourceResponseDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ProblemResponseDto
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *ProblemResponseDto
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ProblemResponseDto
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *ProblemResponseDto
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *ProblemResponseDto
+	// Headers201 the parsed response headers for an HTTP 201 response
+	Headers201 *CreateAgentResponse201Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateAgentResponse) GetJSON201() *AgentResourceResponseDto {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateAgentResponse) GetApplicationproblemJSON400() *ProblemResponseDto {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateAgentResponse) GetApplicationproblemJSON401() *ProblemResponseDto {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateAgentResponse) GetApplicationproblemJSON403() *ProblemResponseDto {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateAgentResponse) GetApplicationproblemJSON404() *ProblemResponseDto {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateAgentResponse) GetApplicationproblemJSON409() *ProblemResponseDto {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateAgentResponse) GetApplicationproblemJSON422() *ProblemResponseDto {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // CreateHarnessProfileResponse201Headers the declared response headers of an HTTP 201 response for CreateHarnessProfile
 type CreateHarnessProfileResponse201Headers struct {
 	ETag               *string
@@ -20931,6 +22770,137 @@ func (r UpdateWorkspaceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateWorkspaceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAgentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentResourceListResponseDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ProblemResponseDto
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ProblemResponseDto
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAgentsResponse) GetJSON200() *AgentResourceListResponseDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListAgentsResponse) GetApplicationproblemJSON400() *ProblemResponseDto {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListAgentsResponse) GetApplicationproblemJSON401() *ProblemResponseDto {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListAgentsResponse) GetApplicationproblemJSON404() *ProblemResponseDto {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAgentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAgentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAgentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAgentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ImportAgentResponse200Headers the declared response headers of an HTTP 200 response for ImportAgent
+type ImportAgentResponse200Headers struct {
+	ETag *string
+}
+
+type ImportAgentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentResourceResponseDto
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ProblemResponseDto
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ProblemResponseDto
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *ProblemResponseDto
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ImportAgentResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ImportAgentResponse) GetJSON200() *AgentResourceResponseDto {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ImportAgentResponse) GetApplicationproblemJSON400() *ProblemResponseDto {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ImportAgentResponse) GetApplicationproblemJSON401() *ProblemResponseDto {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ImportAgentResponse) GetApplicationproblemJSON404() *ProblemResponseDto {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ImportAgentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ImportAgentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ImportAgentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ImportAgentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -23490,6 +25460,58 @@ func (c *ClientWithResponses) ListExpressionPositionsWithResponse(ctx context.Co
 	return ParseListExpressionPositionsResponse(rsp)
 }
 
+// DeleteAgentWithResponse Delete an agent
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/resources/agents/{id} (the `DeleteAgent` operationId).
+func (c *ClientWithResponses) DeleteAgentWithResponse(ctx context.Context, id string, params *DeleteAgentParams, reqEditors ...RequestEditorFn) (*DeleteAgentResponse, error) {
+	rsp, err := c.DeleteAgent(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAgentResponse(rsp)
+}
+
+// ReadAgentWithResponse Read an agent
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/agents/{id} (the `ReadAgent` operationId).
+func (c *ClientWithResponses) ReadAgentWithResponse(ctx context.Context, id string, params *ReadAgentParams, reqEditors ...RequestEditorFn) (*ReadAgentResponse, error) {
+	rsp, err := c.ReadAgent(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadAgentResponse(rsp)
+}
+
+// UpdateAgentWithBodyWithResponse Replace an agent’s settings; Terraform manages one that was added in the app from then on
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+func (c *ClientWithResponses) UpdateAgentWithBodyWithResponse(ctx context.Context, id string, params *UpdateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentResponse, error) {
+	rsp, err := c.UpdateAgentWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAgentResponse(rsp)
+}
+
+// UpdateAgentWithResponse Replace an agent’s settings; Terraform manages one that was added in the app from then on
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/resources/agents/{id} (the `UpdateAgent` operationId).
+func (c *ClientWithResponses) UpdateAgentWithResponse(ctx context.Context, id string, params *UpdateAgentParams, body UpdateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAgentResponse, error) {
+	rsp, err := c.UpdateAgent(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAgentResponse(rsp)
+}
+
 // DeleteEgressWithResponse Delete an egress that no runner pool names
 //
 // Returns a wrapper object for the known response body format(s).
@@ -23854,7 +25876,7 @@ func (c *ClientWithResponses) UpdateOidcTrustWithResponse(ctx context.Context, i
 	return ParseUpdateOidcTrustResponse(rsp)
 }
 
-// DeleteRunnerPoolWithResponse Delete a runner pool. Runs that its runners already have a lease on continue until they end
+// DeleteRunnerPoolWithResponse Delete a runner pool. Runs that its runners already have a lease on continue until they end, except on its hosts: a host stops the runs on it, and each gets a next attempt if it has one left
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -24164,6 +26186,32 @@ func (c *ClientWithResponses) UpdateTeamWithResponse(ctx context.Context, id str
 		return nil, err
 	}
 	return ParseUpdateTeamResponse(rsp)
+}
+
+// CreateAgentWithBodyWithResponse Create an agent of a team
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+func (c *ClientWithResponses) CreateAgentWithBodyWithResponse(ctx context.Context, teamId string, params *CreateAgentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentResponse, error) {
+	rsp, err := c.CreateAgentWithBody(ctx, teamId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentResponse(rsp)
+}
+
+// CreateAgentWithResponse Create an agent of a team
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/resources/teams/{teamId}/agents (the `CreateAgent` operationId).
+func (c *ClientWithResponses) CreateAgentWithResponse(ctx context.Context, teamId string, params *CreateAgentParams, body CreateAgentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentResponse, error) {
+	rsp, err := c.CreateAgent(ctx, teamId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentResponse(rsp)
 }
 
 // CreateHarnessProfileWithBodyWithResponse Create a harness profile for a team
@@ -24528,6 +26576,32 @@ func (c *ClientWithResponses) UpdateWorkspaceWithResponse(ctx context.Context, i
 		return nil, err
 	}
 	return ParseUpdateWorkspaceResponse(rsp)
+}
+
+// ListAgentsWithResponse List every agent in a workspace, across its teams
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents (the `ListAgents` operationId).
+func (c *ClientWithResponses) ListAgentsWithResponse(ctx context.Context, workspaceId string, params *ListAgentsParams, reqEditors ...RequestEditorFn) (*ListAgentsResponse, error) {
+	rsp, err := c.ListAgents(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAgentsResponse(rsp)
+}
+
+// ImportAgentWithResponse Find the agent at an address in a workspace, to import it
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/resources/workspaces/{workspaceId}/agents/import (the `ImportAgent` operationId).
+func (c *ClientWithResponses) ImportAgentWithResponse(ctx context.Context, workspaceId string, params *ImportAgentParams, reqEditors ...RequestEditorFn) (*ImportAgentResponse, error) {
+	rsp, err := c.ImportAgent(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseImportAgentResponse(rsp)
 }
 
 // ListEgressesWithResponse List every egress in a workspace
@@ -25191,6 +27265,218 @@ func ParseListExpressionPositionsResponse(rsp *http.Response) (*ListExpressionPo
 		}
 		response.ApplicationproblemJSON401 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAgentResponse parses an HTTP response from a DeleteAgentWithResponse call
+func ParseDeleteAgentResponse(rsp *http.Response) (*DeleteAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 428:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON428 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReadAgentResponse parses an HTTP response from a ReadAgentWithResponse call
+func ParseReadAgentResponse(rsp *http.Response) (*ReadAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentResourceResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ReadAgentResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAgentResponse parses an HTTP response from a UpdateAgentWithResponse call
+func ParseUpdateAgentResponse(rsp *http.Response) (*UpdateAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentResourceResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 428:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON428 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers UpdateAgentResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -27952,6 +30238,94 @@ func ParseUpdateTeamResponse(rsp *http.Response) (*UpdateTeamResponse, error) {
 	return response, nil
 }
 
+// ParseCreateAgentResponse parses an HTTP response from a CreateAgentWithResponse call
+func ParseCreateAgentResponse(rsp *http.Response) (*CreateAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AgentResourceResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers CreateAgentResponse201Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		response.Headers201 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseCreateHarnessProfileResponse parses an HTTP response from a CreateHarnessProfileWithResponse call
 func ParseCreateHarnessProfileResponse(rsp *http.Response) (*CreateHarnessProfileResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -29214,6 +31588,113 @@ func ParseUpdateWorkspaceResponse(rsp *http.Response) (*UpdateWorkspaceResponse,
 	switch {
 	case rsp.StatusCode == 200:
 		var headers UpdateWorkspaceResponse200Headers
+		if values := rsp.Header.Values("ETag"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ETag = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListAgentsResponse parses an HTTP response from a ListAgentsWithResponse call
+func ParseListAgentsResponse(rsp *http.Response) (*ListAgentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAgentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentResourceListResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseImportAgentResponse parses an HTTP response from a ImportAgentWithResponse call
+func ParseImportAgentResponse(rsp *http.Response) (*ImportAgentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ImportAgentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentResourceResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemResponseDto
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ImportAgentResponse200Headers
 		if values := rsp.Header.Values("ETag"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "ETag", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {

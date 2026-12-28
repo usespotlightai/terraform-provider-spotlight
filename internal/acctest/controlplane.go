@@ -101,6 +101,7 @@ func ControlPlaneAt(ctx context.Context, slug string) (ControlPlane, error) {
 type Keys struct {
 	Team, Line, Skill, Integration, Profile string
 	Hook                                    string
+	Agent, AgentName                        string
 	Secret, UnsetSecret                     string
 	Trust, Pool, PushPool                   string
 	Egress                                  string
@@ -119,6 +120,8 @@ func RandomKeys() Keys {
 		Integration: "tfacc" + suffix,
 		Profile:     "careful-" + suffix,
 		Hook:        "audit-" + suffix,
+		Agent:       "juno-" + suffix,
+		AgentName:   "Juno" + suffix,
 		Secret:      SecretPrefix + upper,
 		UnsetSecret: SecretPrefix + "UNSET_" + upper,
 		Trust:       KeyPrefix + "cluster-" + suffix,
@@ -237,6 +240,7 @@ func (cp ControlPlane) created(k Keys) []sweepable {
 
 	return []sweepable{
 		sweepableOf("hook", api.ImportHook, func(h client.Hook) client.Meta { return h.Meta }, api.DeleteHook, id, inTeam(k.Hook)),
+		sweepableOf("agent", api.ImportAgent, func(a client.Agent) client.Meta { return a.Meta }, api.DeleteAgent, id, inTeam(k.Agent)),
 		sweepableOf("line", api.ImportLine, func(l client.Line) client.Meta { return l.Meta }, api.DeleteLine, id, inTeam(k.Line)),
 		sweepableOf("memory set", api.ImportMemorySet, func(s client.MemorySet) client.Meta { return s.Meta }, api.DeleteMemorySet, id, inTeam(k.Line+"/implementation")),
 		sweepableOf("skill", api.ImportSkill, func(s client.Skill) client.Meta { return s.Meta }, api.DeleteSkill, id, inTeam(k.Skill)),

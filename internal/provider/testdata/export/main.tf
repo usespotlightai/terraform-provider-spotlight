@@ -511,3 +511,48 @@ resource "spotlight_harness_profile" "core_careful" {
     GITHUB_APP_PRIVATE_KEY = spotlight_secret.dev_github_app_key.name
   }
 }
+
+import {
+  to = spotlight_agent.core_juno
+  id = "00000000-0000-4000-8000-00000000a0a0/core/juno"
+}
+
+resource "spotlight_agent" "core_juno" {
+  team_id         = spotlight_team.core.id
+  key             = "juno"
+  name            = "Juno"
+  role            = "Fixes flaky tests"
+  prompt          = file("${path.module}/agents/core/juno.md")
+  harness         = "claude-code"
+  effort          = "high"
+  repositories    = ["acme/api"]
+  tools           = [spotlight_integration.core_linear.integration, "${spotlight_integration.core_linear.integration}.comment", "sentry"]
+  monthly_ceiling = 50
+
+  avatar {
+    shape = "clover"
+    color = "teal"
+  }
+
+  tasks {
+    lines    = [spotlight_line.core_delivery.key]
+    file     = "propose"
+    max_open = 3
+  }
+
+  routine {
+    key         = "morning"
+    cron        = "0 9 * * 1-5"
+    timezone    = "Europe/Luxembourg"
+    instruction = "Report the flaky tests of yesterday."
+  }
+
+  routine {
+    key = "red-main"
+    on  = "github.checks.failed"
+    match = {
+      branch = "main"
+    }
+    instruction = "Find the change that broke it."
+  }
+}

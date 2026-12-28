@@ -334,11 +334,12 @@ var kinds = map[string]string{
 	"hooks":             "hook",
 	"memory-sets":       "memory-set",
 	"team-judges":       "team-judge",
+	"agents":            "agent",
 }
 
 func ownerKind(kind string) string {
 	switch kind {
-	case "line", "skill", "integration", "harness-profile", "hook", "memory-set", "team-judge":
+	case "line", "skill", "integration", "harness-profile", "hook", "memory-set", "team-judge", "agent":
 		return "team"
 	default:
 		return "workspace"
@@ -497,6 +498,7 @@ func (s *Server) create(kind string) http.HandlerFunc {
 		fields, errs := normalized(kind, body)
 		errs = append(errs, s.unknownEgress(kind, owner, fields)...)
 		errs = append(errs, s.unknownProfile(kind, owner, fields)...)
+		errs = append(errs, s.settledAgent(kind, owner, nil, fields)...)
 		value, more := written(kind, nil, fields, body)
 		errs = append(errs, more...)
 		if len(errs) == 0 {
@@ -569,6 +571,7 @@ func (s *Server) update(kind string) http.HandlerFunc {
 
 		errs = append(errs, s.unknownEgress(kind, existing.owner, fields)...)
 		errs = append(errs, s.unknownProfile(kind, existing.owner, fields)...)
+		errs = append(errs, s.settledAgent(kind, existing.owner, existing, fields)...)
 		value, more := written(kind, existing, fields, body)
 		errs = append(errs, more...)
 		if len(errs) == 0 {
@@ -605,7 +608,7 @@ func (s *Server) remove(kind string) http.HandlerFunc {
 
 		var dependents []string
 		for _, each := range s.stored {
-			if each.owner == existing.id {
+			if each.owner == existing.id && !addedInApp(each) {
 				dependents = append(dependents, dependentName(each))
 			}
 		}
@@ -628,6 +631,11 @@ func (s *Server) remove(kind string) http.HandlerFunc {
 			return
 		}
 
+		for id, each := range s.stored {
+			if each.owner == existing.id {
+				delete(s.stored, id)
+			}
+		}
 		delete(s.stored, existing.id)
 		delete(s.writeOnly, existing.id)
 		s.revokeIssued(existing.id)
@@ -840,6 +848,7 @@ var fixedFields = map[string][]string{
 	"egress":          {"key"},
 	"oidc-trust":      {"key"},
 	"hook":            {"key"},
+	"agent":           {"key"},
 	"memory-set":      {"line", "station"},
 }
 
@@ -940,6 +949,10 @@ func (s *Server) bodyOf(stored *resource) map[string]any {
 
 	if stored.kind == "egress" && strings.HasPrefix(textOf(stored.fields["url"]), "http:") {
 		body["warnings"] = []any{warned("url", "is not https. Runners send their proxy credential to it. A production deployment does not provision runners that use it")}
+	}
+
+	if stored.kind == "agent" {
+		body["warnings"] = s.linesMissing(stored)
 	}
 
 	if stored.kind == "memory-set" {
