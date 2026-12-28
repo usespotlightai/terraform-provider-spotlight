@@ -3522,7 +3522,7 @@ type ProblemResponseDto struct {
 	// Example: 4
 	CurrentVersion *float32 `json:"currentVersion,omitempty"`
 
-	// Detail Example: The integration changed since you read it. Please send the current version as If-Match. Current version: 4
+	// Detail Example: This integration has changed. Reload it and set If-Match to the new ETag. Current version: 4
 	Detail string `json:"detail"`
 
 	// Errors Each field that is wrong, when the request was invalid
@@ -3536,10 +3536,12 @@ type ProblemResponseDto struct {
 	// Status Example: 409
 	Status float32 `json:"status"`
 
-	// Title Example: The integration changed since it was read
+	// Title Human-readable summary. The wording can change.
+	//
+	// Example: The integration changed since it was read
 	Title string `json:"title"`
 
-	// Type What kind of problem it is; stable, safe to branch on
+	// Type Stable problem identifier. Use this field for programmatic error handling.
 	//
 	// Example: urn:spotlight:problem:version-conflict
 	Type string `json:"type"`
