@@ -2957,7 +2957,9 @@ type HookDefinitionRequestDto struct {
 	// Vars Example: {"migrations":"db/migrations/"}
 	Vars *map[string]string `json:"vars,omitempty"`
 
-	// When Example: event.changed.exists(path, path.startsWith(vars.migrations))
+	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
+	//
+	// Example: event.changed.exists(path, path.startsWith(vars.migrations))
 	When *string `json:"when,omitempty"`
 }
 
@@ -2974,7 +2976,7 @@ type HookMatchDto struct {
 	// Example: ["delivery"]
 	Lines []string `json:"lines"`
 
-	// Paths Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged
+	// Paths Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged. db/ and db/** match db and everything in it. **/*.sql matches in every folder, also at the root. A file that moved counts under both its paths. The hook also fires when GitHub names so many files that some may be missing
 	//
 	// Example: ["db/migrations/**"]
 	Paths []string `json:"paths"`
@@ -3118,7 +3120,7 @@ type HookResourceResponseDto struct {
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
 
-	// When A CEL condition the event must meet, besides match
+	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
 	//
 	// Example: event.changed.size() > 0
 	When *string `json:"when,omitempty"`
