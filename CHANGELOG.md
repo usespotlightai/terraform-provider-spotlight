@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-rc.17](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.16...v0.1.0-rc.17) (2026-12-28)
+
+
+### Features
+
+* add spotlight_agent ([#119](https://github.com/usespotlightai/terraform-provider-spotlight/issues/119)) ([6ec7bba](https://github.com/usespotlightai/terraform-provider-spotlight/commit/6ec7bbaa362cae13c7194bc8118560111131f3a2))
+
 ## [0.1.0-rc.16](https://github.com/usespotlightai/terraform-provider-spotlight/compare/v0.1.0-rc.15...v0.1.0-rc.16) (2026-12-16)
 
 
