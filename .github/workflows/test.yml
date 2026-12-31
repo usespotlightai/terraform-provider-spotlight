@@ -23,7 +23,7 @@ jobs:
       - run: go vet ./...
       - name: Formatted
         run: make fmtcheck
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@v10
         with:
           version: v2.11
       - name: Client and docs are generated
