@@ -4216,7 +4216,7 @@
             "name": "version",
             "required": true,
             "in": "query",
-            "description": "The versions you accept, as Terraform writes a constraint; Spotlight returns the newest version that matches",
+            "description": "The versions you accept, written as a Terraform version constraint. Spotlight returns the newest version that matches. Unlike Terraform, ~> 1 stops below 2.0.0.",
             "schema": {
               "example": "~> 1.0"
             }
@@ -4337,7 +4337,7 @@
             "name": "version",
             "required": true,
             "in": "query",
-            "description": "The versions you accept, as Terraform writes a constraint; Spotlight returns the newest version that matches",
+            "description": "The versions you accept, written as a Terraform version constraint. Spotlight returns the newest version that matches. Unlike Terraform, ~> 1 stops below 2.0.0.",
             "schema": {
               "example": "~> 1.0"
             }
@@ -8955,6 +8955,7 @@
                   },
                   "routines": {
                     "type": "array",
+                    "description": "An agent can have 50 routines and follow-ups, those planned in the app included. One that has more already keeps them, but can’t get more",
                     "items": {
                       "type": "object",
                       "required": [
@@ -9391,6 +9392,7 @@
                   },
                   "routines": {
                     "type": "array",
+                    "description": "An agent can have 50 routines and follow-ups, those planned in the app included. One that has more already keeps them, but can’t get more",
                     "items": {
                       "type": "object",
                       "required": [
@@ -15515,6 +15517,7 @@
               "repositories": [],
               "warmSandboxes": 0,
               "defaultAssignee": "ada@example.com",
+              "defaultAgent": "juno",
               "stations": [
                 {
                   "key": "backlog",
@@ -17939,7 +17942,7 @@
             "example": [
               "db/migrations/**"
             ],
-            "description": "Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged. db/ and db/** match db and everything in it. **/*.sql matches in every folder, also at the root. A file that moved counts under both its paths. The hook also fires when GitHub names so many files that some may be missing",
+            "description": "Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged. db/ and db/** match db and everything in it. **/*.sql matches in every folder, also at the root. A file that moved counts under both its paths. The hook also fires when some of the files may be missing, for example because GitHub lists only so many",
             "type": "array",
             "items": {
               "type": "string"
@@ -18112,7 +18115,8 @@
               "task.opened",
               "task.moved"
             ],
-            "example": "pull-request.opening"
+            "example": "pull-request.opening",
+            "description": "The event the hook fires on. pull-request.opening fires before Spotlight opens a pull request, and again before a push that adds a file to the open pull request. event.pullRequest is empty when the pull request opens, and has its address on a later push. event.changed then has the files that the pull request changes after the push. The hook doesn’t fire for a push that adds no file, for a push straight to GitHub, or for a branch without a Spotlight task. Later pushes need a current runner: an older runner pushes without asking the hook."
           },
           "match": {
             "$ref": "#/components/schemas/HookMatchDto"
@@ -18120,7 +18124,7 @@
           "when": {
             "type": "string",
             "example": "event.changed.exists(path, path.startsWith(vars.migrations))",
-            "description": "A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional."
+            "description": "A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. It doesn’t count as met if a part that reads neither of the two makes the whole condition false whatever paths changed. So event.pullRequest == '' && (…) asks only when the pull request opens, and never on a later push. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional."
           },
           "vars": {
             "type": "object",
@@ -18239,7 +18243,7 @@
               "task.moved"
             ],
             "example": "pull-request.opening",
-            "description": "The event the hook fires on"
+            "description": "The event the hook fires on. pull-request.opening fires before Spotlight opens a pull request, and again before a push that adds a file to the open pull request. event.pullRequest is empty when the pull request opens, and has its address on a later push. event.changed then has the files that the pull request changes after the push. The hook doesn’t fire for a push that adds no file, for a push straight to GitHub, or for a branch without a Spotlight task. Later pushes need a current runner: an older runner pushes without asking the hook."
           },
           "match": {
             "$ref": "#/components/schemas/HookMatchDto"
@@ -18247,7 +18251,7 @@
           "when": {
             "type": "string",
             "example": "event.changed.size() > 0",
-            "description": "A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional."
+            "description": "A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. It doesn’t count as met if a part that reads neither of the two makes the whole condition false whatever paths changed. So event.pullRequest == '' && (…) asks only when the pull request opens, and never on a later push. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional."
           },
           "vars": {
             "type": "object",

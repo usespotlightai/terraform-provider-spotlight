@@ -21,6 +21,7 @@ resource "spotlight_line" "core_delivery" {
   runners          = ["vpc-internal"]
   warm_sandboxes   = 2
   default_assignee = "ada@example.com"
+  default_agent    = "juno"
 
   working_copies = {
     store = "pando-eu"
@@ -140,6 +141,7 @@ resource "spotlight_line" "core_delivery" {
 
 ### Optional
 
+- `default_agent` (String) The key of the agent that looks after each new task of this line that no other agent looks after, as in `juno`. It gets the questions, failures and failing checks of such a task before people do, and says what it thinks of approval and connection requests, which people get at once. Each of these can start a run that counts against its `monthly_ceiling`. If the team has no such agent, people get everything at once. When left out, the line has no default agent, also if one was chosen in the app. Write the key as text if the `tasks` block of the agent names this line, because two references to each other are a cycle.
 - `default_assignee` (String) The email of the team member who gets a task that opens on this line without a person, such as a task an integration opens. Spotlight assigns the person the event names first. With no such member, the task opens with no assignee.
 - `maintenance` (Block, Optional) How Spotlight turns repeated corrections on the line's runs into maintenance tasks. A pattern of corrections surfaces for people to file as a task, or is filed on its own when `file` is `automatic`. When left out, maintenance is on with the defaults at every work station, and a pattern of a station's config goes to a search of that station. `station` narrows where code fixes go as tasks. (see [below for nested schema](#nestedblock--maintenance))
 - `reaction` (Block Set) Moves a task when something happens, as when a pull request's checks fail. (see [below for nested schema](#nestedblock--reaction))

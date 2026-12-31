@@ -6,6 +6,7 @@ resource "spotlight_line" "core_delivery" {
   runners          = ["vpc-internal"]
   warm_sandboxes   = 2
   default_assignee = "ada@example.com"
+  default_agent    = "juno"
 
   working_copies = {
     store = "pando-eu"

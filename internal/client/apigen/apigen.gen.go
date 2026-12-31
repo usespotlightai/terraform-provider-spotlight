@@ -2946,7 +2946,9 @@ type HookDefinitionRequestDto struct {
 	Key   string        `json:"key"`
 	Match *HookMatchDto `json:"match,omitempty"`
 
-	// On Example: pull-request.opening
+	// On The event the hook fires on. pull-request.opening fires before Spotlight opens a pull request, and again before a push that adds a file to the open pull request. event.pullRequest is empty when the pull request opens, and has its address on a later push. event.changed then has the files that the pull request changes after the push. The hook doesn’t fire for a push that adds no file, for a push straight to GitHub, or for a branch without a Spotlight task. Later pushes need a current runner: an older runner pushes without asking the hook.
+	//
+	// Example: pull-request.opening
 	On      HookDefinitionRequestDtoOn `json:"on"`
 	Signing *HookSigningRequestDto     `json:"signing"`
 	Steps   []HookStepDto              `json:"steps"`
@@ -2957,7 +2959,7 @@ type HookDefinitionRequestDto struct {
 	// Vars Example: {"migrations":"db/migrations/"}
 	Vars *map[string]string `json:"vars,omitempty"`
 
-	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
+	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. It doesn’t count as met if a part that reads neither of the two makes the whole condition false whatever paths changed. So event.pullRequest == '' && (…) asks only when the pull request opens, and never on a later push. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
 	//
 	// Example: event.changed.exists(path, path.startsWith(vars.migrations))
 	When *string `json:"when,omitempty"`
@@ -2966,7 +2968,9 @@ type HookDefinitionRequestDto struct {
 // HookDefinitionRequestDtoFailure Example: continue
 type HookDefinitionRequestDtoFailure string
 
-// HookDefinitionRequestDtoOn Example: pull-request.opening
+// HookDefinitionRequestDtoOn The event the hook fires on. pull-request.opening fires before Spotlight opens a pull request, and again before a push that adds a file to the open pull request. event.pullRequest is empty when the pull request opens, and has its address on a later push. event.changed then has the files that the pull request changes after the push. The hook doesn’t fire for a push that adds no file, for a push straight to GitHub, or for a branch without a Spotlight task. Later pushes need a current runner: an older runner pushes without asking the hook.
+//
+// Example: pull-request.opening
 type HookDefinitionRequestDtoOn string
 
 // HookMatchDto defines model for HookMatchDto.
@@ -2976,7 +2980,7 @@ type HookMatchDto struct {
 	// Example: ["delivery"]
 	Lines []string `json:"lines"`
 
-	// Paths Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged. db/ and db/** match db and everything in it. **/*.sql matches in every folder, also at the root. A file that moved counts under both its paths. The hook also fires when GitHub names so many files that some may be missing
+	// Paths Changed paths the hook fires for, as globs; only on pull-request.opening and pull-request.merged. db/ and db/** match db and everything in it. **/*.sql matches in every folder, also at the root. A file that moved counts under both its paths. The hook also fires when some of the files may be missing, for example because GitHub lists only so many
 	//
 	// Example: ["db/migrations/**"]
 	Paths []string `json:"paths"`
@@ -3090,7 +3094,7 @@ type HookResourceResponseDto struct {
 	Key   string       `json:"key"`
 	Match HookMatchDto `json:"match"`
 
-	// On The event the hook fires on
+	// On The event the hook fires on. pull-request.opening fires before Spotlight opens a pull request, and again before a push that adds a file to the open pull request. event.pullRequest is empty when the pull request opens, and has its address on a later push. event.changed then has the files that the pull request changes after the push. The hook doesn’t fire for a push that adds no file, for a push straight to GitHub, or for a branch without a Spotlight task. Later pushes need a current runner: an older runner pushes without asking the hook.
 	//
 	// Example: pull-request.opening
 	On      HookResourceResponseDtoOn `json:"on"`
@@ -3120,7 +3124,7 @@ type HookResourceResponseDto struct {
 	// Warnings What would work better, though nothing stops it working; not settable
 	Warnings []FieldErrorResponseDto `json:"warnings"`
 
-	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
+	// When A CEL condition the event must meet, besides match. event.changed has at most 512 paths. If some may be missing, event.changedComplete is false, and a condition that reads event.changed counts as met. It doesn’t count as met if a part that reads neither of the two makes the whole condition false whatever paths changed. So event.pullRequest == '' && (…) asks only when the pull request opens, and never on a later push. With failure: block, the hook is also asked when its condition gives neither true nor false, or cannot be evaluated, for example because an input is missing. To have it asked only for some tools, name them in match.tools. A check for the input, as in has(event.inputs.sql) && …, works too, but an agent can then avoid the hook by leaving out an input that is optional.
 	//
 	// Example: event.changed.size() > 0
 	When *string `json:"when,omitempty"`
@@ -3131,7 +3135,7 @@ type HookResourceResponseDto struct {
 // Example: continue
 type HookResourceResponseDtoFailure string
 
-// HookResourceResponseDtoOn The event the hook fires on
+// HookResourceResponseDtoOn The event the hook fires on. pull-request.opening fires before Spotlight opens a pull request, and again before a push that adds a file to the open pull request. event.pullRequest is empty when the pull request opens, and has its address on a later push. event.changed then has the files that the pull request changes after the push. The hook doesn’t fire for a push that adds no file, for a push straight to GitHub, or for a branch without a Spotlight task. Later pushes need a current runner: an older runner pushes without asking the hook.
 //
 // Example: pull-request.opening
 type HookResourceResponseDtoOn string
@@ -3272,7 +3276,7 @@ type LineResourceResponseDto struct {
 
 	// Definition The current line, stations in order, with every field a definition may leave out filled in
 	//
-	// Example: {"defaultAssignee":"ada@example.com","key":"delivery","name":"Delivery","reactions":[],"replayCheck":{"ceiling":10,"currency":"USD","maxRegressions":0,"minGain":0.05},"repositories":[],"stations":[{"alerts":[],"color":"#a3a8b0","decisions":false,"diffs":false,"ends":false,"key":"backlog","kind":"backlog","memories":false,"name":"Backlog","passesTo":["completed"],"skills":[],"tools":[]}],"warmSandboxes":0}
+	// Example: {"defaultAgent":"juno","defaultAssignee":"ada@example.com","key":"delivery","name":"Delivery","reactions":[],"replayCheck":{"ceiling":10,"currency":"USD","maxRegressions":0,"minGain":0.05},"repositories":[],"stations":[{"alerts":[],"color":"#a3a8b0","decisions":false,"diffs":false,"ends":false,"key":"backlog","kind":"backlog","memories":false,"name":"Backlog","passesTo":["completed"],"skills":[],"tools":[]}],"warmSandboxes":0}
 	Definition map[string]any `json:"definition"`
 
 	// Id Issued by Spotlight when the resource is created, and never changed
@@ -4130,7 +4134,9 @@ type UpdateAgentJSONBody struct {
 	Repositories *[]string `json:"repositories"`
 
 	// Role Example: Fixes flaky tests
-	Role     *string `json:"role,omitempty"`
+	Role *string `json:"role,omitempty"`
+
+	// Routines An agent can have 50 routines and follow-ups, those planned in the app included. One that has more already keeps them, but can’t get more
 	Routines *[]struct {
 		// Cron Example: 0 8 * * 1-5
 		Cron *string `json:"cron,omitempty"`
@@ -5050,7 +5056,9 @@ type CreateAgentJSONBody struct {
 	Repositories *[]string `json:"repositories"`
 
 	// Role Example: Fixes flaky tests
-	Role     *string `json:"role,omitempty"`
+	Role *string `json:"role,omitempty"`
+
+	// Routines An agent can have 50 routines and follow-ups, those planned in the app included. One that has more already keeps them, but can’t get more
 	Routines *[]struct {
 		// Cron Example: 0 8 * * 1-5
 		Cron *string `json:"cron,omitempty"`

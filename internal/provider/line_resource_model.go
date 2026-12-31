@@ -23,6 +23,7 @@ type LineResourceModel struct {
 	WorkingCopies   *workingCopyStore `tfsdk:"working_copies"`
 	WarmSandboxes   types.Int64       `tfsdk:"warm_sandboxes"`
 	DefaultAssignee types.String      `tfsdk:"default_assignee"`
+	DefaultAgent    types.String      `tfsdk:"default_agent"`
 	Repositories    []lineRepository  `tfsdk:"repository"`
 	Stations        []lineStation     `tfsdk:"station"`
 	Reactions       []lineReaction    `tfsdk:"reaction"`
@@ -231,6 +232,7 @@ func lineInput(plan LineResourceModel) (client.Definition, diag.Diagnostics) {
 	}
 	line.count("warmSandboxes", plan.WarmSandboxes)
 	line.text("defaultAssignee", plan.DefaultAssignee)
+	line.text("defaultAgent", plan.DefaultAgent)
 
 	repositories := make([]any, 0, len(plan.Repositories))
 	for _, each := range plan.Repositories {
@@ -535,6 +537,7 @@ func lineAnswered(answer client.Line) LineResourceModel {
 		Runners:         line.set("runners"),
 		WarmSandboxes:   line.count("warmSandboxes"),
 		DefaultAssignee: line.text("defaultAssignee"),
+		DefaultAgent:    line.text("defaultAgent"),
 		Repositories:    []lineRepository{},
 		Stations:        []lineStation{},
 		Reactions:       []lineReaction{},
@@ -724,6 +727,11 @@ func lineModel(answer client.Line, prior *LineResourceModel) LineResourceModel {
 			each.Judge = lineJudgeOrAnswered(each.Judge, found.Judge)
 		}
 		merged.Stations[at] = each
+	}
+
+	// State from a provider that did not know the attribute lacks it, while the stored fingerprint already covers it.
+	if merged.DefaultAgent.IsNull() {
+		merged.DefaultAgent = full.DefaultAgent
 	}
 
 	lineAnsweredHarmMargin(&merged, full)
