@@ -34,3 +34,16 @@ func TestLineModelFillsMustHoldStateFromBeforeItLacks(t *testing.T) {
 		t.Fatalf("must_hold = %s, want the one in state", got)
 	}
 }
+
+func TestLineModelFillsTheDefaultAgentThatStateFromBeforeItLacks(t *testing.T) {
+	answer := client.Line{Definition: client.Definition{"defaultAgent": "juno"}}
+
+	if got := lineModel(answer, &LineResourceModel{}).DefaultAgent; got.ValueString() != "juno" {
+		t.Fatalf("default_agent = %s, want juno, so that a plan shows that it goes away", got)
+	}
+
+	kept := types.StringValue("milo")
+	if got := lineModel(answer, &LineResourceModel{DefaultAgent: kept}).DefaultAgent; !got.Equal(kept) {
+		t.Fatalf("default_agent = %s, want %s", got, kept)
+	}
+}

@@ -172,6 +172,23 @@ func assigned(definition map[string]any, errs *[]fieldError) {
 	}
 }
 
+var slugShape = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
+
+func lookedAfter(definition map[string]any, errs *[]fieldError) {
+	written, ok := definition["defaultAgent"]
+	if !ok {
+		return
+	}
+
+	key := strings.TrimSpace(textOf(written))
+	if len(key) > 64 || !slugShape.MatchString(key) {
+		*errs = append(*errs, fieldError{"defaultAgent", fmt.Sprintf("must be the key of an agent, like juno, not %q", key)})
+		return
+	}
+
+	definition["defaultAgent"] = key
+}
+
 func line(body map[string]any) (map[string]any, []fieldError) {
 	definition := maps.Clone(body)
 	var errs []fieldError
@@ -214,6 +231,7 @@ func line(body map[string]any) (map[string]any, []fieldError) {
 	}
 
 	assigned(definition, &errs)
+	lookedAfter(definition, &errs)
 
 	stations := make([]any, 0, len(listed))
 	for at, each := range listed {

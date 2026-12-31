@@ -432,6 +432,11 @@ func lineSchema() schema.Schema {
 				Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
 				MarkdownDescription: "The email of the team member who gets a task that opens on this line without a person, such as a task an integration opens. Spotlight assigns the person the event names first. With no such member, the task opens with no assignee.",
 			},
+			"default_agent": schema.StringAttribute{
+				Optional:            true,
+				Validators:          []validator.String{stringvalidator.LengthAtLeast(1)},
+				MarkdownDescription: "The key of the agent that looks after each new task of this line that no other agent looks after, as in `juno`. It gets the questions, failures and failing checks of such a task before people do, and says what it thinks of approval and connection requests, which people get at once. Each of these can start a run that counts against its `monthly_ceiling`. If the team has no such agent, people get everything at once. When left out, the line has no default agent, also if one was chosen in the app. Write the key as text if the `tasks` block of the agent names this line, because two references to each other are a cycle.",
+			},
 		},
 		Blocks: map[string]schema.Block{
 			"repository": schema.SetNestedBlock{

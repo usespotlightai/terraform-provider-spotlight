@@ -31,6 +31,8 @@ resource "spotlight_line" "core_delivery" {
 
   default_assignee = "ada@example.com"
 
+  default_agent = "juno"
+
   repository {
     name  = "acme/api"
     image = "ghcr.io/acme/api-runner:main"
@@ -336,6 +338,7 @@ func TestLineExportedShapeRoundTrips(t *testing.T) {
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("runners"), knownvalue.SetSizeExact(2)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("warm_sandboxes"), knownvalue.Int64Exact(2)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_assignee"), knownvalue.StringExact("ada@example.com")),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_agent"), knownvalue.StringExact("juno")),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("reaction"), knownvalue.SetSizeExact(1)),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "judge").AtMapKey("pass_threshold"), knownvalue.Float64Exact(1)),
 					statecheck.ExpectKnownValue(lineAddress, lineStation(1, "alert"), knownvalue.ListExact([]knownvalue.Check{
@@ -382,6 +385,7 @@ func TestLineFillsWhatItLeavesOutWithoutDrift(t *testing.T) {
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("runners"), knownvalue.SetSizeExact(0)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("warm_sandboxes"), knownvalue.Int64Exact(0)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_assignee"), knownvalue.Null()),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_agent"), knownvalue.Null()),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("reviews").AtMapKey("skip").AtMapKey("authors"), knownvalue.SetSizeExact(2)),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("reviews").AtMapKey("label"), knownvalue.StringExact("spotlight")),
 					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("replay_check"), knownvalue.Null()),
@@ -972,6 +976,71 @@ func TestLineChangesItsDefaultAssigneeInPlace(t *testing.T) {
 			{Config: assigned(grace), PlanOnly: true},
 			changed("", knownvalue.Null()),
 			{Config: assigned(""), PlanOnly: true},
+		},
+	})
+}
+
+func TestLineDefaultAgentIsNotEmpty(t *testing.T) {
+	lineCheckInvalid(t, `
+  default_agent = ""
+`, regexp.MustCompile(`(?s)default_agent.*at least 1`))
+}
+
+func TestLineRejectsADefaultAgentThatIsNoKey(t *testing.T) {
+	lineRejected(t, `
+  default_agent = "Juno the Second"
+
+  station {
+    key  = "implementation"
+    name = "Implementation"
+  }
+`, regexp.MustCompile(`(?s)default_agent: must be the key of an agent`))
+}
+
+func TestLineChangesItsDefaultAgentInPlace(t *testing.T) {
+	fake := fakeapi.New(t)
+	lookedAfter := func(line string) string {
+		return acctest.Workspace + strings.Replace(lineExported, `default_agent = "juno"`, line, 1)
+	}
+	changed := func(line string, want knownvalue.Check) resource.TestStep {
+		return resource.TestStep{
+			Config: lookedAfter(line),
+			ConfigPlanChecks: resource.ConfigPlanChecks{
+				PreApply: []plancheck.PlanCheck{plancheck.ExpectResourceAction(lineAddress, plancheck.ResourceActionUpdate)},
+			},
+			ConfigStateChecks: []statecheck.StateCheck{
+				statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_agent"), want),
+			},
+		}
+	}
+	milo := `default_agent = "milo"`
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		Steps: []resource.TestStep{
+			{Config: lookedAfter(`default_agent = "juno"`)},
+			changed(milo, knownvalue.StringExact("milo")),
+			{Config: lookedAfter(milo), PlanOnly: true},
+			changed("", knownvalue.Null()),
+			{Config: lookedAfter(""), PlanOnly: true},
+		},
+	})
+}
+
+func TestLineKeepsItsDefaultAgentWhenAnotherAttributeChanges(t *testing.T) {
+	fake := fakeapi.New(t)
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: acctest.FakeProviderFactories(fake),
+		Steps: []resource.TestStep{
+			{Config: acctest.Workspace + lineExported},
+			{
+				Config: acctest.Workspace + strings.Replace(lineExported, `warm_sandboxes = 2`, `warm_sandboxes = 3`, 1),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("warm_sandboxes"), knownvalue.Int64Exact(3)),
+					statecheck.ExpectKnownValue(lineAddress, tfjsonpath.New("default_agent"), knownvalue.StringExact("juno")),
+				},
+			},
 		},
 	})
 }
